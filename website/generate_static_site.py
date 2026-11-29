@@ -362,7 +362,7 @@ def build_post_html(post, template_html):
 
 def generate_homepage_cards(posts, limit=20):
     cards_html = []
-    for post in posts[:limit]:
+    for idx, post in enumerate(posts[:limit]):
         post_id = post["id"]
         title = post.get("title", "श्री कृष्ण अमृत विचार एवं दर्शन")
         quote = post.get("quote", "")
@@ -374,6 +374,9 @@ def generate_homepage_cards(posts, limit=20):
         is_video = (post.get("mediaType") == "video") or bool(post.get("videoUrl")) or str(post.get("imageUrl", "")).endswith(".mp4")
         media_url = post.get("videoUrl") or post.get("imageUrl") or "/assets/krishna-og.jpg"
         thumb_url = post.get("imageUrl") or "/assets/krishna-og.jpg"
+        # Above-the-fold card uses a locally optimized copy instead of the large remote original.
+        if str(thumb_url).endswith("ja8uhi.png"):
+            thumb_url = "/images/articles/darshan-1f6d1e37-optimized.webp"
         # Static counters are never rendered; real interactions are counted in the browser.
         views = likes = shares = downloads = 0
         comments_count = len(post.get("comments") or [])
@@ -396,7 +399,10 @@ def generate_homepage_cards(posts, limit=20):
               </div>
             </div>"""
         else:
-            media_elem = f'<img class="card-img" src="{escape_attr(thumb_url)}" alt="{escape_attr(seo_alt)}" title="{escape_attr(seo_alt)}" loading="lazy">'
+            loading_attr = "" if idx == 0 else ' loading="lazy"'
+            priority_attr = ' fetchpriority="high" decoding="async"' if idx == 0 else ""
+            size_attr = ' width="1122" height="1402"' if str(thumb_url).endswith("darshan-1f6d1e37-optimized.webp") else ""
+            media_elem = f'<img class="card-img" src="{escape_attr(thumb_url)}" alt="{escape_attr(seo_alt)}" title="{escape_attr(seo_alt)}"{size_attr}{loading_attr}{priority_attr}>'
 
         card = f"""
       <article class="post-card" id="card-{post_id}">
