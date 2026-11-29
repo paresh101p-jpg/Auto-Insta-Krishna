@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Sudoku Next: Logic Puzzle Game</title>
+  <desc id="desc">Dark-themed graphic with the app name and a gold three-by-three sudoku grid motif.</desc>
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <rect x="24" y="24" width="1152" height="582" rx="24" fill="none" stroke="#f5c542" stroke-opacity="0.45" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="82" y="112" font-size="22" font-weight="700" letter-spacing="3" fill="#f5c542">KRISHNA VIBEZ  /  APPS</text>
+    <text x="78" y="232" font-size="92" font-weight="800" letter-spacing="2" fill="#ffffff">SUDOKU</text>
+    <text x="78" y="322" font-size="92" font-weight="800" letter-spacing="2" fill="#f5c542">NEXT</text>
+    <text x="82" y="384" font-size="34" font-weight="600" fill="#cbd5e1">Logic Puzzle Game</text>
+    <text x="82" y="442" font-size="23" fill="#94a3b8">Offline  ·  Daily puzzles  ·  4 difficulty levels</text>
+    <text x="82" y="534" font-size="22" fill="#7c8b9e">krishnavibez.in/apps/sudoku-next</text>
+  </g>
+  <g transform="translate(772 135)">
+    <rect x="0" y="0" width="360" height="360" fill="#141b26" stroke="#f5c542" stroke-width="4"/>
+    <g stroke="#314155" stroke-width="1">
+      <path d="M40 0V360 M80 0V360 M160 0V360 M200 0V360 M280 0V360 M320 0V360"/>
+      <path d="M0 40H360 M0 80H360 M0 160H360 M0 200H360 M0 280H360 M0 320H360"/>
+    </g>
+    <g stroke="#f5c542" stroke-opacity="0.8" stroke-width="3">
+      <path d="M120 0V360 M240 0V360 M0 120H360 M0 240H360"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <text x="20" y="20" fill="#f5c542">5</text>
+      <text x="140" y="20" fill="#e2e8f0">3</text>
+      <text x="300" y="20" fill="#e2e8f0">8</text>
+      <text x="60" y="180" fill="#e2e8f0">7</text>
+      <text x="180" y="100" fill="#f5c542">9</text>
+      <text x="260" y="220" fill="#e2e8f0">4</text>
+      <text x="100" y="300" fill="#e2e8f0">6</text>
+      <text x="340" y="340" fill="#f5c542">1</text>
+    </g>
+  </g>
+</svg>

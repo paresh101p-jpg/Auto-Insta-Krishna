@@ -513,6 +513,22 @@ def generate_sitemap(posts):
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://krishnavibez.in/apps</loc>
+    <lastmod>""" + today + """</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>""" + "".join(f"""
+  <url>
+    <loc>https://krishnavibez.in/apps/{slug}</loc>
+    <lastmod>""" + today + """</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>""" for slug in (
+        "bharat-flow", "meshmsg", "nytra-sleep-monitor", "name-art",
+        "mojilo", "nivexa", "sudoku-next", "aegis-society-management",
+        "counter-clicker"
+    )) + """
+  <url>
     <loc>https://krishnavibez.in/about</loc>
     <lastmod>""" + today + """</lastmod>
     <changefreq>monthly</changefreq>

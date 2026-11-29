@@ -14,6 +14,7 @@
 ## 🌐 Official Web Portals & Verified Endpoints
 
 * **Official Website:** [https://krishnavibez.in](https://krishnavibez.in/)
+* **All 9 Apps & Tools:** [https://krishnavibez.in/apps](https://krishnavibez.in/apps)
 * **Official WhatsApp Channel:** [Krishna Vibez WhatsApp Channel](https://whatsapp.com/channel/0029VbDxJHk30LKNtj4Er62J)
 * **Telegram Channel:** [https://t.me/krishnavibezz](https://t.me/krishnavibezz)
 * **Daily 4K Darshan & Wallpapers:** [https://krishnavibez.in/](https://krishnavibez.in/)

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Nytra Sleep Monitor</title>
+  <desc id="desc">Dark theme graphic for Nytra Sleep Monitor: sleep tracker, smart alarm and snore recorder.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#101936"/>
+      <stop offset="1" stop-color="#070a18"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8ea2ff"/>
+      <stop offset="1" stop-color="#f5c542"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- geometric night motif -->
+  <circle cx="980" cy="170" r="118" fill="#1b2a55" opacity="0.55"/>
+  <circle cx="980" cy="170" r="86" fill="#f5c542" opacity="0.92"/>
+  <circle cx="1024" cy="142" r="80" fill="#101936"/>
+  <circle cx="820" cy="90" r="5" fill="#f5c542"/>
+  <circle cx="880" cy="250" r="4" fill="#8ea2ff"/>
+  <circle cx="1110" cy="300" r="6" fill="#f5c542" opacity="0.8"/>
+  <circle cx="745" cy="200" r="3" fill="#f5c542" opacity="0.7"/>
+  <path d="M1030 70 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7z" fill="#8ea2ff" opacity="0.9"/>
+
+  <!-- sleep stage rhythm -->
+  <g fill="none" stroke="url(#glow)" stroke-width="6" stroke-linecap="round" opacity="0.75">
+    <path d="M70 470 h130 c28 0 28 -46 56 -46 h50 c28 0 28 46 56 46 h60 c26 0 26 -30 52 -30 h44"/>
+  </g>
+  <g fill="#8ea2ff" opacity="0.65">
+    <circle cx="70" cy="470" r="8"/>
+    <circle cx="500" cy="440" r="8"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="70" y="210" fill="#f5c542" font-family="'Segoe UI', Arial, sans-serif" font-size="118" font-weight="700" letter-spacing="6">NYTRA</text>
+  <text x="72" y="292" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-size="64" font-weight="600" letter-spacing="4">SLEEP MONITOR</text>
+  <rect x="72" y="330" width="140" height="5" fill="#f5c542"/>
+  <text x="72" y="392" fill="#aebbf0" font-family="'Segoe UI', Arial, sans-serif" font-size="31" font-weight="400">Sleep tracker · Smart alarm · Snore recorder</text>
+  <text x="72" y="568" fill="#8ea2ff" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="400" letter-spacing="1">krishnavibez.in  /  Android app</text>
+</svg>

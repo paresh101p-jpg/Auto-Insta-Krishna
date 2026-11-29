@@ -4,6 +4,16 @@
 
 - [Homepage](https://krishnavibez.in/): Daily darshan feed, featured Gita articles, and category browser.
 - [All Articles](https://krishnavibez.in/articles): Long-form spiritual editorials and Gita explanations.
+- [Our 9 Apps](https://krishnavibez.in/apps): Nine live Google Play apps by Mojilo Developer, each with a verified Play link, FAQ and comparison.
+  - [Bharat Flow - Mandi Bhav](https://krishnavibez.in/apps/bharat-flow): Mandi prices, weather, kisan khata and agri news.
+  - [MeshMsg - Privacy Messenger](https://krishnavibez.in/apps/meshmsg): Privacy-focused messaging.
+  - [Nytra Sleep Monitor](https://krishnavibez.in/apps/nytra-sleep-monitor): Sleep tracking and smart alarms.
+  - [Name Art - Alphabet Wallpaper](https://krishnavibez.in/apps/name-art): Name art and text-on-photo design.
+  - [Mojilo - Print on Demand](https://krishnavibez.in/apps/mojilo): Custom prints and merchandise.
+  - [Nivexa - Money Tracker](https://krishnavibez.in/apps/nivexa): Expense, budget and savings tracking.
+  - [Sudoku Next: Logic Puzzle Game](https://krishnavibez.in/apps/sudoku-next): Sudoku and logic puzzles.
+  - [Aegis Society Management](https://krishnavibez.in/apps/aegis-society-management): Housing society administration.
+  - [Counter Clicker AI Tally Habit](https://krishnavibez.in/apps/counter-clicker): Tally counter and habit counting.
 - [About](https://krishnavibez.in/about): Publisher and editorial identity.
 - [Contact](https://krishnavibez.in/contact): Editorial contact and corrections.
 - [Privacy Policy](https://krishnavibez.in/privacy): Data and advertising disclosure.

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Bharat Flow Mandi Bhav app banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1A12"/>
+      <stop offset="55%" stop-color="#122A1C"/>
+      <stop offset="100%" stop-color="#1A1208"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6D365"/>
+      <stop offset="100%" stop-color="#D4A017"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6BCF7A"/>
+      <stop offset="100%" stop-color="#2E8B57"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="220" fill="#F5C542" opacity="0.06"/>
+  <circle cx="180" cy="520" r="260" fill="#4CAF50" opacity="0.07"/>
+  <g stroke="#F5C542" stroke-opacity="0.12" stroke-width="2" fill="none">
+    <path d="M0 470 L1200 470"/>
+    <path d="M0 520 L1200 520"/>
+    <path d="M0 570 L1200 570"/>
+    <path d="M760 0 L760 630"/>
+    <path d="M860 0 L860 630"/>
+    <path d="M960 0 L960 630"/>
+    <path d="M1060 0 L1060 630"/>
+  </g>
+  <!-- market chart motif -->
+  <g transform="translate(760,170)">
+    <rect x="0" y="0" width="360" height="290" rx="24" fill="#FFFFFF" fill-opacity="0.04" stroke="#F5C542" stroke-opacity="0.25"/>
+    <polyline points="30,230 80,190 130,205 180,140 230,155 280,95 330,60" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="80" cy="190" r="7" fill="#F6D365"/>
+    <circle cx="180" cy="140" r="7" fill="#F6D365"/>
+    <circle cx="280" cy="95" r="7" fill="#F6D365"/>
+    <circle cx="330" cy="60" r="9" fill="#6BCF7A"/>
+    <rect x="42" y="235" width="28" height="30" rx="4" fill="#4CAF50" fill-opacity="0.55"/>
+    <rect x="92" y="215" width="28" height="50" rx="4" fill="#4CAF50" fill-opacity="0.45"/>
+    <rect x="142" y="225" width="28" height="40" rx="4" fill="#4CAF50" fill-opacity="0.5"/>
+    <rect x="192" y="170" width="28" height="95" rx="4" fill="#4CAF50" fill-opacity="0.55"/>
+    <rect x="242" y="185" width="28" height="80" rx="4" fill="#4CAF50" fill-opacity="0.5"/>
+    <rect x="292" y="125" width="28" height="140" rx="4" fill="#4CAF50" fill-opacity="0.6"/>
+  </g>
+  <!-- leaf/wheat motif -->
+  <g transform="translate(110,160)" fill="none" stroke="url(#green)" stroke-width="10" stroke-linecap="round">
+    <path d="M60 260 C60 170 90 110 150 50"/>
+    <path d="M150 50 C190 90 200 140 170 190 C140 160 115 150 80 155"/>
+    <path d="M135 95 C165 115 175 145 160 175 C135 155 115 150 90 152"/>
+    <path d="M115 145 C140 160 148 185 136 210 C115 195 98 192 78 195"/>
+  </g>
+  <!-- app initials badge -->
+  <g transform="translate(110,360)">
+    <rect x="0" y="0" width="112" height="112" rx="28" fill="url(#gold)"/>
+    <text x="56" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#1A1208">BF</text>
+  </g>
+  <text x="250" y="408" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#FFF8E7">Bharat Flow</text>
+  <text x="250" y="452" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" fill="#F5C542">Mandi Bhav · Mausam · Kisan Khata</text>
+  <text x="110" y="560" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#D7C9A3">Smart Kisan &amp; Agri Market Companion · Android App</text>
+  <text x="1090" y="560" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#D7C9A3">krishnavibez.in</text>
+</svg>

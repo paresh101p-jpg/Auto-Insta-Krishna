@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">MeshMsg - Privacy Messenger</title>
+  <desc id="desc">Dark card with a mesh network motif and the text MeshMsg Privacy Messenger.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111b33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1152" height="582" rx="28" fill="none" stroke="#2a3a5e" stroke-width="2"/>
+
+  <g fill="none" stroke="#2fd4b5" stroke-width="3" opacity="0.65">
+    <path d="M820 190 L970 130 L1090 220 L1010 350 L860 330 L760 250 Z"/>
+    <path d="M820 190 L1010 350 M970 130 L860 330 M1090 220 L760 250"/>
+    <path d="M760 250 L660 400 M860 330 L760 470 M1010 350 L950 490"/>
+  </g>
+  <g fill="#2fd4b5">
+    <circle cx="820" cy="190" r="12"/>
+    <circle cx="970" cy="130" r="12"/>
+    <circle cx="1090" cy="220" r="12"/>
+    <circle cx="1010" cy="350" r="12"/>
+    <circle cx="860" cy="330" r="12"/>
+    <circle cx="760" cy="250" r="12"/>
+    <circle cx="660" cy="400" r="10"/>
+    <circle cx="760" cy="470" r="10"/>
+    <circle cx="950" cy="490" r="10"/>
+  </g>
+  <g fill="none" stroke="#f5c542" stroke-width="5" opacity="0.9">
+    <path d="M900 300 l40 38 78 -92" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="90" y="250" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" letter-spacing="2">MESHMSG</text>
+  <text x="94" y="318" fill="#2fd4b5" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="600" letter-spacing="6">PRIVACY MESSENGER</text>
+  <text x="94" y="392" fill="#b8c5df" font-family="Arial, Helvetica, sans-serif" font-size="28">No phone number. Offline P2P chat. E2EE.</text>
+  <text x="94" y="440" fill="#8293b5" font-family="Arial, Helvetica, sans-serif" font-size="24">Android app - details from Google Play</text>
+
+  <line x1="94" y1="500" x2="500" y2="500" stroke="#2a3a5e" stroke-width="2"/>
+  <text x="94" y="548" fill="#f5c542" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600">KRISHNA VIBEZ / APPS</text>
+  <text x="94" y="580" fill="#8293b5" font-family="Arial, Helvetica, sans-serif" font-size="19">krishnavibez.in/apps/meshmsg</text>
+</svg>

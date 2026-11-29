@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Name Art - Alphabet Wallpaper</title>
+  <desc id="svgDesc">Dark themed graphic with A to Z letter tiles and the words Name Art Alphabet Wallpaper.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.5" stop-color="#f5c542"/>
+      <stop offset="1" stop-color="#c98a1b"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14161c"/>
+      <stop offset="1" stop-color="#080a0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="26" y="26" width="1148" height="578" rx="28" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.8"/>
+  <circle cx="1030" cy="120" r="86" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.28"/>
+  <circle cx="1030" cy="120" r="52" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.18"/>
+  <circle cx="160" cy="520" r="94" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.18"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="600" y="104" fill="#f5c542" font-size="26" font-weight="700" letter-spacing="7">KRISHNA VIBEZ  /  ANDROID APP</text>
+
+    <g>
+      <rect x="404" y="132" width="112" height="112" rx="20" fill="#f5c542" opacity="0.12" stroke="url(#gold)" stroke-width="2"/>
+      <text x="460" y="212" fill="url(#gold)" font-size="64" font-weight="700">A</text>
+      <rect x="544" y="132" width="112" height="112" rx="20" fill="#f5c542" opacity="0.06" stroke="url(#gold)" stroke-width="2"/>
+      <text x="600" y="212" fill="#f5c542" font-size="64" font-weight="700" opacity="0.7">B</text>
+      <rect x="684" y="132" width="112" height="112" rx="20" fill="#f5c542" opacity="0.12" stroke="url(#gold)" stroke-width="2"/>
+      <text x="740" y="212" fill="url(#gold)" font-size="64" font-weight="700">Z</text>
+    </g>
+
+    <text x="600" y="360" fill="#ffffff" font-size="88" font-weight="700" letter-spacing="2">NAME ART</text>
+    <text x="600" y="424" fill="url(#gold)" font-size="44" font-weight="700" letter-spacing="4">ALPHABET WALLPAPER</text>
+    <text x="600" y="482" fill="#b9bec9" font-size="29" font-weight="400">A to Z letter wallpapers, stylish name art and festival DPs</text>
+    <text x="600" y="538" fill="#8d93a0" font-size="24" font-weight="400">HD, QHD and 4K designs  ·  Save, set as wallpaper and share</text>
+  </g>
+</svg>
