@@ -223,7 +223,7 @@
 
       <!-- High-Res Image Preview Wrap -->
       <div class="post-detail-img-wrap">
-        <img id="dImage" src="" alt="" class="post-detail-img" loading="eager" decoding="async">
+        <img id="dImage" src="" alt="" class="post-detail-img" loading="eager" decoding="async" width="1080" height="1350">
       </div>
 
       <!-- Real Live Metrics & Engagement Strip -->
@@ -489,7 +489,7 @@
           document.getElementById('btnDownloadDetail').innerHTML = '⬇️ 4K Reel डाउनलोड (MP4)';
         } else {
           imgWrap.innerHTML = `
-            <img id="dImage" src="${mediaUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" class="post-detail-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
+            <img id="dImage" src="${mediaUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" class="post-detail-img" referrerpolicy="no-referrer" width="1080" height="1350" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
             ${overlayHtml}
           `;
           document.getElementById('btnDownloadDetail').innerHTML = '⬇️ 4K Wallpaper डाउनलोड';

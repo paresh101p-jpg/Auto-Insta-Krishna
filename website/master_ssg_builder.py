@@ -245,7 +245,7 @@ def build_post_html(post, template_html):
         {media_overlay}"""
     else:
         media_inner = f"""
-        <img id="dImage" src="{html.escape(media_url, quote=True)}" alt="{html.escape(seo_alt, quote=True)}" title="{html.escape(seo_alt, quote=True)}" class="post-detail-img" loading="eager" decoding="async">
+        <img id="dImage" src="{html.escape(media_url, quote=True)}" alt="{html.escape(seo_alt, quote=True)}" title="{html.escape(seo_alt, quote=True)}" class="post-detail-img" loading="eager" decoding="async" width="1080" height="1350">
         {media_overlay}"""
 
     html_out = re.sub(
@@ -357,9 +357,14 @@ def main():
     <priority>0.9</priority>
   </url>""")
 
-    # 95 Automated Posts
+    # 95 Automated Posts (deduplicated)
+    seen_post_ids = set()
     for p in posts:
         post_id = p["id"]
+        if post_id in seen_post_ids:
+            print(f"Skipping duplicate sitemap URL for post {post_id}")
+            continue
+        seen_post_ids.add(post_id)
         lastmod = p.get("isoDate") or today
         sitemap_entries.append(f"""  <url>
     <loc>https://krishnavibez.in/post/{post_id}</loc>

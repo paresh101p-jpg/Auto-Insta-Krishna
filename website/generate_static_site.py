@@ -278,7 +278,7 @@ def build_post_html(post, template_html):
         {media_overlay}"""
     else:
         media_inner = f"""
-        <img id="dImage" src="{escape_attr(media_url)}" alt="{escape_attr(seo_alt)}" title="{escape_attr(seo_alt)}" class="post-detail-img">
+        <img id="dImage" src="{escape_attr(media_url)}" alt="{escape_attr(seo_alt)}" title="{escape_attr(seo_alt)}" class="post-detail-img" width="1080" height="1350">
         {media_overlay}"""
 
     html_out = re.sub(
@@ -401,7 +401,7 @@ def generate_homepage_cards(posts, limit=20):
         else:
             loading_attr = "" if idx == 0 else ' loading="lazy"'
             priority_attr = ' fetchpriority="high" decoding="async"' if idx == 0 else ""
-            size_attr = ' width="1122" height="1402"' if str(thumb_url).endswith("darshan-1f6d1e37-optimized.webp") else ""
+            size_attr = ' width="1080" height="1350"'
             media_elem = f'<img class="card-img" src="{escape_attr(thumb_url)}" alt="{escape_attr(seo_alt)}" title="{escape_attr(seo_alt)}"{size_attr}{loading_attr}{priority_attr}>'
 
         card = f"""
@@ -568,8 +568,13 @@ def generate_sitemap(posts):
   <!-- Clean Canonical Devotional Articles & 4K Posts (Pre-Rendered SSG) -->"""
     ]
 
+    seen_post_ids = set()
     for p in posts:
         post_id = p["id"]
+        if post_id in seen_post_ids:
+            print(f"[SSG] Skipping duplicate sitemap URL for post {post_id}")
+            continue
+        seen_post_ids.add(post_id)
         lastmod = p.get("isoDate") or today
         entry = f"""  <url>
     <loc>https://krishnavibez.in/post/{post_id}</loc>

@@ -376,20 +376,22 @@ def publish_to_website(media_url, caption, is_video=False, custom_post_id=None, 
             except Exception as ph_err:
                 print(f"[WebsitePublisher] Notice updating post.html meta: {ph_err}")
 
-        # 2. Update sitemap.xml
+        # 2. Update sitemap.xml (never add a duplicate URL)
         if os.path.exists(SITEMAP_PATH):
             with open(SITEMAP_PATH, "r", encoding="utf-8") as f:
                 sitemap_content = f.read()
 
-            new_url_entry = f"""  <url>
-    <loc>https://krishnavibez.in/post/{post_id}</loc>
+            canonical_post_url = f"https://krishnavibez.in/post/{post_id}"
+            if f"<loc>{canonical_post_url}</loc>" in sitemap_content:
+                print(f"[WebsitePublisher] Sitemap already contains {canonical_post_url}; skipping duplicate entry.")
+            elif "</urlset>" in sitemap_content:
+                new_url_entry = f"""  <url>
+    <loc>{canonical_post_url}</loc>
     <lastmod>{iso_date}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 </urlset>"""
-
-            if "</urlset>" in sitemap_content:
                 sitemap_content = sitemap_content.replace("</urlset>", new_url_entry)
                 with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
                     f.write(sitemap_content)
