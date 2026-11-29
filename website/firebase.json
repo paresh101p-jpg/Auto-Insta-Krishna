@@ -71,6 +71,15 @@
         ]
       },
       {
+        "source": "**/*.txt",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(xml|rss)",
         "headers": [
           {
