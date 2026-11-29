@@ -41,12 +41,6 @@
   <!-- RSS Feed for Google Discover & Fast Content Crawling -->
   <link rel="alternate" type="application/rss+xml" title="Krishna Vibez — दैनिक दिव्य दर्शन RSS Feed" href="https://krishnavibez.in/rss.xml">
 
-  <!-- Article Open Graph Meta for Google Discover & Social Feeds -->
-  <meta property="article:published_time" id="articlePubTime" content="2026-10-16T06:00:00+05:30">
-  <meta property="article:modified_time" id="articleModTime" content="2026-10-16T10:00:00+05:30">
-  <meta property="article:author" content="https://www.instagram.com/krishnavibez/">
-  <meta property="article:section" id="articleSection" content="दैनिक दर्शन">
-  <meta property="article:publisher" content="https://krishnavibez.in/">
 
   <!-- Favicon & Search Engine Brand Icons (Google Search & AI Overview) -->
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -145,19 +139,7 @@
         "caption": "युवा संघर्ष और विजय — Youth Success Motivation Quotes Krishna Vibez 4K Wallpaper",
         "width": 1200,
         "height": 1600
-      },
-      "interactionStatistic": [
-        {
-          "@type": "InteractionCounter",
-          "interactionType": "https://schema.org/LikeAction",
-          "userInteractionCount": 3820
-        },
-        {
-          "@type": "InteractionCounter",
-          "interactionType": "https://schema.org/CommentAction",
-          "userInteractionCount": 2
-        }
-      ]
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -173,7 +155,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "युवा प्रेरणा (Motivation)",
-          "item": "https://krishnavibez.in/index.html#youth-motivation"
+          "item": "https://krishnavibez.in/#youth-motivation"
         },
         {
           "@type": "ListItem",
@@ -283,7 +265,7 @@
           <svg class="heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
-          <span class="media-like-count" id="detailMediaLikeCount">3.8k</span>
+          <span class="media-like-count" id="detailMediaLikeCount">—</span>
         </button>
         <span class="video-reel-pill">4K IMAGE</span>
       </div>
@@ -291,14 +273,14 @@
       <!-- Real Live Metrics & Engagement Strip -->
       <div class="detail-metrics-strip" id="detailMetricsStrip">
         <div class="detail-metric-box" title="कुल दर्शन (Views)">
-          👁️ <span><strong id="dViews">8.1k</strong> दर्शन (Views)</span>
+          👁️ <span><strong id="dViews">—</strong> दर्शन (Views)</span>
         </div>
 
         <div class="detail-metric-box interactive" id="dLikeBox" onclick="handleDetailLikeToggle()" title="पसंद करें (Like)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="dLikeSvg">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
-          <span><strong id="dLikes">3.8k</strong> Likes</span>
+          <span><strong id="dLikes">—</strong> Likes</span>
         </div>
 
         <a href="#commentsSection" class="detail-metric-box interactive" style="color:inherit;text-decoration:none;" title="भक्त टिप्पणियाँ देखें">
@@ -306,11 +288,11 @@
         </a>
 
         <div class="detail-metric-box" title="WhatsApp शेयर्स">
-          📲 <span><strong id="dShares">1.1k</strong> Shares</span>
+          📲 <span><strong id="dShares">—</strong> Shares</span>
         </div>
 
         <div class="detail-metric-box" title="4K Wallpaper डाउनलोड्स">
-          ⬇️ <span><strong id="dDownloads">2.5k</strong> Downloads</span>
+          ⬇️ <span><strong id="dDownloads">—</strong> Downloads</span>
         </div>
       </div>
 
@@ -540,7 +522,7 @@
             <svg class="heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="${stats.isLiked ? '#FF4757' : 'none'}" stroke="${stats.isLiked ? '#FF4757' : '#ffffff'}" stroke-width="2">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            <span class="media-like-count" id="detailMediaLikeCount">${fmt(stats.likes)}</span>
+            <span class="media-like-count" id="detailMediaLikeCount">—</span>
           </button>
           <span class="video-reel-pill">${isVideo ? '4K REEL' : '4K IMAGE'}</span>
         `;
@@ -566,7 +548,7 @@
           document.getElementById('btnDownloadDetail').innerHTML = '⬇️ 4K Reel डाउनलोड (MP4)';
         } else {
           imgWrap.innerHTML = `
-            <img id="dImage" src="${mediaUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" class="post-detail-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://files.catbox.moe/yt84ra.jpg';">
+            <img id="dImage" src="${mediaUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" class="post-detail-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
             ${overlayHtml}
           `;
           document.getElementById('btnDownloadDetail').innerHTML = '⬇️ 4K Wallpaper डाउनलोड';
@@ -612,7 +594,7 @@
         document.getElementById('btnCopyDetail').onclick = () => copyQuote(post.id);
 
         // Pre-fill saved devotee name
-        const savedName = localStorage.getItem('kv_saved_username');
+        const savedName = SafeStorage.get('kv_saved_username');
         if (savedName) {
           document.getElementById('commentAuthor').value = savedName;
         }
@@ -724,9 +706,6 @@
         });
       }
 
-      const ratingCountNum = Math.max(stats.likes || 1250, 25);
-      const reviewCountNum = Math.max(stats.commentsCount || reviewsList.length, 1);
-
       // 7. Master Schema.org JSON-LD Graph for Google Discover & Search
       const schemaData = {
         "@context": "https://schema.org",
@@ -781,19 +760,7 @@
               "caption": seoAlt,
               "width": 1200,
               "height": 1600
-            },
-            "interactionStatistic": [
-              {
-                "@type": "InteractionCounter",
-                "interactionType": "https://schema.org/LikeAction",
-                "userInteractionCount": ratingCountNum
-              },
-              {
-                "@type": "InteractionCounter",
-                "interactionType": "https://schema.org/CommentAction",
-                "userInteractionCount": reviewCountNum
-              }
-            ]
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -988,7 +955,7 @@
 
   <script>
     window.__CURRENT_POST_ID = "yuva-sangharsh-aur-vijay-motivation";
-    window.__CURRENT_POST_OBJ = {"id": "yuva-sangharsh-aur-vijay-motivation", "mediaType": "image", "imageUrl": "https://files.catbox.moe/l5akk9.jpg", "title": "युवा संघर्ष और विजय: जब हौसला बड़ा हो तो हर बाधा घुटने टेक देती है", "quote": "परिस्थितियाँ चाहे जैसी भी हों, अपने हौसले को कान्हा के चरणों में समर्पित करो। मेहनत तुम्हारी होगी और विजय परमात्मा की।", "shortDesc": "सपनों की राह में मुश्किलें आएँ तो रुकना मत। श्री कृष्ण का यह संदेश आपके भीतर असीम ऊर्जा और उत्साह भर देगा।", "category": "युवा प्रेरणा (Motivation)", "categorySlug": "youth-motivation", "date": "10 अक्टूबर 2026", "isoDate": "2026-10-10", "author": "Krishna Vibez", "readTime": "पढ़ने का समय: 3 मिनट", "altText": "युवा संघर्ष और विजय — Youth Success Motivation Quotes Krishna Vibez 4K Wallpaper", "views": 8140, "likes": 3820, "shares": 1140, "downloads": 2490, "comments": [{"name": "हर्षित तोमर", "text": "हर युवा को यह बात दिल में बैठा लेनी चाहिए। संघर्ष ही जीवन है। 🚩 जय श्री कृष्णा!", "time": "30 मिनट पहले"}, {"name": "मनोज सिंह", "text": "शानदार वॉलपेपर और विचार! रोज़ नया पोस्ट देखकर दिन बन जाता है।", "time": "3 घंटे पहले"}], "tags": ["Motivation", "सफलता", "संघर्ष", "युवा शक्ति", "जीत"], "content": "<h3>🪷 संघर्ष ही जीवन का दूसरा नाम है</h3><p>कुरुक्षेत्र के विशाल मैदान में जब सेनाएँ आमने-सामने खड़ी थीं, तो संघर्ष निश्चित था। जो भागते हैं, वे कायर कहलाते हैं, लेकिन जो डटकर मुकाबला करते हैं, भगवान स्वयं उनके रथ के सारथी बन जाते हैं।</p><h3>🌟 सफलता के 3 स्वर्णिम नियम</h3><p>1. <strong>अनुशासन (Discipline):</strong> प्रेरणा आपको शुरुआत कराती है, लेकिन अनुशासन आपको मंजिल तक पहुँचाता है।</p><p>2. <strong>कभी हार न मानने की जिद:</strong> गिरना असफलता नहीं है, बल्कि गिरकर न उठना असली असफलता है।</p><p>3. <strong>ईश्वर पर अटूट भरोसा:</strong> अपनी मेहनत पूरी रखिए और परिणाम गोविंद के हाथों में सौंप दीजिए।</p>"};
+    window.__CURRENT_POST_OBJ = {"id": "yuva-sangharsh-aur-vijay-motivation", "mediaType": "image", "imageUrl": "https://files.catbox.moe/l5akk9.jpg", "title": "युवा संघर्ष और विजय: जब हौसला बड़ा हो तो हर बाधा घुटने टेक देती है", "quote": "परिस्थितियाँ चाहे जैसी भी हों, अपने हौसले को कान्हा के चरणों में समर्पित करो। मेहनत तुम्हारी होगी और विजय परमात्मा की।", "shortDesc": "सपनों की राह में मुश्किलें आएँ तो रुकना मत। श्री कृष्ण का यह संदेश आपके भीतर असीम ऊर्जा और उत्साह भर देगा।", "category": "युवा प्रेरणा (Motivation)", "categorySlug": "youth-motivation", "date": "10 अक्टूबर 2026", "isoDate": "2026-10-10", "author": "Krishna Vibez", "readTime": "पढ़ने का समय: 3 मिनट", "altText": "युवा संघर्ष और विजय — Youth Success Motivation Quotes Krishna Vibez 4K Wallpaper", "comments": [{"name": "हर्षित तोमर", "text": "हर युवा को यह बात दिल में बैठा लेनी चाहिए। संघर्ष ही जीवन है। 🚩 जय श्री कृष्णा!", "time": "30 मिनट पहले"}, {"name": "मनोज सिंह", "text": "शानदार वॉलपेपर और विचार! रोज़ नया पोस्ट देखकर दिन बन जाता है।", "time": "3 घंटे पहले"}], "tags": ["Motivation", "सफलता", "संघर्ष", "युवा शक्ति", "जीत"], "content": "<h3>🪷 संघर्ष ही जीवन का दूसरा नाम है</h3><p>कुरुक्षेत्र के विशाल मैदान में जब सेनाएँ आमने-सामने खड़ी थीं, तो संघर्ष निश्चित था। जो भागते हैं, वे कायर कहलाते हैं, लेकिन जो डटकर मुकाबला करते हैं, भगवान स्वयं उनके रथ के सारथी बन जाते हैं।</p><h3>🌟 सफलता के 3 स्वर्णिम नियम</h3><p>1. <strong>अनुशासन (Discipline):</strong> प्रेरणा आपको शुरुआत कराती है, लेकिन अनुशासन आपको मंजिल तक पहुँचाता है।</p><p>2. <strong>कभी हार न मानने की जिद:</strong> गिरना असफलता नहीं है, बल्कि गिरकर न उठना असली असफलता है।</p><p>3. <strong>ईश्वर पर अटूट भरोसा:</strong> अपनी मेहनत पूरी रखिए और परिणाम गोविंद के हाथों में सौंप दीजिए।</p>"};
   </script>
 </body>
 </html>

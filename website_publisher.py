@@ -9,6 +9,7 @@ import os
 import sys
 import json
 import re
+import uuid
 from datetime import datetime
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
@@ -115,8 +116,8 @@ def generate_article(quote, category, is_video=False):
     return title, content
 
 def generate_unique_post_id():
-    """Generates a canonical, timestamped post ID."""
-    return f"krishna-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    """Generates an evergreen, year-free post ID."""
+    return f"krishna-{uuid.uuid4().hex[:12]}"
 
 def ping_search_engines(post_id):
     """
@@ -255,11 +256,8 @@ def publish_to_website(media_url, caption, is_video=False, custom_post_id=None, 
         elif is_video:
             alt_text = f"श्री कृष्ण 4K दिव्य रील वीडियो — {quote[:75]} — Krishna Vibez Reels WhatsApp Status"
             read_time = "देखने का समय: 2 मिनट (Reel)"
-            yt_match = re.search(r"(?:shorts\/|v=|youtu\.be\/|\/v\/|\/embed\/)([a-zA-Z0-9_-]{11})", str(media_url))
-            if yt_match:
-                thumbnail_url = f"https://i.ytimg.com/vi/{yt_match.group(1)}/hqdefault.jpg"
-            else:
-                thumbnail_url = media_url
+            # i.ytimg.com hqdefault.jpg URLs frequently return 404; use a bundled local JPEG.
+            thumbnail_url = "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg"
         else:
             alt_text = f"श्री कृष्ण 4K HD वॉलपेपर — {quote[:75]} — Krishna Vibez Wallpaper"
             read_time = "पढ़ने का समय: 3 मिनट"
@@ -280,10 +278,6 @@ def publish_to_website(media_url, caption, is_video=False, custom_post_id=None, 
             "author": "Krishna Vibez",
             "readTime": read_time,
             "altText": alt_text,
-            "views": 1250,
-            "likes": 480,
-            "shares": 160,
-            "downloads": 320,
             "comments": [
                 {"name": "राधे भक्त", "text": "अति पावन और सुंदर दर्शन! जय श्री कृष्णा 🙏", "time": "अभी-अभी"}
             ],

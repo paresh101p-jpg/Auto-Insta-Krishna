@@ -29,7 +29,7 @@ articles_data = [
         "slug": "diwali-spiritual-significance-krishna-naraka-chaturdashi",
         "title": "दिवाली का आध्यात्मिक रहस्य: दीपों का महापर्व, श्री कृष्ण द्वारा नरकासुर वध और घर में सुख-समृद्धि के अचूक नियम",
         "meta_desc": "दिवाली 2026 पर जानिए दीपों का वास्तविक आध्यात्मिक अर्थ, भगवान श्री कृष्ण द्वारा नरकासुर वध की पावन कथा, लक्ष्मी पूजन विधि और जीवन से अंधकार मिटाने के गुप्त सूत्र।",
-        "image": "https://files.catbox.moe/3g5io2.jpg",
+        "image": "https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg",
         "tags": ["Diwali", "Deepawali", "KrishnaVibez", "NarakaChaturdashi", "LakshmiPuja", "SpiritualWisdom"],
         "date": "2026-11-06T10:00:00+05:30",
         "headings": [
@@ -47,7 +47,7 @@ articles_data = [
         "slug": "new-year-spiritual-resolutions-bhagavad-gita",
         "title": "नव वर्ष पर जीवन बदलने वाले आध्यात्मिक संकल्प: श्रीमद्भगवद्गीता के 7 दिव्य सूत्र जो 2026 को बनाएंगे सर्वश्रेष्ठ",
         "meta_desc": "नए साल पर बनाइए स्थायी संकल्प। जानिए भगवद्गीता के वे 7 शक्तिशाली सूत्र जो आपके मन को शांत, कर्म को श्रेष्ठ और जीवन को तनावमुक्त बनाएंगे।",
-        "image": "https://files.catbox.moe/6rl8iv.png",
+        "image": "https://krishnavibez.in/images/articles/gita-jayanti-hero-raw.jpg",
         "tags": ["NewYear", "BhagavadGita", "KrishnaQuotes", "Motivation", "SelfDiscipline", "SpiritualGrowth"],
         "date": "2026-11-06T11:00:00+05:30",
         "headings": [
@@ -66,7 +66,7 @@ articles_data = [
         "slug": "makar-sankranti-uttarayan-sun-worship-spiritual-flying",
         "title": "मकर संक्रांति और उत्तरायण का आध्यात्मिक विज्ञान: सूर्य देव की कृपा, भीष्म पितामह की इच्छा मृत्यु और पतंग का दार्शनिक संदेश",
         "meta_desc": "मकर संक्रांति और उत्तरायण का वैज्ञानिक और आध्यात्मिक रहस्य जानिए। सूर्य की दक्षिणायन से उत्तरायण यात्रा, तिल-गुड़ का महत्व और भीष्म पितामह का मोक्ष।",
-        "image": "https://files.catbox.moe/3g5io2.jpg",
+        "image": "https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg",
         "tags": ["MakarSankranti", "Uttarayan", "SuryaDev", "KiteFestival", "BhismaPitamah", "SanatanDharma"],
         "date": "2026-11-06T12:00:00+05:30",
         "headings": [
@@ -84,7 +84,7 @@ articles_data = [
         "slug": "spiritual-love-radha-krishna-valentine-pure-devotion",
         "title": "सच्चे प्रेम की पराकाष्ठा: श्री राधा-कृष्ण का अमर प्रेम, आकर्षण और समर्पण का अंतर एवं आधुनिक युग में पवित्र रिश्तों का सूत्र",
         "meta_desc": "वैलेंटाइन डे पर जानिए वासना और प्रेम का अंतर। भगवान श्री कृष्ण और राधा रानी का दिव्य प्रेम हमें क्या सिखाता है? रिश्तों में विश्वास और समर्पण के नियम।",
-        "image": "https://files.catbox.moe/6rl8iv.png",
+        "image": "https://krishnavibez.in/images/articles/gita-jayanti-hero-raw.jpg",
         "tags": ["RadhaKrishna", "DivineLove", "ValentineDay", "PureLove", "Bhakti", "SpiritualWisdom"],
         "date": "2026-11-06T13:00:00+05:30",
         "headings": [
@@ -102,7 +102,7 @@ articles_data = [
         "slug": "holi-spiritual-significance-braj-bhakt-prahlad",
         "title": "होली का पावन आध्यात्मिक रहस्य: भक्त प्रह्लाद की अटूट आस्था, कामदेव भस्म और ब्रज की दिव्य कृष्ण-राधा लठमार होली",
         "meta_desc": "होली केवल रंगों का खेल नहीं, बल्कि अहंकार पर भक्ति की विजय है। जानिए होलिका दहन का रहस्य, भक्त प्रह्लाद की कथा और ब्रज की अलौकिक फाग लीला।",
-        "image": "https://files.catbox.moe/3g5io2.jpg",
+        "image": "https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg",
         "tags": ["HoliFestival", "BrajKiHoli", "BhaktPrahlad", "HolikaDahan", "RadhaKrishnaHoli", "Vrindavan"],
         "date": "2026-11-06T14:00:00+05:30",
         "headings": [

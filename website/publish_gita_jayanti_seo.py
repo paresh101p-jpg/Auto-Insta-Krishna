@@ -42,7 +42,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
   <meta property="og:url" content="{CANONICAL_URL}">
   <meta property="og:title" content="{TITLE}">
   <meta property="og:description" content="{META_DESC}">
-  <meta property="og:image" content="https://files.catbox.moe/3g5io2.jpg">
+  <meta property="og:image" content="https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta property="og:locale" content="hi_IN">
@@ -51,7 +51,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{TITLE}">
   <meta name="twitter:description" content="{META_DESC}">
-  <meta name="twitter:image" content="https://files.catbox.moe/3g5io2.jpg">
+  <meta name="twitter:image" content="https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg">
 
   <!-- Robots & AI Crawlers Directives -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -92,7 +92,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
         }},
         "headline": "{TITLE}",
         "description": "{META_DESC}",
-        "image": "https://files.catbox.moe/3g5io2.jpg",
+        "image": "https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg",
         "datePublished": "{NOW_ISO}",
         "dateModified": "{NOW_ISO}",
         "inLanguage": "hi-IN",
@@ -126,7 +126,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
             "@type": "ListItem",
             "position": 2,
             "name": "आध्यात्मिक लेख",
-            "item": "https://krishnavibez.in/articles.html"
+            "item": "https://krishnavibez.in/articles"
           }},
           {{
             "@type": "ListItem",
@@ -405,7 +405,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
       <span>🏷️ <b>श्रेणी:</b> भगवद्गीता सार एवं एकादशी रहस्य</span>
     </div>
 
-    <img src="https://files.catbox.moe/3g5io2.jpg" alt="कुरुक्षेत्र में भगवान श्री कृष्ण द्वारा अर्जुन को गीता उपदेश" class="article-featured-img">
+    <img src="https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg" alt="कुरुक्षेत्र में भगवान श्री कृष्ण द्वारा अर्जुन को गीता उपदेश" class="article-featured-img">
 
     <!-- Table of Contents -->
     <div class="toc-box">
@@ -626,7 +626,7 @@ def update_articles_html(articles_page_path):
       <!-- Featured Gita Jayanti Special Article Card -->
       <article class="article-card" style="border: 2px solid rgba(255, 153, 51, 0.4); box-shadow: 0 8px 24px rgba(255, 153, 51, 0.1);">
         <div class="article-badge" style="background: #ff9933; color: #fff;">🪷 महापर्व विशेषांक</div>
-        <img src="https://files.catbox.moe/3g5io2.jpg" alt="गीता जयंती और मोक्षदा एकादशी 2026" class="article-card-img" loading="lazy">
+        <img src="https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg" alt="गीता जयंती और मोक्षदा एकादशी 2026" class="article-card-img" loading="lazy">
         <div class="article-card-body">
           <div class="article-card-meta">📅 21 नवंबर 2026 · ⏱️ 8 मिनट पठन</div>
           <h2 class="article-card-title"><a href="/articles/{ARTICLE_FILE}">{TITLE}</a></h2>

@@ -102,7 +102,7 @@ const SecurityGuard = {
 
   // 4. Anti-Flooding Rate Limiter (Cooldown between comment submissions)
   validateCommentRateLimit() {
-    const lastTime = parseInt(localStorage.getItem('kv_last_comment_ts') || '0', 10);
+    const lastTime = parseInt(SafeStorage.get('kv_last_comment_ts') || '0', 10);
     const now = Date.now();
     const cooldownMs = 10000; // 10 seconds cooldown
     
@@ -118,7 +118,7 @@ const SecurityGuard = {
 
   // Record comment submission timestamp
   recordCommentSubmission() {
-    localStorage.setItem('kv_last_comment_ts', Date.now().toString());
+    SafeStorage.set('kv_last_comment_ts', Date.now().toString());
   },
 
   // 5. Safe LocalStorage JSON Parser (Prevents JSON injection and corrupted crashes)
@@ -134,23 +134,46 @@ const SecurityGuard = {
   }
 };
 
-/* =========================================================
-   STATS & INTERACTION MANAGER (LocalStorage + Real Metrics)
-   ========================================================= */
-const StatsManager = {
-  // Get combined stats (base mock data + actual local user interactions)
-  getStats(postId) {
-    const post = getPostById(postId);
-    const baseViews = post ? (post.views || 2400) : 1500;
-    const baseLikes = post ? (post.likes || 1200) : 800;
-    const baseShares = post ? (post.shares || 350) : 200;
-    const baseDownloads = post ? (post.downloads || 600) : 400;
+/* SafeStorage: never let blocked/private storage break rendering. */
+const SafeStorage = {
+  get(key, fallback = null) {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+    catch (e) { return fallback; }
+  },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} },
+  remove(key) { try { localStorage.removeItem(key); } catch (e) {} },
+  sessionGet(key, fallback = null) {
+    try { const v = sessionStorage.getItem(key); return v === null ? fallback : v; }
+    catch (e) { return fallback; }
+  },
+  sessionSet(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
+};
 
-    const userLiked = localStorage.getItem(`kv_liked_${postId}`) === 'true';
+/* =========================================================
+   STATS & INTERACTION MANAGER (Real browser interactions only)
+   ========================================================= */
+// Show an em dash instead of a fabricated number when no real count exists.
+function formatStatCount(value) {
+  const n = Number(value) || 0;
+  return n > 0 ? n.toLocaleString('en-IN') : '—';
+}
+// Backwards-compatible name used by the post detail templates.
+function formatMetricNumber(value) { return formatStatCount(value); }
+
+const StatsManager = {
+  // Only count interactions actually recorded in this browser.
+  // Static "mock" numbers in posts-data.js are intentionally not used.
+  getStats(postId) {
+    const baseViews = 0;
+    const baseLikes = 0;
+    const baseShares = 0;
+    const baseDownloads = 0;
+
+    const userLiked = SafeStorage.get(`kv_liked_${postId}`) === 'true';
     const localLikeDelta = userLiked ? 1 : 0;
-    const localViews = parseInt(localStorage.getItem(`kv_views_${postId}`) || '0', 10);
-    const localShares = parseInt(localStorage.getItem(`kv_shares_${postId}`) || '0', 10);
-    const localDownloads = parseInt(localStorage.getItem(`kv_downloads_${postId}`) || '0', 10);
+    const localViews = parseInt(SafeStorage.get(`kv_views_${postId}`) || '0', 10);
+    const localShares = parseInt(SafeStorage.get(`kv_shares_${postId}`) || '0', 10);
+    const localDownloads = parseInt(SafeStorage.get(`kv_downloads_${postId}`) || '0', 10);
 
     const comments = this.getComments(postId);
 
@@ -167,21 +190,21 @@ const StatsManager = {
   // Record a page/card view (once per browser session per post)
   recordView(postId) {
     const sessionKey = `kv_viewed_${postId}`;
-    if (!sessionStorage.getItem(sessionKey)) {
-      sessionStorage.setItem(sessionKey, '1');
-      const cur = parseInt(localStorage.getItem(`kv_views_${postId}`) || '0', 10);
-      localStorage.setItem(`kv_views_${postId}`, (cur + 1).toString());
+    if (!SafeStorage.sessionGet(sessionKey)) {
+      SafeStorage.sessionSet(sessionKey, '1');
+      const cur = parseInt(SafeStorage.get(`kv_views_${postId}`) || '0', 10);
+      SafeStorage.set(`kv_views_${postId}`, (cur + 1).toString());
     }
   },
 
   // Toggle user like
   toggleLike(postId) {
-    const isLiked = localStorage.getItem(`kv_liked_${postId}`) === 'true';
+    const isLiked = SafeStorage.get(`kv_liked_${postId}`) === 'true';
     const newLiked = !isLiked;
     if (newLiked) {
-      localStorage.setItem(`kv_liked_${postId}`, 'true');
+      SafeStorage.set(`kv_liked_${postId}`, 'true');
     } else {
-      localStorage.removeItem(`kv_liked_${postId}`);
+      SafeStorage.remove(`kv_liked_${postId}`);
     }
     return {
       isLiked: newLiked,
@@ -191,15 +214,15 @@ const StatsManager = {
 
   // Increment shares
   incrementShare(postId) {
-    const cur = parseInt(localStorage.getItem(`kv_shares_${postId}`) || '0', 10);
-    localStorage.setItem(`kv_shares_${postId}`, (cur + 1).toString());
+    const cur = parseInt(SafeStorage.get(`kv_shares_${postId}`) || '0', 10);
+    SafeStorage.set(`kv_shares_${postId}`, (cur + 1).toString());
     return this.getStats(postId);
   },
 
   // Increment downloads
   incrementDownload(postId) {
-    const cur = parseInt(localStorage.getItem(`kv_downloads_${postId}`) || '0', 10);
-    localStorage.setItem(`kv_downloads_${postId}`, (cur + 1).toString());
+    const cur = parseInt(SafeStorage.get(`kv_downloads_${postId}`) || '0', 10);
+    SafeStorage.set(`kv_downloads_${postId}`, (cur + 1).toString());
     return this.getStats(postId);
   },
 
@@ -207,7 +230,7 @@ const StatsManager = {
   getComments(postId) {
     const post = getPostById(postId);
     const baseComments = (post && Array.isArray(post.comments)) ? post.comments : [];
-    const userComments = SecurityGuard.safeJsonParse(localStorage.getItem(`kv_comments_${postId}`), []);
+    const userComments = SecurityGuard.safeJsonParse(SafeStorage.get(`kv_comments_${postId}`), []);
     return [...userComments, ...baseComments];
   },
 
@@ -239,11 +262,11 @@ const StatsManager = {
       timestamp: Date.now()
     };
 
-    let userComments = SecurityGuard.safeJsonParse(localStorage.getItem(`kv_comments_${postId}`), []);
+    let userComments = SecurityGuard.safeJsonParse(SafeStorage.get(`kv_comments_${postId}`), []);
     userComments.unshift(newComment);
 
-    localStorage.setItem(`kv_comments_${postId}`, JSON.stringify(userComments));
-    localStorage.setItem('kv_saved_username', cleanName);
+    SafeStorage.set(`kv_comments_${postId}`, JSON.stringify(userComments));
+    SafeStorage.set('kv_saved_username', cleanName);
     SecurityGuard.recordCommentSubmission();
 
     return {
@@ -344,25 +367,23 @@ function renderSinglePostCard(post) {
   const videoUrl = post.videoUrl || (post.imageUrl && post.imageUrl.endsWith('.mp4') ? post.imageUrl : null);
   const isDirectMp4 = Boolean(videoUrl && videoUrl.endsWith('.mp4'));
 
-  let posterImg = 'https://files.catbox.moe/yt84ra.jpg';
-  if (ytId) {
-    posterImg = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
-  } else if (post.imageUrl && !post.imageUrl.endsWith('.mp4') && !post.imageUrl.includes('youtube')) {
-    posterImg = post.imageUrl;
-  }
+  // Prefer the post's own image; remote YouTube thumbnails frequently 404.
+  let posterImg = (post.imageUrl && !post.imageUrl.endsWith('.mp4'))
+    ? post.imageUrl
+    : 'https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';
 
   const seoAlt = getSeoAltText(post, isVideo);
   const targetUrl = post.articleUrl || `/post/${post.id}`;
 
   const mediaHtml = isVideo ? `
     <div class="video-card-thumb-wrap" onmouseenter="previewCardVideo(this)" onmouseleave="stopCardVideo(this)">
-      <img class="card-img video-poster-img" src="${posterImg}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://files.catbox.moe/yt84ra.jpg';">
+      <img class="card-img video-poster-img" src="${posterImg}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
       <video class="card-img video-hover-element" data-src="${isDirectMp4 ? videoUrl : ''}" preload="none" muted playsinline loop style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;"></video>
       <div class="video-play-overlay">▶</div>
       <span class="video-reel-pill">4K REEL</span>
     </div>
   ` : `
-    <img class="card-img" src="${post.imageUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://files.catbox.moe/yt84ra.jpg';">
+    <img class="card-img" src="${post.imageUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
   `;
 
   return `
@@ -372,7 +393,7 @@ function renderSinglePostCard(post) {
           ${mediaHtml}
         </a>
         <span class="card-overlay-badge">${isVideo ? '🎬' : '🪷'} ${escapeHtml(post.category)}</span>
-        <span class="card-stats-badge">👁️ <span class="view-num-${post.id}">${stats.views.toLocaleString('en-IN')}</span></span>
+        <span class="card-stats-badge">👁️ <span class="view-num-${post.id}">${formatStatCount(stats.views)}</span></span>
       </div>
       <div class="card-body">
         <div class="card-date-row">
@@ -392,7 +413,7 @@ function renderSinglePostCard(post) {
         <!-- Interactive Real Metrics Strip -->
         <div class="card-metrics-strip">
           <span class="metric-item" title="कुल दर्शन (Views)">
-            👁️ <strong class="view-num-${post.id}">${stats.views.toLocaleString('en-IN')}</strong>
+            👁️ <strong class="view-num-${post.id}">${formatStatCount(stats.views)}</strong>
           </span>
           
           <span class="metric-item interactive ${stats.isLiked ? 'like-active' : ''}" 
@@ -402,7 +423,7 @@ function renderSinglePostCard(post) {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="${stats.isLiked ? '#FF4757' : 'none'}" stroke="currentColor" stroke-width="2">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            <strong class="like-num-${post.id}">${stats.likes.toLocaleString('en-IN')}</strong>
+            <strong class="like-num-${post.id}">${formatStatCount(stats.likes)}</strong>
           </span>
 
           <a href="/post/${post.id}#commentsSection" class="metric-item interactive" style="color:inherit;text-decoration:none;" title="भक्त टिप्पणियाँ">
@@ -410,11 +431,11 @@ function renderSinglePostCard(post) {
           </a>
 
           <span class="metric-item" title="कुल शेयर (Shares)">
-            📲 <strong class="share-num-${post.id}">${stats.shares.toLocaleString('en-IN')}</strong>
+            📲 <strong class="share-num-${post.id}">${formatStatCount(stats.shares)}</strong>
           </span>
 
           <span class="metric-item" title="वॉलपेपर / रील डाउनलोड">
-            ⬇️ <strong class="dl-num-${post.id}">${stats.downloads.toLocaleString('en-IN')}</strong>
+            ⬇️ <strong class="dl-num-${post.id}">${formatStatCount(stats.downloads)}</strong>
           </span>
         </div>
 
@@ -569,7 +590,7 @@ function toggleFeedLike(postId, event) {
   
   // Update all instances of like counts for this post
   document.querySelectorAll(`.like-num-${postId}`).forEach(el => {
-    el.textContent = result.stats.likes.toLocaleString('en-IN');
+    el.textContent = formatStatCount(result.stats.likes);
   });
 
   const cardBtn = document.getElementById(`card-like-${postId}`);
@@ -844,12 +865,12 @@ function shareOnWhatsApp(postId) {
 
   // Update visible share counts
   document.querySelectorAll(`.share-num-${postId}`).forEach(el => {
-    el.textContent = updatedStats.shares.toLocaleString('en-IN');
+    el.textContent = formatStatCount(updatedStats.shares);
   });
 
   const detailShares = document.getElementById('dShares');
   if (detailShares) {
-    detailShares.textContent = updatedStats.shares.toLocaleString('en-IN');
+    detailShares.textContent = formatStatCount(updatedStats.shares);
   }
 
   const currentUrl = `${window.location.origin}/post/${encodeURIComponent(post.id)}`;
@@ -919,11 +940,11 @@ async function downloadHdWallpaper(postId) {
   // Increment download metric
   const updatedStats = StatsManager.incrementDownload(postId);
   document.querySelectorAll(`.dl-num-${postId}`).forEach(el => {
-    el.textContent = updatedStats.downloads.toLocaleString('en-IN');
+    el.textContent = formatStatCount(updatedStats.downloads);
   });
   const detailDls = document.getElementById('dDownloads');
   if (detailDls) {
-    detailDls.textContent = updatedStats.downloads.toLocaleString('en-IN');
+    detailDls.textContent = formatStatCount(updatedStats.downloads);
   }
 }
 
@@ -954,11 +975,15 @@ function copyQuote(postId) {
   if (!post) return;
 
   const textToCopy = `"${post.quote}" — श्री कृष्ण (via krishnavibez.in)`;
-  navigator.clipboard.writeText(textToCopy).then(() => {
-    showToast('✨ सुविचार कॉपी हो गया!');
-  }).catch(() => {
-    showToast('⚠️ कॉपी नहीं हो सका');
-  });
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      showToast('✨ सुविचार कॉपी हो गया!');
+    }).catch(() => {
+      showToast(fallbackCopyText(textToCopy) ? '✨ सुविचार कॉपी हो गया!' : '⚠️ कॉपी नहीं हो सका');
+    });
+  } else {
+    showToast(fallbackCopyText(textToCopy) ? '✨ सुविचार कॉपी हो गया!' : '⚠️ कॉपी नहीं हो सका');
+  }
 }
 
 // 7. Ambient Flute Sound Generator (Web Audio API - Zero MP3 dependency)
@@ -1123,3 +1148,32 @@ document.addEventListener('click', (e) => {
   }
 });
 
+
+// Hero "नया विचार" button — cycles through real published thoughts.
+window.shuffleHeroThought = function shuffleHeroThought(event) {
+  if (event) { event.preventDefault(); event.stopPropagation(); }
+  const titleEl = document.getElementById('heroThoughtTitle');
+  const descEl = document.getElementById('heroThoughtDesc');
+  if (!titleEl || !descEl) return;
+  const pool = (typeof KRISHNA_POSTS !== 'undefined' && Array.isArray(KRISHNA_POSTS))
+    ? KRISHNA_POSTS
+    : (Array.isArray(window.KRISHNA_POSTS) ? window.KRISHNA_POSTS : []);
+  if (!pool.length) return;
+  const post = pool[Math.floor(Math.random() * pool.length)];
+  titleEl.textContent = post.quote || post.title || titleEl.textContent;
+  descEl.textContent = post.shortDesc || post.quote || descEl.textContent;
+};
+
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}

@@ -171,6 +171,593 @@
         "source": "/post",
         "destination": "/post.html"
       }
+    ],
+    "redirects": [
+      {
+        "source": "/post/krishna-20261016-143155",
+        "destination": "/post/darshan-143155",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261017-023110",
+        "destination": "/post/darshan-023110",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261017-084357",
+        "destination": "/post/darshan-084357",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261018-033839",
+        "destination": "/post/darshan-033839",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261018-051508",
+        "destination": "/post/darshan-051508",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261018-083146",
+        "destination": "/post/darshan-083146",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261018-143152",
+        "destination": "/post/darshan-143152",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261019-023405",
+        "destination": "/post/darshan-023405",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261019-083155",
+        "destination": "/post/darshan-083155",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261019-143256",
+        "destination": "/post/darshan-143256",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261020-023356",
+        "destination": "/post/darshan-023356",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261020-083204",
+        "destination": "/post/darshan-083204",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261021-023159",
+        "destination": "/post/darshan-023159",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261021-083349",
+        "destination": "/post/darshan-083349",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261021-143153",
+        "destination": "/post/darshan-143153",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261022-041307",
+        "destination": "/post/darshan-041307",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261022-052200",
+        "destination": "/post/darshan-052200",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261022-052907",
+        "destination": "/post/darshan-052907",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261022-054730",
+        "destination": "/post/darshan-054730",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261022-083156",
+        "destination": "/post/darshan-083156",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261022-143249",
+        "destination": "/post/darshan-143249",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261023-023142",
+        "destination": "/post/darshan-023142",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261023-083340",
+        "destination": "/post/darshan-083340",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261024-023235",
+        "destination": "/post/darshan-023235",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261024-083355",
+        "destination": "/post/darshan-083355",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261024-143244",
+        "destination": "/post/darshan-143244",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261025-023218",
+        "destination": "/post/darshan-023218",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261025-083410",
+        "destination": "/post/darshan-083410",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261025-143215",
+        "destination": "/post/darshan-143215",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261026-023238",
+        "destination": "/post/darshan-023238",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261026-092104",
+        "destination": "/post/darshan-092104",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261026-123235",
+        "destination": "/post/darshan-123235",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261026-143223",
+        "destination": "/post/darshan-143223",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261027-023613",
+        "destination": "/post/darshan-023613",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261027-084601",
+        "destination": "/post/darshan-084601",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261027-145210",
+        "destination": "/post/darshan-145210",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261028-023153",
+        "destination": "/post/darshan-023153",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261028-143319",
+        "destination": "/post/darshan-143319",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261029-024214",
+        "destination": "/post/darshan-024214",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261029-143532",
+        "destination": "/post/darshan-143532",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261030-023316",
+        "destination": "/post/darshan-023316",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261030-083346",
+        "destination": "/post/darshan-083346",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261030-144213",
+        "destination": "/post/darshan-144213",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261031-023225",
+        "destination": "/post/darshan-023225",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261031-083512",
+        "destination": "/post/darshan-083512",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261031-143225",
+        "destination": "/post/darshan-143225",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261101-083430",
+        "destination": "/post/darshan-083430",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261101-143334",
+        "destination": "/post/darshan-143334",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261102-023852",
+        "destination": "/post/darshan-023852",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261102-083556",
+        "destination": "/post/darshan-083556",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261102-143230",
+        "destination": "/post/darshan-143230",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261103-023647",
+        "destination": "/post/darshan-023647",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261103-083853",
+        "destination": "/post/darshan-083853",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261103-143304",
+        "destination": "/post/darshan-143304",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261104-023251",
+        "destination": "/post/darshan-023251",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261104-083942",
+        "destination": "/post/darshan-083942",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261104-143308",
+        "destination": "/post/darshan-143308",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261105-023253",
+        "destination": "/post/darshan-023253",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261105-083258",
+        "destination": "/post/darshan-083258",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261105-143259",
+        "destination": "/post/darshan-143259",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261106-023212",
+        "destination": "/post/darshan-023212",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261106-090128",
+        "destination": "/post/darshan-090128",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261106-143438",
+        "destination": "/post/darshan-143438",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261107-023426",
+        "destination": "/post/darshan-023426",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261107-143524",
+        "destination": "/post/darshan-143524",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261108-023211",
+        "destination": "/post/darshan-023211",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261108-051926",
+        "destination": "/post/darshan-a35ee795",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261108-060931",
+        "destination": "/post/darshan-060931",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261108-083250",
+        "destination": "/post/darshan-083250",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261108-091903",
+        "destination": "/post/darshan-44179b73",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261108-143645",
+        "destination": "/post/darshan-143645",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261109-023622",
+        "destination": "/post/darshan-023622",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261109-083734",
+        "destination": "/post/darshan-083734",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261109-100315",
+        "destination": "/post/darshan-100315",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261109-143707",
+        "destination": "/post/darshan-143707",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261110-024012",
+        "destination": "/post/darshan-024012",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261110-083811",
+        "destination": "/post/darshan-083811",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261110-102017",
+        "destination": "/post/darshan-c5101c24",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261110-143822",
+        "destination": "/post/darshan-143822",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261111-023505",
+        "destination": "/post/darshan-023505",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261111-084004",
+        "destination": "/post/darshan-084004",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261111-094147",
+        "destination": "/post/darshan-094147",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261112-024807",
+        "destination": "/post/darshan-024807",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261112-083519",
+        "destination": "/post/darshan-083519",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261112-100335",
+        "destination": "/post/darshan-100335",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261112-143247",
+        "destination": "/post/darshan-143247",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261113-023804",
+        "destination": "/post/darshan-023804",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261113-123401",
+        "destination": "/post/darshan-123401",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261113-204303",
+        "destination": "/post/darshan-50704fb6",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261114-023805",
+        "destination": "/post/darshan-023805",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261115-094203",
+        "destination": "/post/darshan-094203",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261115-113836",
+        "destination": "/post/darshan-113836",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261115-193144",
+        "destination": "/post/darshan-2be706de",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261116-023535",
+        "destination": "/post/darshan-023535",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261116-231005",
+        "destination": "/post/darshan-231005",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261117-023341",
+        "destination": "/post/darshan-023341",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261117-215454",
+        "destination": "/post/darshan-215454",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261118-023446",
+        "destination": "/post/darshan-023446",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261118-213436",
+        "destination": "/post/darshan-213436",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261119-214717",
+        "destination": "/post/darshan-214717",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261120-023707",
+        "destination": "/post/darshan-023707",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261121-050250",
+        "destination": "/post/darshan-050250",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261121-201622",
+        "destination": "/post/darshan-3e187835",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261122-202907",
+        "destination": "/post/darshan-cb627b89",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261124-011154",
+        "destination": "/post/darshan-011154",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261124-231830",
+        "destination": "/post/darshan-231830",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261125-224334",
+        "destination": "/post/darshan-224334",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261126-223601",
+        "destination": "/post/darshan-223601",
+        "type": 301
+      },
+      {
+        "source": "/post/krishna-20261127-222051",
+        "destination": "/post/darshan-1f6d1e37",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-051926",
+        "destination": "/post/darshan-a35ee795",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-091903",
+        "destination": "/post/darshan-44179b73",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-102017",
+        "destination": "/post/darshan-c5101c24",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-193144",
+        "destination": "/post/darshan-2be706de",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-201622",
+        "destination": "/post/darshan-3e187835",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-202907",
+        "destination": "/post/darshan-cb627b89",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-204303",
+        "destination": "/post/darshan-50704fb6",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-222051",
+        "destination": "/post/darshan-1f6d1e37",
+        "type": 301
+      }
     ]
   }
 }

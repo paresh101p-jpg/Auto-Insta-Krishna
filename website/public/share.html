@@ -96,7 +96,7 @@
     </a>
   </div>
 
-  <script src="/posts-data.js"></script>
+  <script src="/js/posts-data.js"></script>
   <script>
     (function() {
       const urlParams = new URLSearchParams(window.location.search);
@@ -104,16 +104,18 @@
       let postQuote = urlParams.get('q') || "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।";
       
       // Look up quote from posts-data.js if not in url
-      if (!urlParams.get('q') && window.postsData && Array.isArray(window.postsData)) {
-        const found = window.postsData.find(p => p.id === postId);
+      if (!urlParams.get('q') && window.KRISHNA_POSTS && Array.isArray(window.KRISHNA_POSTS)) {
+        const found = window.KRISHNA_POSTS.find(p => p.id === postId);
         if (found && found.quote) {
           postQuote = found.quote;
-        } else if (window.postsData.length > 0) {
-          postQuote = window.postsData[0].quote;
+        } else if (window.KRISHNA_POSTS.length > 0) {
+          postQuote = window.KRISHNA_POSTS[0].quote;
         }
       }
 
-      const postUrl = "https://krishnavibez.in/post.html?id=" + encodeURIComponent(postId);
+      const postUrl = (postId && postId !== "today")
+        ? "https://krishnavibez.in/post/" + encodeURIComponent(postId)
+        : "https://krishnavibez.in/";
       const waChannel = "https://whatsapp.com/channel/0029VbDxJHk30LKNtj4Er62J";
       
       const shareText = 

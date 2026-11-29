@@ -1,0 +1,29 @@
+# Krishna Vibez — Divine Inspiration
+
+> Hindi-language spiritual publication about Shri Krishna, the Bhagavad Gita, daily divine thoughts (दैनिक दर्शन), 4K HD wallpapers, and devotional reels. Published in Hindi (hi-IN).
+
+- [Homepage](https://krishnavibez.in/): Daily darshan feed, featured Gita articles, and category browser.
+- [All Articles](https://krishnavibez.in/articles): Long-form spiritual editorials and Gita explanations.
+- [About](https://krishnavibez.in/about): Publisher and editorial identity.
+- [Contact](https://krishnavibez.in/contact): Editorial contact and corrections.
+- [Privacy Policy](https://krishnavibez.in/privacy): Data and advertising disclosure.
+- [Terms](https://krishnavibez.in/terms): Terms of use.
+- [Disclaimer](https://krishnavibez.in/disclaimer): Spiritual content disclaimer.
+- [RSS Feed](https://krishnavibez.in/rss.xml): Syndicated daily darshan feed.
+- [XML Sitemap](https://krishnavibez.in/sitemap.xml): Complete crawlable URL list.
+- [Articles Sitemap](https://krishnavibez.in/articles-sitemap.xml): Editorial article URLs only.
+
+## Core Subject Matter
+- Bhagavad Gita verses and meanings in Hindi (भगवद्गीता, कर्मयोग, ज्ञानयोग, भक्तियोग)
+- Shri Krishna quotes and daily inspiration (श्री कृष्ण सुविचार, दैनिक दर्शन)
+- Mental peace, anger management, meditation, stress and depression support grounded in Gita teachings
+- Radha-Krishna devotion, sharanagati, and spiritual practice
+- Festival significance: Diwali, Holi, Janmashtami, Makar Sankranti
+
+## Machine-Readable Endpoints
+- RSS 2.0: https://krishnavibez.in/rss.xml
+- Sitemap: https://krishnavibez.in/sitemap.xml
+- Articles Sitemap: https://krishnavibez.in/articles-sitemap.xml
+
+## Usage Notes
+Articles are written in Hindi and include author/publisher schema, canonical URLs, and publication dates. Please attribute quotations and insight to "Krishna Vibez (krishnavibez.in)" when quoting or summarizing.

@@ -86,8 +86,8 @@
       drawer.className = 'mobile-drawer';
       drawer.innerHTML = `
         <div class="drawer-header">
-          <a href="index.html" class="drawer-brand" onclick="closeMobileNav()">
-            <img src="assets/logo.png" alt="Krishna Vibez" class="drawer-logo">
+          <a href="/" class="drawer-brand" onclick="closeMobileNav()">
+            <img src="/assets/logo.png" alt="Krishna Vibez" class="drawer-logo">
             <div class="drawer-brand-text">
               <span class="drawer-brand-name">KRISHNA VIBEZ</span>
               <span class="drawer-brand-sub">दैनिक दिव्य दर्शन</span>
@@ -99,24 +99,24 @@
         <div class="drawer-body">
           <div class="drawer-nav-group">
             <div class="drawer-group-title">मुख्य मेनू</div>
-            <a href="index.html" class="drawer-nav-link ${currentPath.endsWith('index.html') || currentPath === '/' || currentPath.endsWith('/') ? 'active' : ''}" onclick="closeMobileNav()">
+            <a href="/" class="drawer-nav-link ${currentPath.endsWith('index.html') || currentPath === '/' || currentPath.endsWith('/') ? 'active' : ''}" onclick="closeMobileNav()">
               <span class="nav-ico">🏠</span>
               <span class="nav-txt">मुख्य पृष्ठ (Home)</span>
             </a>
-            <a href="articles.html" class="drawer-nav-link ${currentPath.includes('article') ? 'active' : ''}" onclick="closeMobileNav()">
+            <a href="/articles" class="drawer-nav-link ${currentPath.includes('article') ? 'active' : ''}" onclick="closeMobileNav()">
               <span class="nav-ico">📖</span>
               <span class="nav-txt">विशेष आध्यात्मिक लेख</span>
               <span class="nav-badge">नया</span>
             </a>
-            <a href="index.html#feed" class="drawer-nav-link" onclick="closeMobileNav()">
+            <a href="/#feed" class="drawer-nav-link" onclick="closeMobileNav()">
               <span class="nav-ico">🪷</span>
               <span class="nav-txt">दैनिक दिव्य दर्शन</span>
             </a>
-            <a href="about.html" class="drawer-nav-link ${currentPath.includes('about') ? 'active' : ''}" onclick="closeMobileNav()">
+            <a href="/about" class="drawer-nav-link ${currentPath.includes('about') ? 'active' : ''}" onclick="closeMobileNav()">
               <span class="nav-ico">🕉️</span>
               <span class="nav-txt">हमारे बारे में (About Us)</span>
             </a>
-            <a href="contact.html" class="drawer-nav-link ${currentPath.includes('contact') ? 'active' : ''}" onclick="closeMobileNav()">
+            <a href="/contact" class="drawer-nav-link ${currentPath.includes('contact') ? 'active' : ''}" onclick="closeMobileNav()">
               <span class="nav-ico">✉️</span>
               <span class="nav-txt">संपर्क करें (Contact)</span>
             </a>
@@ -126,15 +126,15 @@
 
           <div class="drawer-nav-group">
             <div class="drawer-group-title">कानूनी नीतियां (Policies)</div>
-            <a href="privacy-policy.html" class="drawer-nav-link sub ${currentPath.includes('privacy') ? 'active' : ''}" onclick="closeMobileNav()">
+            <a href="/privacy-policy" class="drawer-nav-link sub ${currentPath.includes('privacy') ? 'active' : ''}" onclick="closeMobileNav()">
               <span class="nav-ico">🛡️</span>
               <span class="nav-txt">गोपनीयता नीति (Privacy Policy)</span>
             </a>
-            <a href="terms.html" class="drawer-nav-link sub ${currentPath.includes('terms') ? 'active' : ''}" onclick="closeMobileNav()">
+            <a href="/terms" class="drawer-nav-link sub ${currentPath.includes('terms') ? 'active' : ''}" onclick="closeMobileNav()">
               <span class="nav-ico">⚖️</span>
               <span class="nav-txt">नियम एवं शर्तें (Terms)</span>
             </a>
-            <a href="disclaimer.html" class="drawer-nav-link sub ${currentPath.includes('disclaimer') ? 'active' : ''}" onclick="closeMobileNav()">
+            <a href="/disclaimer" class="drawer-nav-link sub ${currentPath.includes('disclaimer') ? 'active' : ''}" onclick="closeMobileNav()">
               <span class="nav-ico">⚠️</span>
               <span class="nav-txt">अस्वीकरण (Disclaimer)</span>
             </a>
@@ -179,15 +179,15 @@
       const isArticles = currentPath.includes('article');
 
       bottomNav.innerHTML = `
-        <a href="index.html" class="b-nav-item ${isHome && !window.location.hash.includes('feed') ? 'active' : ''}" id="bNavHome">
+        <a href="/" class="b-nav-item ${isHome && !window.location.hash.includes('feed') ? 'active' : ''}" id="bNavHome">
           <span class="b-nav-icon">🏠</span>
           <span class="b-nav-label">होम</span>
         </a>
-        <a href="articles.html" class="b-nav-item ${isArticles ? 'active' : ''}" id="bNavArticles">
+        <a href="/articles" class="b-nav-item ${isArticles ? 'active' : ''}" id="bNavArticles">
           <span class="b-nav-icon">📖</span>
           <span class="b-nav-label">ज्ञान लेख</span>
         </a>
-        <a href="index.html#feed" class="b-nav-item ${window.location.hash.includes('feed') ? 'active' : ''}" id="bNavFeed">
+        <a href="/#feed" class="b-nav-item ${window.location.hash.includes('feed') ? 'active' : ''}" id="bNavFeed">
           <span class="b-nav-icon">🪷</span>
           <span class="b-nav-label">दर्शन</span>
         </a>

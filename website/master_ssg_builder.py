@@ -48,13 +48,9 @@ def load_posts():
 def format_metric(num):
     try:
         n = int(num)
-        if n >= 1000000:
-            return f"{n/1000000:.1f}M"
-        elif n >= 1000:
-            return f"{n/1000:.1f}k"
-        return str(n)
+        return f"{n:,}" if n > 0 else '—'
     except Exception:
-        return str(num)
+        return '—'
 
 def build_post_html(post, template_html):
     post_id = post["id"]
@@ -74,10 +70,8 @@ def build_post_html(post, template_html):
     category = post.get("category") or "भगवद्गीता ज्ञान"
     author = post.get("author") or "Krishna Vibez"
     read_time = post.get("readTime") or ("देखने का समय: 2 मिनट (Reel)" if is_video else "पढ़ने का समय: 3 मिनट")
-    views = post.get("views", 1250)
-    likes = post.get("likes", 480)
-    shares = post.get("shares", 160)
-    downloads = post.get("downloads", 320)
+    # Never bake static engagement numbers into pages; StatsManager counts real browser interactions.
+    views = likes = shares = downloads = 0
     comments = post.get("comments") or []
     tags = post.get("tags") or ["श्री कृष्ण", "भगवद्गीता", "सुविचार", "4K Wallpaper", "Krishna Vibez"]
     seo_alt = post.get("altText") or f"श्री कृष्ण 4K HD दर्शन — {quote[:70]} — Krishna Vibez"
@@ -403,7 +397,7 @@ def main():
         desc = desc_m.group(1).strip() if desc_m else title
         
         url = f"https://krishnavibez.in/articles/{slug}"
-        img_url = "https://files.catbox.moe/x9e87u.jpg"
+        img_url = "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg"
         img_m = re.search(r'<meta\s+property="og:image"\s+content="(.*?)"', art_content)
         if img_m:
             img_url = img_m.group(1)

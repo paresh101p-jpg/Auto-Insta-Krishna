@@ -240,7 +240,7 @@ def build_complete_article_page(topic_meta, content_html):
     category = topic_meta["category"]
     meta_desc = topic_meta["meta_desc"]
     keywords = topic_meta["keywords"]
-    canonical_url = f"https://krishnavibez.in/articles/{slug}.html"
+    canonical_url = f"https://krishnavibez.in/articles/{slug}"
     now_ist = datetime.now(_IST)
     date_iso = now_ist.isoformat()
     display_date = now_ist.strftime("%d-%m-%Y")
@@ -284,7 +284,7 @@ def build_complete_article_page(topic_meta, content_html):
             "author": {
                 "@type": "Person",
                 "name": "Paresh Padsala",
-                "url": "https://krishnavibez.in/about.html"
+                "url": "https://krishnavibez.in/about"
             },
             "publisher": {
                 "@type": "Organization",
@@ -310,7 +310,7 @@ def build_complete_article_page(topic_meta, content_html):
                     "@type": "ListItem",
                     "position": 2,
                     "name": "आर्टिकल्स",
-                    "item": "https://krishnavibez.in/articles.html"
+                    "item": "https://krishnavibez.in/articles"
                 },
                 {
                     "@type": "ListItem",
@@ -637,7 +637,7 @@ def build_complete_article_page(topic_meta, content_html):
     </div>
 
     <div class="back-home">
-      <a href="https://krishnavibez.in/articles.html">← सभी विशेष आध्यात्मिक लेख पढ़ें</a>
+      <a href="https://krishnavibez.in/articles">← सभी विशेष आध्यात्मिक लेख पढ़ें</a>
     </div>
   </div>
 
@@ -663,13 +663,13 @@ def update_articles_index(topic_meta, hero_img):
           <span class="article-date">📅 {display_date}</span>
         </div>
         <h2 class="article-heading">
-          <a href="articles/{slug}.html">{title}</a>
+          <a href="/articles/{slug}">{title}</a>
         </h2>
         <p class="article-excerpt">{meta_desc[:145]}...</p>
       </div>
       <div class="article-bottom">
         <span class="article-readtime">⏱️ 8 मिनट पठन</span>
-        <a href="articles/{slug}.html" class="article-read-btn">पूरा पढ़ें →</a>
+        <a href="/articles/{slug}" class="article-read-btn">पूरा पढ़ें →</a>
       </div>
     </div>
 """
@@ -688,7 +688,7 @@ def update_sitemap(slug):
         return
     today_str = datetime.now(_IST).strftime("%Y-%m-%d")
     new_entry = f"""  <url>
-    <loc>https://krishnavibez.in/articles/{slug}.html</loc>
+    <loc>https://krishnavibez.in/articles/{slug}</loc>
     <lastmod>{today_str}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -696,7 +696,7 @@ def update_sitemap(slug):
 """
     with open(SITEMAP_FILE, "r", encoding="utf-8") as f:
         xml = f.read()
-    if f"/articles/{slug}.html" not in xml:
+    if f"/articles/{slug}" not in xml:
         xml = xml.replace('</urlset>', new_entry + '</urlset>')
         with open(SITEMAP_FILE, "w", encoding="utf-8") as f:
             f.write(xml)
@@ -710,7 +710,7 @@ def update_rss(topic_meta, hero_img):
     meta_desc = topic_meta["meta_desc"]
     category = topic_meta["category"]
     now_rfc = datetime.now(_IST).strftime("%a, %d %b %Y %H:%M:%S +0530")
-    article_url = f"https://krishnavibez.in/articles/{slug}.html"
+    article_url = f"https://krishnavibez.in/articles/{slug}"
 
     item_xml = f"""    <item>
       <title>{title}</title>
@@ -788,7 +788,7 @@ def post_to_facebook(topic_meta, hero_img):
     title = topic_meta["title"]
     category = topic_meta["category"]
     meta_desc = topic_meta["meta_desc"]
-    article_url = f"https://krishnavibez.in/articles/{slug}.html"
+    article_url = f"https://krishnavibez.in/articles/{slug}"
 
     caption = f"""🪷 {category} — विशेष आध्यात्मिक लेख 🪷
 
@@ -884,7 +884,7 @@ def run_pipeline():
     update_articles_index(topic_meta, hero_img)
     update_sitemap(topic_meta["slug"])
     update_rss(topic_meta, hero_img)
-    ping_search_engines(f"https://krishnavibez.in/articles/{topic_meta['slug']}.html")
+    ping_search_engines(f"https://krishnavibez.in/articles/{topic_meta['slug']}")
 
     # 5. Post to Facebook (may be deferred until after Firebase deploy to avoid 404 link previews)
     skip_fb = os.environ.get("SKIP_FB_POST", "").strip().lower() in ("1", "true", "yes")
@@ -900,7 +900,7 @@ def run_pipeline():
 
     print("\n" + "=" * 70)
     print("🎉 DAILY ARTICLE ENGINE RUN COMPLETED SUCCESSFULLY!")
-    print(f"   Live URL: https://krishnavibez.in/articles/{topic_meta['slug']}.html")
+    print(f"   Live URL: https://krishnavibez.in/articles/{topic_meta['slug']}")
     print("=" * 70)
     return True
 

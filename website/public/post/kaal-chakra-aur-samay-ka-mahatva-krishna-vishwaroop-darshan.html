@@ -41,12 +41,6 @@
   <!-- RSS Feed for Google Discover & Fast Content Crawling -->
   <link rel="alternate" type="application/rss+xml" title="Krishna Vibez — दैनिक दिव्य दर्शन RSS Feed" href="https://krishnavibez.in/rss.xml">
 
-  <!-- Article Open Graph Meta for Google Discover & Social Feeds -->
-  <meta property="article:published_time" id="articlePubTime" content="2026-10-16T06:00:00+05:30">
-  <meta property="article:modified_time" id="articleModTime" content="2026-10-16T10:00:00+05:30">
-  <meta property="article:author" content="https://www.instagram.com/krishnavibez/">
-  <meta property="article:section" id="articleSection" content="दैनिक दर्शन">
-  <meta property="article:publisher" content="https://krishnavibez.in/">
 
   <!-- Favicon & Search Engine Brand Icons (Google Search & AI Overview) -->
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -145,19 +139,7 @@
         "caption": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो: समय की महाशक्ति और विश्वरूप दर्शन का रहस्य — Krishna Vibez",
         "width": 1200,
         "height": 1600
-      },
-      "interactionStatistic": [
-        {
-          "@type": "InteractionCounter",
-          "interactionType": "https://schema.org/LikeAction",
-          "userInteractionCount": 1920
-        },
-        {
-          "@type": "InteractionCounter",
-          "interactionType": "https://schema.org/CommentAction",
-          "userInteractionCount": 1
-        }
-      ]
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -173,7 +155,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "विश्वरूप दर्शन (Cosmic Vision & Time)",
-          "item": "https://krishnavibez.in/index.html#cosmic-vision"
+          "item": "https://krishnavibez.in/#cosmic-vision"
         },
         {
           "@type": "ListItem",
@@ -283,7 +265,7 @@
           <svg class="heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
-          <span class="media-like-count" id="detailMediaLikeCount">1.9k</span>
+          <span class="media-like-count" id="detailMediaLikeCount">—</span>
         </button>
         <span class="video-reel-pill">4K IMAGE</span>
       </div>
@@ -291,14 +273,14 @@
       <!-- Real Live Metrics & Engagement Strip -->
       <div class="detail-metrics-strip" id="detailMetricsStrip">
         <div class="detail-metric-box" title="कुल दर्शन (Views)">
-          👁️ <span><strong id="dViews">4.9k</strong> दर्शन (Views)</span>
+          👁️ <span><strong id="dViews">—</strong> दर्शन (Views)</span>
         </div>
 
         <div class="detail-metric-box interactive" id="dLikeBox" onclick="handleDetailLikeToggle()" title="पसंद करें (Like)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="dLikeSvg">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
-          <span><strong id="dLikes">1.9k</strong> Likes</span>
+          <span><strong id="dLikes">—</strong> Likes</span>
         </div>
 
         <a href="#commentsSection" class="detail-metric-box interactive" style="color:inherit;text-decoration:none;" title="भक्त टिप्पणियाँ देखें">
@@ -306,11 +288,11 @@
         </a>
 
         <div class="detail-metric-box" title="WhatsApp शेयर्स">
-          📲 <span><strong id="dShares">660</strong> Shares</span>
+          📲 <span><strong id="dShares">—</strong> Shares</span>
         </div>
 
         <div class="detail-metric-box" title="4K Wallpaper डाउनलोड्स">
-          ⬇️ <span><strong id="dDownloads">1.2k</strong> Downloads</span>
+          ⬇️ <span><strong id="dDownloads">—</strong> Downloads</span>
         </div>
       </div>
 
@@ -530,7 +512,7 @@
             <svg class="heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="${stats.isLiked ? '#FF4757' : 'none'}" stroke="${stats.isLiked ? '#FF4757' : '#ffffff'}" stroke-width="2">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            <span class="media-like-count" id="detailMediaLikeCount">${fmt(stats.likes)}</span>
+            <span class="media-like-count" id="detailMediaLikeCount">—</span>
           </button>
           <span class="video-reel-pill">${isVideo ? '4K REEL' : '4K IMAGE'}</span>
         `;
@@ -556,7 +538,7 @@
           document.getElementById('btnDownloadDetail').innerHTML = '⬇️ 4K Reel डाउनलोड (MP4)';
         } else {
           imgWrap.innerHTML = `
-            <img id="dImage" src="${mediaUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" class="post-detail-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://files.catbox.moe/yt84ra.jpg';">
+            <img id="dImage" src="${mediaUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" class="post-detail-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
             ${overlayHtml}
           `;
           document.getElementById('btnDownloadDetail').innerHTML = '⬇️ 4K Wallpaper डाउनलोड';
@@ -602,7 +584,7 @@
         document.getElementById('btnCopyDetail').onclick = () => copyQuote(post.id);
 
         // Pre-fill saved devotee name
-        const savedName = localStorage.getItem('kv_saved_username');
+        const savedName = SafeStorage.get('kv_saved_username');
         if (savedName) {
           document.getElementById('commentAuthor').value = savedName;
         }
@@ -714,9 +696,6 @@
         });
       }
 
-      const ratingCountNum = Math.max(stats.likes || 1250, 25);
-      const reviewCountNum = Math.max(stats.commentsCount || reviewsList.length, 1);
-
       // 7. Master Schema.org JSON-LD Graph for Google Discover & Search
       const schemaData = {
         "@context": "https://schema.org",
@@ -771,19 +750,7 @@
               "caption": seoAlt,
               "width": 1200,
               "height": 1600
-            },
-            "interactionStatistic": [
-              {
-                "@type": "InteractionCounter",
-                "interactionType": "https://schema.org/LikeAction",
-                "userInteractionCount": ratingCountNum
-              },
-              {
-                "@type": "InteractionCounter",
-                "interactionType": "https://schema.org/CommentAction",
-                "userInteractionCount": reviewCountNum
-              }
-            ]
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -978,7 +945,7 @@
 
   <script>
     window.__CURRENT_POST_ID = "kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan";
-    window.__CURRENT_POST_OBJ = {"id": "kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan", "mediaType": "article", "imageUrl": "https://files.catbox.moe/lfhnol.jpg", "articleUrl": "/articles/kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan", "title": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो: समय की महाशक्ति और विश्वरूप दर्शन का रहस्य", "quote": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः।", "shortDesc": "महाभारत के 11वें अध्याय में श्री कृष्ण ने जब अर्जुन को अपना काल-स्वरूप दिखाया, तो अर्जुन कांप उठे। जानिए समय का चक्र कैसे राजा को रंक और रंक को राजा बना देता है और समय की कद्र कैसे करें।", "category": "विश्वरूप दर्शन (Cosmic Vision & Time)", "categorySlug": "cosmic-vision", "date": "14 नवंबर 2026", "isoDate": "2026-11-14", "author": "Paresh Padsala", "readTime": "6 मिनट पठन", "altText": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो: समय की महाशक्ति और विश्वरूप दर्शन का रहस्य — Krishna Vibez", "views": 4860, "likes": 1920, "shares": 660, "downloads": 1240, "tags": ["श्री कृष्ण", "भगवद्गीता", "विश्वरूप दर्शन (Cosmic Vision & Time)", "Gita in Hindi", "Krishna Vibez"], "content": "<h3>📖 श्रीमद्भगवद्गीता — अध्याय 11, श्लोक 32</h3><blockquote>\"कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः।<br>ऋतेऽपि त्वां न भविष्यन्ति सर्वे येऽवस्थिताः प्रत्यनीकेषु योधाः॥\"</blockquote><p>श्री भगवान ने कहा—मैं लोकों का संहार करने वाला बढ़ा हुआ महाकाल (Time) हूँ और इस समय इन सभी का संहार करने के लिए यहाँ प्रवृत्त हुआ हूँ। तुम्हारे युद्ध किए बिना भी विपक्षी सेनाओं में स्थित ये सभी योद्धा जीवित नहीं बचेंगे!</p><p><a href='/articles/kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan' style='color:var(--gold-primary);font-weight:700;'>👉 पूरा लेख और व्यावहारिक सीख यहाँ पढ़ें →</a></p>"};
+    window.__CURRENT_POST_OBJ = {"id": "kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan", "mediaType": "article", "imageUrl": "https://files.catbox.moe/lfhnol.jpg", "articleUrl": "/articles/kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan", "title": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो: समय की महाशक्ति और विश्वरूप दर्शन का रहस्य", "quote": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः।", "shortDesc": "महाभारत के 11वें अध्याय में श्री कृष्ण ने जब अर्जुन को अपना काल-स्वरूप दिखाया, तो अर्जुन कांप उठे। जानिए समय का चक्र कैसे राजा को रंक और रंक को राजा बना देता है और समय की कद्र कैसे करें।", "category": "विश्वरूप दर्शन (Cosmic Vision & Time)", "categorySlug": "cosmic-vision", "date": "14 नवंबर 2026", "isoDate": "2026-11-14", "author": "Paresh Padsala", "readTime": "6 मिनट पठन", "altText": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो: समय की महाशक्ति और विश्वरूप दर्शन का रहस्य — Krishna Vibez", "tags": ["श्री कृष्ण", "भगवद्गीता", "विश्वरूप दर्शन (Cosmic Vision & Time)", "Gita in Hindi", "Krishna Vibez"], "content": "<h3>📖 श्रीमद्भगवद्गीता — अध्याय 11, श्लोक 32</h3><blockquote>\"कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः।<br>ऋतेऽपि त्वां न भविष्यन्ति सर्वे येऽवस्थिताः प्रत्यनीकेषु योधाः॥\"</blockquote><p>श्री भगवान ने कहा—मैं लोकों का संहार करने वाला बढ़ा हुआ महाकाल (Time) हूँ और इस समय इन सभी का संहार करने के लिए यहाँ प्रवृत्त हुआ हूँ। तुम्हारे युद्ध किए बिना भी विपक्षी सेनाओं में स्थित ये सभी योद्धा जीवित नहीं बचेंगे!</p><p><a href='/articles/kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan' style='color:var(--gold-primary);font-weight:700;'>👉 पूरा लेख और व्यावहारिक सीख यहाँ पढ़ें →</a></p>"};
   </script>
 </body>
 </html>

@@ -16,6 +16,34 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
+# AI Discovery Crawlers (ChatGPT, Perplexity, Claude, Gemini, Apple)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 # Canonical XML Sitemap & RSS Feed for Google Discover & Fast Indexing
 Sitemap: https://krishnavibez.in/sitemap.xml
 Sitemap: https://krishnavibez.in/articles-sitemap.xml

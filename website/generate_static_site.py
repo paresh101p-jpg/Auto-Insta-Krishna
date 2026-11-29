@@ -54,13 +54,9 @@ def load_posts():
 def format_metric(num):
     try:
         n = int(num)
-        if n >= 1000000:
-            return f"{n/1000000:.1f}M"
-        elif n >= 1000:
-            return f"{n/1000:.1f}k"
-        return str(n)
+        return f"{n:,}" if n > 0 else '—'
     except Exception:
-        return str(num)
+        return '—'
 
 def build_post_html(post, template_html):
     post_id = post["id"]
@@ -81,10 +77,8 @@ def build_post_html(post, template_html):
     category_slug = post.get("categorySlug") or "daily-darshan"
     author = post.get("author") or "Krishna Vibez"
     read_time = post.get("readTime") or ("देखने का समय: 2 मिनट (Reel)" if is_video else "पढ़ने का समय: 3 मिनट")
-    views = post.get("views", 1250)
-    likes = post.get("likes", 480)
-    shares = post.get("shares", 160)
-    downloads = post.get("downloads", 320)
+    # Never bake static engagement numbers into pages; StatsManager counts real browser interactions.
+    views = likes = shares = downloads = 0
     comments = post.get("comments") or []
     comments_count = len(comments)
     tags = post.get("tags") or ["श्री कृष्ण", "भगवद्गीता", "सुविचार", "4K Wallpaper", "Krishna Vibez"]
@@ -201,19 +195,7 @@ def build_post_html(post, template_html):
                     "caption": seo_alt,
                     "width": 1200,
                     "height": 1600
-                },
-                "interactionStatistic": [
-                    {
-                        "@type": "InteractionCounter",
-                        "interactionType": "https://schema.org/LikeAction",
-                        "userInteractionCount": max(int(likes), 25)
-                    },
-                    {
-                        "@type": "InteractionCounter",
-                        "interactionType": "https://schema.org/CommentAction",
-                        "userInteractionCount": max(comments_count, 1)
-                    }
-                ]
+                }
             },
             {
                 "@type": "BreadcrumbList",
@@ -229,7 +211,7 @@ def build_post_html(post, template_html):
                         "@type": "ListItem",
                         "position": 2,
                         "name": category,
-                        "item": f"https://krishnavibez.in/index.html#{category_slug}"
+                        "item": f"https://krishnavibez.in/#{category_slug}"
                     },
                     {
                         "@type": "ListItem",
@@ -392,11 +374,9 @@ def generate_homepage_cards(posts, limit=20):
         is_video = (post.get("mediaType") == "video") or bool(post.get("videoUrl")) or str(post.get("imageUrl", "")).endswith(".mp4")
         media_url = post.get("videoUrl") or post.get("imageUrl") or "/assets/krishna-og.jpg"
         thumb_url = post.get("imageUrl") or "/assets/krishna-og.jpg"
-        views = post.get("views", 1250)
-        likes = post.get("likes", 480)
+        # Static counters are never rendered; real interactions are counted in the browser.
+        views = likes = shares = downloads = 0
         comments_count = len(post.get("comments") or [])
-        shares = post.get("shares", 160)
-        downloads = post.get("downloads", 320)
         read_time = post.get("readTime") or ("देखने का समय: 2 मिनट (Reel)" if is_video else "पढ़ने का समय: 3 मिनट")
         seo_alt = post.get("altText") or f"श्री कृष्ण 4K HD दर्शन — {quote[:70]} — Krishna Vibez"
 
@@ -527,37 +507,37 @@ def generate_sitemap(posts):
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://krishnavibez.in/articles.html</loc>
+    <loc>https://krishnavibez.in/articles</loc>
     <lastmod>""" + today + """</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://krishnavibez.in/about.html</loc>
+    <loc>https://krishnavibez.in/about</loc>
     <lastmod>""" + today + """</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://krishnavibez.in/contact.html</loc>
+    <loc>https://krishnavibez.in/contact</loc>
     <lastmod>""" + today + """</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://krishnavibez.in/privacy-policy.html</loc>
+    <loc>https://krishnavibez.in/privacy-policy</loc>
     <lastmod>""" + today + """</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://krishnavibez.in/terms.html</loc>
+    <loc>https://krishnavibez.in/terms</loc>
     <lastmod>""" + today + """</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://krishnavibez.in/disclaimer.html</loc>
+    <loc>https://krishnavibez.in/disclaimer</loc>
     <lastmod>""" + today + """</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
