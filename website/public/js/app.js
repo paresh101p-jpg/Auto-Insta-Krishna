@@ -360,17 +360,21 @@ function extractYouTubeId(url) {
   return m ? m[1] : null;
 }
 
-function renderSinglePostCard(post) {
+function renderSinglePostCard(post, index = 0) {
   const stats = StatsManager.getStats(post.id);
   const ytId = extractYouTubeId(post.videoUrl) || extractYouTubeId(post.imageUrl);
   const isVideo = (post.mediaType === 'video') || Boolean(post.videoUrl) || (post.imageUrl && post.imageUrl.endsWith('.mp4')) || Boolean(ytId);
   const videoUrl = post.videoUrl || (post.imageUrl && post.imageUrl.endsWith('.mp4') ? post.imageUrl : null);
   const isDirectMp4 = Boolean(videoUrl && videoUrl.endsWith('.mp4'));
 
-  // Prefer the post's own image; remote YouTube thumbnails frequently 404.
-  let posterImg = (post.imageUrl && !post.imageUrl.endsWith('.mp4'))
-    ? post.imageUrl
-    : 'https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';
+  // Prefer a local optimized image for the first card to keep LCP fast.
+  const FIRST_CARD_LOCAL_IMAGE = '/images/articles/darshan-1f6d1e37-optimized.webp';
+  const isFirstCard = index === 0;
+  let posterImg = isFirstCard
+    ? FIRST_CARD_LOCAL_IMAGE
+    : (post.imageUrl && !post.imageUrl.endsWith('.mp4'))
+      ? post.imageUrl
+      : 'https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';
 
   const seoAlt = getSeoAltText(post, isVideo);
   const targetUrl = post.articleUrl || `/post/${post.id}`;
@@ -383,7 +387,7 @@ function renderSinglePostCard(post) {
       <span class="video-reel-pill">4K REEL</span>
     </div>
   ` : `
-    <img class="card-img" src="${post.imageUrl}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
+    <img class="card-img" src="${posterImg}" alt="${escapeHtml(seoAlt)}" title="${escapeHtml(seoAlt)}" ${isFirstCard ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg';">
   `;
 
   return `
@@ -509,7 +513,7 @@ function renderFilteredPosts(allPosts) {
   // Blazing Fast Initial Batch (12 Cards Instant Render)
   const initialBatch = filtered.slice(0, FEED_BATCH_SIZE);
   currentRenderedIndex = initialBatch.length;
-  grid.innerHTML = initialBatch.map(renderSinglePostCard).join('');
+  grid.innerHTML = initialBatch.map((post, index) => renderSinglePostCard(post, index)).join('');
 
   updateLoadMoreControls();
   setupFeedInfiniteScroll();
@@ -525,7 +529,7 @@ function loadNextBatch() {
   const existingBtn = document.getElementById('feedLoadMoreWrap');
   if (existingBtn) existingBtn.remove();
 
-  const newHtml = nextBatch.map(renderSinglePostCard).join('');
+  const newHtml = nextBatch.map((post) => renderSinglePostCard(post, -1)).join('');
   grid.insertAdjacentHTML('beforeend', newHtml);
 
   updateLoadMoreControls();
