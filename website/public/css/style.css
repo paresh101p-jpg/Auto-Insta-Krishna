@@ -10,7 +10,6 @@ html {
    Spiritual Luxury · Glassmorphism · Vibrant Peacock & Gold
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* Color Palette */
@@ -39,7 +38,7 @@ html {
   /* Typography Colors */
   --text-main: #F4F6FB;
   --text-muted: #8E99AE;
-  --text-dim: #606878;
+  --text-dim: #8b96ab;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-gold: rgba(245, 197, 66, 0.35);
   --border-cyan: rgba(0, 229, 190, 0.3);
@@ -3215,3 +3214,19 @@ img, video, iframe {
   max-width: 400px;
   margin: 0 auto;
 }
+
+
+/* ---- Accessibility + touch UX (visually neutral) ---- */
+[id] { scroll-margin-top: 100px; }
+.nav-social-btn.whatsapp, .nav-social-btn.whatsapp:hover,
+.btn-whatsapp-share, .btn-whatsapp-share:hover,
+.post-social-btn.whatsapp, .blockquote-copy-btn.copied { color: #06210f !important; }
+.nav-social-btn.telegram, .nav-social-btn.telegram:hover,
+.btn-telegram-share, .btn-telegram-share:hover,
+.post-social-btn.telegram { color: #041624 !important; }
+.nav-social-btn.facebook, .nav-social-btn.facebook:hover,
+.btn-facebook-share, .btn-facebook-share:hover,
+.post-social-btn.facebook { color: #04122b !important; }
+.read-more-btn { position: relative; }
+.read-more-btn::after { content: ""; position: absolute; inset: -8px; }
+.footer-social-row a { min-width: 44px; min-height: 44px; justify-content: center; }

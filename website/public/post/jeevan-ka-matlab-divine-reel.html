@@ -71,8 +71,6 @@
         serviceWorkerParam: { scope: "/" },
         serviceWorkerPath: "/OneSignalSDKWorker.js"
       });
-      // Show slidedown prompt on page load
-      OneSignal.Slidedown.promptPush();
     });
   </script>
 
@@ -180,7 +178,10 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261126_v2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/css/style.css?v=20261126_v2">
   <script>
     // 100% Kill any adblocker popup or backdrop immediately
     try {
@@ -191,7 +192,6 @@
       killAdblock();
       document.addEventListener('DOMContentLoaded', killAdblock);
       window.addEventListener('load', killAdblock);
-      setInterval(killAdblock, 500);
     } catch(e) {}
   </script>
 </head>
@@ -476,9 +476,9 @@
   <div id="toastMsg" class="toast-msg"></div>
 
   <!-- Scripts -->
-  <script src="/js/posts-data.js?v=2026101810"></script>
-  <script src="/js/app.js?v=2026101810"></script>
-  <script src="/js/mobile-nav.js?v=20261021"></script>
+  <script src="/js/posts-data.js?v=2026101810" defer></script>
+  <script src="/js/app.js?v=2026101810" defer></script>
+  <script src="/js/mobile-nav.js?v=20261021" defer></script>
   <script>
     let currentPostId = null;
     let currentPostObj = null;
