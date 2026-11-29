@@ -289,8 +289,8 @@ class AtmosphericParticleSimulator:
         else: # golden_stardust & spiritual_energy_sparks
             for p in self.particles:
                 y = (p['y'] - t * p['speed_y'] * 50) % self.h
-                x = (p['x'] + math.sin(t * p.get('sway_freq', 2.0) + p['phase']) * p.get('sway_amp', 20)) % self.w
-                twinkle = int(140 + 105 * math.sin(t * 4.5 + p['phase']))
+                x = (p['x'] + math.sin(t * p.get('sway_freq', 2.0) + p.get('phase', 0.0)) * p.get('sway_amp', 20)) % self.w
+                twinkle = int(140 + 105 * math.sin(t * 4.5 + p.get('phase', 0.0)))
                 c = self.palette[p['color_idx']]
                 # Soft halo
                 cv2.circle(canvas, (int(x), int(y)), int(p['r'] * 2.2), (c[0], c[1], c[2], int(twinkle * 0.35)), -1, cv2.LINE_AA)
