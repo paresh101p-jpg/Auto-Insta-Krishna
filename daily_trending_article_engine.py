@@ -234,9 +234,28 @@ Use proper tags:
     content_html = re.sub(r"\s*```$", "", content_html.strip(), flags=re.MULTILINE)
     return content_html
 
+def make_seo_title(title: str, max_total: int = 62) -> str:
+    """SERP-safe title with brand suffix; the visible H1 keeps the full title."""
+    suffix = " — Krishna Vibez"
+    core = re.sub(r"\s+", " ", str(title or "")).strip()
+    colon = core.find(":")
+    if 20 < colon < len(core) - 3:
+        core = core[:colon].strip()
+    budget = max(20, max_total - len(suffix))
+    if len(core) > budget:
+        core = core[:budget]
+        cuts = [core.rfind(ch) for ch in (" ", "।", "?", "…", "-", "–")]
+        cut = max(cuts)
+        if cut > 18:
+            core = core[:cut]
+        core = core.rstrip(" \t:;,।…–-") + "…"
+    return core + suffix
+
+
 def build_complete_article_page(topic_meta, content_html):
     slug = topic_meta["slug"]
     title = topic_meta["title"]
+    seo_title = make_seo_title(title)
     category = topic_meta["category"]
     meta_desc = topic_meta["meta_desc"]
     keywords = topic_meta["keywords"]
@@ -336,7 +355,7 @@ def build_complete_article_page(topic_meta, content_html):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} — Krishna Vibez</title>
+  <title>{seo_title}</title>
   <meta name="description" content="{meta_desc}">
   <meta name="keywords" content="{keywords}">
   <meta name="author" content="Paresh Padsala (Krishna Vibez)">
@@ -346,7 +365,7 @@ def build_complete_article_page(topic_meta, content_html):
   <meta property="og:site_name" content="Krishna Vibez">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{canonical_url}">
-  <meta property="og:title" content="{title}">
+  <meta property="og:title" content="{seo_title}">
   <meta property="og:description" content="{meta_desc}">
   <meta property="og:image" content="{hero_img}">
   <meta property="og:image:width" content="1200">
@@ -355,7 +374,7 @@ def build_complete_article_page(topic_meta, content_html):
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:title" content="{seo_title}">
   <meta name="twitter:description" content="{meta_desc}">
   <meta name="twitter:image" content="{hero_img}">
 
@@ -388,7 +407,7 @@ def build_complete_article_page(topic_meta, content_html):
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap"></noscript>
     <link rel="stylesheet" href="../css/style.css?v=4.6">
   <style>
     /* Hallmark · genre: spiritual · theme: luxury-dark · redesign: full */
