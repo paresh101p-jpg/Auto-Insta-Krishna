@@ -51,6 +51,26 @@ def load_posts():
         clean = re.sub(r',\s*([\}\]])', r'\1', clean)
         return json.loads(clean)
 
+def canonical_posts(posts):
+    """Keep one canonical URL per story and skip retired legacy post IDs.
+
+    Exact duplicates (same title + quote) are caused by re-posting the same
+    Instagram thought on different dates. Google flags these as
+    "Duplicate, Google chose different canonical than user", so only the
+    earliest published copy stays in the sitemap/RSS/homepage.
+    """
+    best = {}
+    for post in posts:
+        post_id = str(post.get("id", ""))
+        if post_id.startswith("krishna-"):
+            continue
+        key = (post.get("title", "").strip(), post.get("quote", "").strip())
+        current = best.get(key)
+        if current is None or (post.get("isoDate", ""), post_id) < (current.get("isoDate", ""), str(current.get("id", ""))):
+            best[key] = post
+    keep_ids = {id(post) for post in best.values()}
+    return [post for post in posts if id(post) in keep_ids]
+
 def format_metric(num):
     try:
         n = int(num)
@@ -651,8 +671,8 @@ def main():
     print("🪷 KRISHNA VIBEZ — STATIC SITE GENERATOR (SSG) STARTING")
     print("=" * 60)
 
-    posts = load_posts()
-    print(f"[SSG] Loaded {len(posts)} posts from posts-data.js")
+    posts = canonical_posts(load_posts())
+    print(f"[SSG] Loaded {len(posts)} canonical posts from posts-data.js (exact duplicates and legacy IDs skipped)")
 
     if not os.path.exists(POST_HTML_PATH):
         raise FileNotFoundError(f"post.html not found at {POST_HTML_PATH}")

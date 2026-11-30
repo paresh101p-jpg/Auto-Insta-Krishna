@@ -766,6 +766,46 @@
         "source": "/post/darshan-222051",
         "destination": "/post/darshan-1f6d1e37",
         "type": 301
+      },
+      {
+        "source": "/post/darshan-143308",
+        "destination": "/post/darshan-143230",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-024807",
+        "destination": "/post/darshan-143230",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-143247",
+        "destination": "/post/darshan-143230",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-083519",
+        "destination": "/post/darshan-023852",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-052200",
+        "destination": "/post/darshan-143153",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-054730",
+        "destination": "/post/darshan-143153",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-041307",
+        "destination": "/post/darshan-083349",
+        "type": 301
+      },
+      {
+        "source": "/post/darshan-052907",
+        "destination": "/post/darshan-083349",
+        "type": 301
       }
     ]
   }

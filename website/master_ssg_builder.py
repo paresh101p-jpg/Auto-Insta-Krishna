@@ -45,6 +45,20 @@ def load_posts():
         clean = re.sub(r',\s*([\}\]])', r'\1', clean)
         return json.loads(clean)
 
+def canonical_posts(posts):
+    """Keep one canonical URL per story and skip retired legacy post IDs."""
+    best = {}
+    for post in posts:
+        post_id = str(post.get("id", ""))
+        if post_id.startswith("krishna-"):
+            continue
+        key = (post.get("title", "").strip(), post.get("quote", "").strip())
+        current = best.get(key)
+        if current is None or (post.get("isoDate", ""), post_id) < (current.get("isoDate", ""), str(current.get("id", ""))):
+            best[key] = post
+    keep_ids = {id(post) for post in best.values()}
+    return [post for post in posts if id(post) in keep_ids]
+
 def format_metric(num):
     try:
         n = int(num)
@@ -301,8 +315,8 @@ def main():
     print("=" * 60)
 
     # 1. Load posts
-    posts = load_posts()
-    print(f"Loaded {len(posts)} automated posts from posts-data.js")
+    posts = canonical_posts(load_posts())
+    print(f"Loaded {len(posts)} canonical posts from posts-data.js (exact duplicates and legacy IDs skipped)")
 
     # 2. Load post template
     with open(POST_TEMPLATE_PATH, "r", encoding="utf-8") as f:
