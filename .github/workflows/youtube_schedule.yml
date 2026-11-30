@@ -42,16 +42,22 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt edge-tts google-api-python-client google-auth-oauthlib google-auth
 
-      - name: Check UTC Hour
+      - name: Detect Scheduled Phase (delay-proof)
         id: time_check
+        shell: bash
         run: |
-          UTC_HOUR=$(date -u +%H)
-          echo "utc_hour=$UTC_HOUR" >> $GITHUB_OUTPUT
-          echo "Current UTC Hour: $UTC_HOUR"
+          SCHEDULE="${{ github.event.schedule }}"
+          PHASE="manual"
+          case "$SCHEDULE" in
+            "30 21"*) PHASE="upload" ;;
+            "30 2"*)  PHASE="publish" ;;
+          esac
+          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
+          echo "Trigger schedule: $SCHEDULE | phase: $PHASE"
 
       # --- 3:00 AM IST STEP: UPLOAD REEL AS UNLISTED ---
       - name: 3:00 AM IST - Upload Reel as Unlisted
-        if: steps.time_check.outputs.utc_hour == '21' || github.event_name == 'workflow_dispatch'
+        if: steps.time_check.outputs.phase == 'upload' || github.event_name == 'workflow_dispatch'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -74,7 +80,7 @@ jobs:
 
       # --- 8:00 AM IST STEP: POLICY/STRIKE CHECK & PUBLISH PUBLIC ---
       - name: 8:00 AM IST - Policy/Strike Check & Publish Reel Public
-        if: steps.time_check.outputs.utc_hour == '02' || github.event_name == 'workflow_dispatch'
+        if: steps.time_check.outputs.phase == 'publish' || github.event_name == 'workflow_dispatch'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
