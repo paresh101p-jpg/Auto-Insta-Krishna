@@ -41,17 +41,22 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt google-api-python-client google-auth-oauthlib google-auth pillow requests
 
-      - name: Check Current UTC Hour
+      - name: Detect Scheduled Phase (delay-proof)
         id: time_check
+        shell: bash
         run: |
-          # UTC hour: 22 = 3:30/4:00 AM IST, 03 = 8:30/9:00 AM IST
-          UTC_HOUR=$(date -u +%H)
-          echo "utc_hour=$UTC_HOUR" >> $GITHUB_OUTPUT
-          echo "Current UTC Hour: $UTC_HOUR"
+          SCHEDULE="${{ github.event.schedule }}"
+          PHASE="manual"
+          case "$SCHEDULE" in
+            "30 22"*) PHASE="upload" ;;
+            "30 3"*)  PHASE="publish" ;;
+          esac
+          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
+          echo "Trigger schedule: $SCHEDULE | phase: $PHASE"
 
       # --- 4:00 AM IST STEP: RENDER & UPLOAD AS UNLISTED ---
       - name: 4:00 AM IST - Render 1080p Video & Upload as Unlisted
-        if: github.event.inputs.action == 'upload' || github.event.inputs.action == 'all' || steps.time_check.outputs.utc_hour == '22'
+        if: github.event.inputs.action == 'upload' || github.event.inputs.action == 'all' || steps.time_check.outputs.phase == 'upload'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -63,7 +68,7 @@ jobs:
 
       # --- 9:00 AM IST STEP: POLICY/STRIKE CHECK & PUBLISH PUBLIC ---
       - name: 9:00 AM IST - Check Policy / Strike / Content ID & Publish Public
-        if: github.event.inputs.action == 'publish_check' || github.event.inputs.action == 'all' || steps.time_check.outputs.utc_hour == '03'
+        if: github.event.inputs.action == 'publish_check' || github.event.inputs.action == 'all' || steps.time_check.outputs.phase == 'publish'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
