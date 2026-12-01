@@ -573,6 +573,9 @@
     a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-primary); outline-offset: 2px; }
     a:active, button:active { transform: translateY(1px); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* RUN image full-bleed fix */
+.article-featured-img, .article-inline-img, .kv-hero-img { width:100%; height:auto; object-fit:cover; border-radius:12px; display:block; margin:18px auto; }
 </style>
 </head>
 <body>
