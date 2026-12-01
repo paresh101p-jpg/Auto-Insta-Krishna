@@ -232,7 +232,47 @@ Use proper tags:
     content_html = call_gemini(prompt)
     content_html = re.sub(r"^```html\s*", "", content_html.strip(), flags=re.MULTILINE)
     content_html = re.sub(r"\s*```$", "", content_html.strip(), flags=re.MULTILINE)
+    content_html = add_toc_anchor_ids(content_html)
     return content_html
+
+TOC_ANCHOR_BY_CHAPTER = {1: "context", 2: "psychology", 3: "practical", 5: "sutras", 6: "faq", 7: "conclusion"}
+
+
+def add_toc_anchor_ids(content_html: str) -> str:
+    """Give existing section headings stable IDs for the visible quick TOC."""
+    def add_id(tag: str, anchor: str) -> str:
+        if re.search(r'\sid="[^"]*"', tag, re.IGNORECASE):
+            return tag
+        return tag[:-1] + f' id="{anchor}">' if tag.endswith(">") else tag
+
+    def intro_repl(match: re.Match[str]) -> str:
+        return add_id(match.group(0), "intro")
+
+    content_html = re.sub(
+        r'<section\b[^>]*class="article-content"[^>]*>',
+        intro_repl,
+        content_html,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+
+    def h2_repl(match: re.Match[str]) -> str:
+        tag, inner = match.group(1), match.group(2)
+        chapter = re.search(r"अध्याय\s*([1-7])", inner)
+        if not chapter:
+            return match.group(0)
+        anchor = TOC_ANCHOR_BY_CHAPTER.get(int(chapter.group(1)))
+        if not anchor:
+            return match.group(0)
+        return add_id(tag, anchor) + inner + match.group(3)
+
+    return re.sub(
+        r"(<h2\b[^>]*>)(.*?)(</h2>)",
+        h2_repl,
+        content_html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
 
 def make_seo_title(title: str, max_total: int = 62) -> str:
     """SERP-safe title with brand suffix; the visible H1 keeps the full title."""
