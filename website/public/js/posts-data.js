@@ -959,7 +959,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "kathin-samay-me-ishwar-par-bharosa-kaise-banaye-rakhe",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
+    "imageUrl": "https://files.catbox.moe/qbrwi9.jpg",
     "articleUrl": "/articles/kathin-samay-me-ishwar-par-bharosa-kaise-banaye-rakhe",
     "title": "जब जीवन में चारों तरफ अंधेरा हो, तब कान्हा पर अटूट विश्वास कैसे रखें?",
     "quote": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।",
@@ -983,7 +983,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "kartavya-banaam-moh-family-aur-career-me-sahi-faisla-kaise-le",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
+    "imageUrl": "https://files.catbox.moe/qbrwi9.jpg",
     "articleUrl": "/articles/kartavya-banaam-moh-family-aur-career-me-sahi-faisla-kaise-le",
     "title": "कर्तव्य बनाम मोह: जब दिल और दिमाग में संघर्ष हो तो सही फैसला कैसे लें?",
     "quote": "स्वधर्ममपि चावेक्ष्य न विकम्पितुमर्हसि।",
@@ -1007,7 +1007,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "karmanye-vadhikaraste-ma-phaleshu-kadachana-meaning-in-hindi",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
+    "imageUrl": "https://files.catbox.moe/qbrwi9.jpg",
     "articleUrl": "/articles/karmanye-vadhikaraste-ma-phaleshu-kadachana-meaning-in-hindi",
     "title": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन का वास्तविक अर्थ: जीवन और करियर में इसका सही प्रयोग",
     "quote": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
@@ -1271,7 +1271,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "bhakti-yoga-aur-sharanagati-krishna-ko-apna-kaise-banaye",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
+    "imageUrl": "https://files.catbox.moe/qbrwi9.jpg",
     "articleUrl": "/articles/bhakti-yoga-aur-sharanagati-krishna-ko-apna-kaise-banaye",
     "title": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज: पूर्ण समर्पण और भक्ति योग की अलौकिक शक्ति",
     "quote": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।",
