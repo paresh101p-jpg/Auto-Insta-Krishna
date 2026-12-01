@@ -880,7 +880,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "mann-ko-vash-me-kaise-kare-gita-abhyas-vairagya",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/mann-viral-hero.jpg",
+    "imageUrl": "https://files.catbox.moe/vplsck.jpg",
     "articleUrl": "/articles/mann-ko-vash-me-kaise-kare-gita-abhyas-vairagya",
     "title": "चंचल मन को एकाग्र और शांत कैसे करें? श्री कृष्ण का अभ्यास और वैराग्य सूत्र",
     "quote": "असंशयं महाबाहो मनो दुर्निग्रहं चलम्।",
