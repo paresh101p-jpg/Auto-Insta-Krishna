@@ -688,7 +688,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "sukh-aur-anand-me-kya-antar-hai-krishna-darshan",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/oprs2g.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg",
     "articleUrl": "/articles/sukh-aur-anand-me-kya-antar-hai-krishna-darshan",
     "title": "क्षणिक सुख और शाश्वत आनंद में क्या अंतर है? आत्म-साक्षात्कार का रहस्य",
     "quote": "बाह्यस्पर्शेष्वसक्तात्मा विन्दत्यात्मनि यत्सुखम्।",
@@ -712,7 +712,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "sthitaprajna-kise-kahate-hai-sthir-buddhi-ke-lakshan",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
+    "imageUrl": "https://files.catbox.moe/oprs2g.jpg",
     "articleUrl": "/articles/sthitaprajna-kise-kahate-hai-sthir-buddhi-ke-lakshan",
     "title": "स्थितप्रज्ञ कौन है? हर परिस्थिति में शांत और अडिग रहने वाले महापुरुष के 4 लक्षण",
     "quote": "प्रजहाति यदा कामान् सर्वान् पार्थ मनोगतान्।",
@@ -736,7 +736,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "sharanagati-aur-bhagwan-ki-kripa-ka-anubhav-kaise-kare",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/lfhnol.jpg",
+    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
     "articleUrl": "/articles/sharanagati-aur-bhagwan-ki-kripa-ka-anubhav-kaise-kare",
     "title": "अनन्य शरणागति और भगवान की कृपा का प्रत्यक्ष अनुभव कैसे करें?",
     "quote": "यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः।",
@@ -760,7 +760,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "satvik-rajasik-tamasik-bhojan-aur-vichar-ka-sambandh",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/i3kbxz.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg",
     "articleUrl": "/articles/satvik-rajasik-tamasik-bhojan-aur-vichar-ka-sambandh",
     "title": "सात्त्विक, राजसिक और तामसिक भोजन का मन, बुद्धि और ऊर्जा पर प्रभाव",
     "quote": "आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः।",
@@ -784,7 +784,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "samattvam-yoga-uchyate-sukh-dukh-me-sthir-rahne-ki-kala",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/dstcgt.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg",
     "articleUrl": "/articles/samattvam-yoga-uchyate-sukh-dukh-me-sthir-rahne-ki-kala",
     "title": "समत्वं योग उच्यते: सुख-दुःख, लाभ-हानि और जय-पराजय में स्थिर रहने की कला",
     "quote": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।",
@@ -808,7 +808,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "radha-krishna-ka-prem-kya-sikhata-hai-divine-love-meaning",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/yp0whs.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/radha-viral-hero.jpg",
     "articleUrl": "/articles/radha-krishna-ka-prem-kya-sikhata-hai-divine-love-meaning",
     "title": "राधा कृष्ण का निस्वार्थ प्रेम: वासना और सच्चे आत्मिक प्रेम में क्या अंतर है?",
     "quote": "ये यथा मां प्रपद्यन्ते तांस्तथैव भजाम्यहम्।",
@@ -832,7 +832,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "overthinking-aur-chinta-se-mukti-shree-krishna-updesh",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/ivzk7p.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/radha-viral-hero.jpg",
     "articleUrl": "/articles/overthinking-aur-chinta-se-mukti-shree-krishna-updesh",
     "title": "ओवरथिंकिंग और भविष्य की चिंता कैसे बंद करें? श्री कृष्ण के 3 स्वर्णिम नियम",
     "quote": "आपूर्यमाणमचलप्रतिष्ठं समुद्रमापः प्रविशन्ति यद्वत्।",
@@ -856,7 +856,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "nishkam-karma-kya-hai-daily-life-me-kaise-apnaye",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/73d5nr.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/atma-viral-hero.jpg",
     "articleUrl": "/articles/nishkam-karma-kya-hai-daily-life-me-kaise-apnaye",
     "title": "निष्काम कर्म क्या है? आधुनिक जीवन और करियर में बिना तनाव सफलता पाने का रहस्य",
     "quote": "तस्मादसक्तः सततं कार्यं कर्म समाचर।",
@@ -880,7 +880,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "mann-ko-vash-me-kaise-kare-gita-abhyas-vairagya",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
+    "imageUrl": "https://krishnavibez.in/images/articles/mann-viral-hero.jpg",
     "articleUrl": "/articles/mann-ko-vash-me-kaise-kare-gita-abhyas-vairagya",
     "title": "चंचल मन को एकाग्र और शांत कैसे करें? श्री कृष्ण का अभ्यास और वैराग्य सूत्र",
     "quote": "असंशयं महाबाहो मनो दुर्निग्रहं चलम्।",
@@ -904,7 +904,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "krodh-se-bhram-aur-buddhi-vinash-gita-shlok-meaning",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/lfhnol.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/krodh-viral-hero.jpg",
     "articleUrl": "/articles/krodh-se-bhram-aur-buddhi-vinash-gita-shlok-meaning",
     "title": "क्रोधाद्भवति संमोहः: क्रोध से बुद्धि नाश और मन को शांत रखने के 5 दिव्य नियम",
     "quote": "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः।",
@@ -959,7 +959,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "kathin-samay-me-ishwar-par-bharosa-kaise-banaye-rakhe",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/yp0whs.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
     "articleUrl": "/articles/kathin-samay-me-ishwar-par-bharosa-kaise-banaye-rakhe",
     "title": "जब जीवन में चारों तरफ अंधेरा हो, तब कान्हा पर अटूट विश्वास कैसे रखें?",
     "quote": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।",
@@ -983,7 +983,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "kartavya-banaam-moh-family-aur-career-me-sahi-faisla-kaise-le",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/i3kbxz.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
     "articleUrl": "/articles/kartavya-banaam-moh-family-aur-career-me-sahi-faisla-kaise-le",
     "title": "कर्तव्य बनाम मोह: जब दिल और दिमाग में संघर्ष हो तो सही फैसला कैसे लें?",
     "quote": "स्वधर्ममपि चावेक्ष्य न विकम्पितुमर्हसि।",
@@ -1007,7 +1007,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "karmanye-vadhikaraste-ma-phaleshu-kadachana-meaning-in-hindi",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/psiz8w.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
     "articleUrl": "/articles/karmanye-vadhikaraste-ma-phaleshu-kadachana-meaning-in-hindi",
     "title": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन का वास्तविक अर्थ: जीवन और करियर में इसका सही प्रयोग",
     "quote": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
@@ -1031,7 +1031,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "karma-fal-sidhant-jaise-karoge-vaise-bharoge-reality",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/oprs2g.jpg",
+    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
     "articleUrl": "/articles/karma-fal-sidhant-jaise-karoge-vaise-bharoge-reality",
     "title": "कर्म फल का अकाट्य नियम: जो हम बोते हैं वही क्यों काटते हैं?",
     "quote": "कर्मणो ह्यपि बोद्धव्यं बोद्धव्यं च विकर्मणः।",
@@ -1055,7 +1055,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/lfhnol.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg",
     "articleUrl": "/articles/kaal-chakra-aur-samay-ka-mahatva-krishna-vishwaroop-darshan",
     "title": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो: समय की महाशक्ति और विश्वरूप दर्शन का रहस्य",
     "quote": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः।",
@@ -1079,7 +1079,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "jeevan-ka-asli-lakshya-kya-hai-purushartha-aur-moksha",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/radha-viral-hero.jpg",
     "articleUrl": "/articles/jeevan-ka-asli-lakshya-kya-hai-purushartha-aur-moksha",
     "title": "मानव जीवन का असली उद्देश्य क्या है? धर्म, अर्थ, काम और मोक्ष का संतुलन",
     "quote": "बहूनां जन्मनामन्ते ज्ञानवान्मां प्रपद्यते।",
@@ -1103,7 +1103,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "indriyo-par-niyantran-kaise-kare-kurma-avatar-sutra",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/oprs2g.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/atma-viral-hero.jpg",
     "articleUrl": "/articles/indriyo-par-niyantran-kaise-kare-kurma-avatar-sutra",
     "title": "इंद्रियों पर नियंत्रण कैसे पाएं? कछुए की तरह इंद्रियों को समेटने का गीता सूत्र",
     "quote": "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः।",
@@ -1151,7 +1151,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "dhyana-yoga-meditation-ka-sahi-tarika-gita-ke-anusar",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/psiz8w.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/radha-viral-hero.jpg",
     "articleUrl": "/articles/dhyana-yoga-meditation-ka-sahi-tarika-gita-ke-anusar",
     "title": "गीता के अनुसार ध्यान (Meditation) कैसे करें? मन की एकाग्रता का 5-चरणीय अष्टांग सूत्र",
     "quote": "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता।",
@@ -1175,7 +1175,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "dharmo-rakshati-rakshitah-kartavya-aur-dharma-ka-mahatva",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
+    "imageUrl": "https://krishnavibez.in/images/articles/atma-viral-hero.jpg",
     "articleUrl": "/articles/dharmo-rakshati-rakshitah-kartavya-aur-dharma-ka-mahatva",
     "title": "धर्म क्या है और अधर्म क्या है? कुरुक्षेत्र में श्री कृष्ण द्वारा धर्म की वास्तविक परिभाषा",
     "quote": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।",
@@ -1199,7 +1199,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "daivi-aur-asuri-sampada-manushya-ke-svabhav-ki-pehchan",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/73d5nr.jpg",
+    "imageUrl": "https://files.catbox.moe/oprs2g.jpg",
     "articleUrl": "/articles/daivi-aur-asuri-sampada-manushya-ke-svabhav-ki-pehchan",
     "title": "दैवी और आसुरी संपदा: अच्छे और बुरे स्वभाव के लक्षण एवं सद्गुणों का विकास",
     "quote": "अभयं सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः।",
@@ -1223,7 +1223,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "brahmacharya-aur-aatm-sanyam-ka-mahatva-adhyatmik-shakti",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/i3kbxz.jpg",
+    "imageUrl": "https://files.catbox.moe/dstcgt.jpg",
     "articleUrl": "/articles/brahmacharya-aur-aatm-sanyam-ka-mahatva-adhyatmik-shakti",
     "title": "आत्म-संयम और आंतरिक ऊर्जा का संरक्षण: आध्यात्मिक और बौद्धिक विकास का आधार",
     "quote": "प्रशान्तात्मा विगतभीर्ब्रह्मचारिव्रते स्थितः।",
@@ -1247,7 +1247,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "brahm-gyan-aur-kshetra-kshetrajna-vibhag-yoga-sar",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/73d5nr.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/atma-viral-hero.jpg",
     "articleUrl": "/articles/brahm-gyan-aur-kshetra-kshetrajna-vibhag-yoga-sar",
     "title": "शरीर और आत्मा का अंतर: क्षेत्र और क्षेत्रज्ञ विभाग योग का गूढ़ आध्यात्मिक रहस्य",
     "quote": "इदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते।",
@@ -1271,7 +1271,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "bhakti-yoga-aur-sharanagati-krishna-ko-apna-kaise-banaye",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/ivzk7p.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/karmanye-vadhikaraste-krishna-viral-hero.jpg",
     "articleUrl": "/articles/bhakti-yoga-aur-sharanagati-krishna-ko-apna-kaise-banaye",
     "title": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज: पूर्ण समर्पण और भक्ति योग की अलौकिक शक्ति",
     "quote": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।",
@@ -1295,7 +1295,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "bhagavad-gita-quotes-for-students-padhai-me-ekagrata",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/i3kbxz.jpg",
+    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
     "articleUrl": "/articles/bhagavad-gita-quotes-for-students-padhai-me-ekagrata",
     "title": "विद्यार्थियों और प्रतियोगी परीक्षाओं के लिए भगवद्गीता के 7 सबसे शक्तिशाली सूत्र",
     "quote": "श्रद्धावाँल्लभते ज्ञानं तत्परः संयतेन्द्रियः।",
@@ -1319,7 +1319,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "bhagavad-gita-ke-anusar-sachcha-mitra-kaun-hai",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/oprs2g.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/atma-viral-hero.jpg",
     "articleUrl": "/articles/bhagavad-gita-ke-anusar-sachcha-mitra-kaun-hai",
     "title": "सच्चा मित्र और सच्चा शत्रु कौन है? श्री कृष्ण-सुदामा और कृष्ण-अर्जुन की मित्रता",
     "quote": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।",
@@ -1343,7 +1343,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "bhagavad-gita-ke-18-adhyaya-ka-sampurna-sar-hindi-me",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg",
+    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
     "articleUrl": "/articles/bhagavad-gita-ke-18-adhyaya-ka-sampurna-sar-hindi-me",
     "title": "श्रीमद्भगवद्गीता के 18 अध्यायों का संपूर्ण सार: एक ही लेख में जीवन की हर समस्या का समाधान",
     "quote": "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः।",
@@ -1367,7 +1367,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "bhagavad-gita-ka-sabse-shreshtha-shlok-aur-uski-shakti",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/6g5jyl.png",
+    "imageUrl": "https://krishnavibez.in/images/articles/gita-upay-krishna-arjuna-viral-hero.jpg",
     "articleUrl": "/articles/bhagavad-gita-ka-sabse-shreshtha-shlok-aur-uski-shakti",
     "title": "भगवद्गीता का सबसे शक्तिशाली और सिद्ध श्लोक कौन सा है? नित्य जप का अलौकिक फल",
     "quote": "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः।",
@@ -1391,7 +1391,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "bhagavad-gita-for-youth-career-stress-aur-depression-solution",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/lfhnol.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/radha-viral-hero.jpg",
     "articleUrl": "/articles/bhagavad-gita-for-youth-career-stress-aur-depression-solution",
     "title": "आज के युवाओं के लिए भगवद्गीता: बर्नआउट, एंग्जायटी और करियर असमंजस का संपूर्ण हल",
     "quote": "सहजं कर्म कौन्तेय सदोषमपि न त्यजेत्।",
@@ -1415,7 +1415,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "atma-ki-amarta-nainam-chindanti-shastrani-shlok-arth",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/oprs2g.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/atma-viral-hero.jpg",
     "articleUrl": "/articles/atma-ki-amarta-nainam-chindanti-shastrani-shlok-arth",
     "title": "नैनं छिन्दन्ति शस्त्राणि: मृत्यु का भय और आत्मा की अमरता का शाश्वत सत्य",
     "quote": "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः।",
@@ -1463,7 +1463,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "ahankar-aur-ghamand-se-mukti-kaise-paye-krishna-vani",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/psiz8w.jpg",
+    "imageUrl": "https://krishnavibez.in/images/articles/krishna-arjuna-viral-thumb-v2.jpg",
     "articleUrl": "/articles/ahankar-aur-ghamand-se-mukti-kaise-paye-krishna-vani",
     "title": "अहंकार इंसान का सबसे बड़ा शत्रु क्यों है? श्री कृष्ण के अनुसार विनम्रता की शक्ति",
     "quote": "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः।",
