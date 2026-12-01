@@ -4470,7 +4470,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "arjun-ki-tarah-ekagrata-study-motivation",
     "mediaType": "image",
-    "imageUrl": "https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg",
+    "imageUrl": "https://files.catbox.moe/mk88z3.jpg",
     "title": "विद्यार्थियों के लिए कृष्ण नीति: पढ़ाई में एकाग्रता और परीक्षा के डर से मुक्ति",
     "quote": "विद्या से विनम्रता आती है, और एकाग्र मन से ही ज्ञान की प्राप्ति संभव है। अर्जुन की तरह केवल अपने लक्ष्य पर दृष्टि रखो।",
     "shortDesc": "पढ़ाई में मन नहीं लगता या परीक्षा का डर सताता है? जानिए भगवान श्री कृष्ण के बताए एकाग्रता के अचूक सूत्र।",
