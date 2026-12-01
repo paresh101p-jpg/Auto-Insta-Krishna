@@ -233,6 +233,7 @@ Use proper tags:
     content_html = re.sub(r"^```html\s*", "", content_html.strip(), flags=re.MULTILINE)
     content_html = re.sub(r"\s*```$", "", content_html.strip(), flags=re.MULTILINE)
     content_html = add_toc_anchor_ids(content_html)
+    content_html = add_affiliate_links(content_html)
     return content_html
 
 TOC_ANCHOR_BY_CHAPTER = {1: "context", 2: "psychology", 3: "practical", 5: "sutras", 6: "faq", 7: "conclusion"}
@@ -290,6 +291,64 @@ def make_seo_title(title: str, max_total: int = 62) -> str:
             core = core[:cut]
         core = core.rstrip(" \t:;,।…–-") + "…"
     return core + suffix
+
+
+AMAZON_AFFILIATE_TAG = "krishnavibezweb-21"
+AMAZON_AFFILIATE_KEYWORDS = {
+    "Bhagavad Gita": "Bhagavad+Gita",
+    "meditation": "meditation+mat",
+    "Krishna flute": "Krishna+flute",
+    "spiritual book": "spiritual+book",
+    "incense": "incense+sticks",
+    "rudraksha": "rudraksha+mala",
+    "tulsi mala": "tulsi+mala",
+    "diya": "brass+diya",
+    "agarbatti": "agarbatti",
+    "yoga mat": "yoga+mat",
+    "spiritual journal": "spiritual+journal",
+    "Gita as it is": "Bhagavad+Gita+As+It+Is",
+    "Radha Krishna": "Radha+Krishna+idol",
+    "peacock feather": "peacock+feather",
+    "brass diya": "brass+diya",
+    "copper water bottle": "copper+water+bottle",
+    "ayurvedic": "ayurvedic+products",
+    "sandalwood": "sandalwood+incense",
+    "temple decor": "temple+decor",
+    "wallpaper frame": "wallpaper+frame",
+    "Bhagavad Gita Hindi": "Bhagavad+Gita+Hindi",
+    "Krishna statue": "Krishna+statue",
+    "meditation cushion": "meditation+cushion",
+    "prayer beads": "prayer+beads",
+    "spiritual decor": "spiritual+decor",
+}
+
+
+def add_affiliate_links(content_html: str, max_links: int = 2) -> str:
+    if AMAZON_AFFILIATE_TAG in content_html:
+        return content_html
+    inserted = 0
+
+    def replace_once(match: re.Match[str]) -> str:
+        nonlocal inserted
+        if inserted >= max_links:
+            return match.group(0)
+        inserted += 1
+        keyword = match.group(0)
+        query = AMAZON_AFFILIATE_KEYWORDS.get(keyword, keyword.replace(" ", "+"))
+        return (
+            f'<a href="https://www.amazon.in/s?k={query}&tag={AMAZON_AFFILIATE_TAG}" '
+            f'target="_blank" rel="noopener sponsored">{keyword}</a> (Affiliate link)'
+        )
+
+    for keyword in AMAZON_AFFILIATE_KEYWORDS:
+        if inserted >= max_links:
+            break
+        pattern = re.compile(
+            r"(?<![A-Za-z0-9>])" + re.escape(keyword) + r"(?![A-Za-z0-9<])",
+            re.IGNORECASE,
+        )
+        content_html = pattern.sub(replace_once, content_html, count=1)
+    return content_html
 
 
 def build_complete_article_page(topic_meta, content_html):
@@ -389,6 +448,13 @@ def build_complete_article_page(topic_meta, content_html):
         })
 
     json_ld_str = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, ensure_ascii=False, indent=2)
+
+    affiliate_disclosure = ""
+    if AMAZON_AFFILIATE_TAG in content_html:
+        affiliate_disclosure = '''
+    <div class="affiliate-disclosure" style="margin:24px 0; padding:12px 16px; border:1px solid rgba(245,197,66,0.25); border-radius:12px; color:var(--text-muted); font-size:0.95rem;">
+      Disclosure: As an Amazon Associate, krishnavibez.in earns from qualifying purchases. (Affiliate links)
+    </div>'''
 
     page_html = f"""<!DOCTYPE html>
 <html lang="hi">
@@ -689,6 +755,7 @@ def build_complete_article_page(topic_meta, content_html):
 
     <article class="article-content">
       {content_html}
+      {affiliate_disclosure}
     </article>
 
     <div class="share-bar">
