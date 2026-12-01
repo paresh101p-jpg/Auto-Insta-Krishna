@@ -904,7 +904,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "krodh-se-bhram-aur-buddhi-vinash-gita-shlok-meaning",
     "mediaType": "article",
-    "imageUrl": "https://krishnavibez.in/images/articles/krodh-viral-hero.jpg",
+    "imageUrl": "https://files.catbox.moe/gx0dir.jpg",
     "articleUrl": "/articles/krodh-se-bhram-aur-buddhi-vinash-gita-shlok-meaning",
     "title": "क्रोधाद्भवति संमोहः: क्रोध से बुद्धि नाश और मन को शांत रखने के 5 दिव्य नियम",
     "quote": "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः।",
