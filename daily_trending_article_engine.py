@@ -35,6 +35,8 @@ WEBSITE_DIR = os.path.join(REPO_ROOT, "website")
 PUBLIC_DIR = os.path.join(WEBSITE_DIR, "public")
 ARTICLES_DIR = os.path.join(PUBLIC_DIR, "articles")
 ARTICLES_INDEX_FILE = os.path.join(PUBLIC_DIR, "articles.html")
+HOMEPAGE_FILE = os.path.join(PUBLIC_DIR, "index.html")
+LISTING_PAGES = [HOMEPAGE_FILE, ARTICLES_INDEX_FILE]
 SITEMAP_FILE = os.path.join(PUBLIC_DIR, "articles-sitemap.xml")
 RSS_FILE = os.path.join(PUBLIC_DIR, "rss.xml")
 HISTORY_FILE = os.path.join(REPO_ROOT, "shared_articles_history.json")
@@ -797,7 +799,7 @@ def build_complete_article_page(topic_meta, content_html):
   </div>
 
   <div class="ezoic-ad-wrap" style="margin:16px auto;max-width:1200px;text-align:center;"><div id="ezoic-pub-ad-placeholder-118"></div></div>
-  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];ezstandalone.cmd.push(function(){var ids=[118,111,112,113,114,115,116,117];var present=ids.filter(function(id){return document.getElementById('ezoic-pub-ad-placeholder-'+id);});if(present.length) ezstandalone.showAds.apply(ezstandalone,present);});</script>
+  <script>window.ezstandalone=window.ezstandalone||{{}};ezstandalone.cmd=ezstandalone.cmd||[];ezstandalone.cmd.push(function(){{var ids=[118,111,112,113,114,115,116,117];var present=ids.filter(function(id){{return document.getElementById('ezoic-pub-ad-placeholder-'+id);}});if(present.length) ezstandalone.showAds.apply(ezstandalone,present);}});</script>
 </body>
 </html>"""
     # Inject Ezoic header scripts
@@ -814,8 +816,6 @@ def build_complete_article_page(topic_meta, content_html):
     return page_html, hero_img
 
 def update_articles_index(topic_meta, hero_img):
-    if not os.path.exists(ARTICLES_INDEX_FILE):
-        return
     slug = topic_meta["slug"]
     title = topic_meta["title"]
     category = topic_meta["category"]
@@ -841,15 +841,25 @@ def update_articles_index(topic_meta, hero_img):
       </div>
     </div>
 """
-    with open(ARTICLES_INDEX_FILE, "r", encoding="utf-8") as f:
-        html = f.read()
-
-    # Insert right after <div class="articles-grid">
-    if '<div class="articles-grid">' in html:
-        new_html = html.replace('<div class="articles-grid">', '<div class="articles-grid">\n' + card_html, 1)
-        with open(ARTICLES_INDEX_FILE, "w", encoding="utf-8") as f:
-            f.write(new_html)
-        print("✅ Updated articles.html with new top featured article card.")
+    # हर नया लेख होमपेज (index.html) और आर्टिकल्स पेज (articles.html) — दोनों में जुड़ना चाहिए।
+    grid_re = re.compile(
+        r'<main[^>]*class="[^"]*articles-grid[^"]*"[^>]*>|<div[^>]*class="articles-grid"[^>]*>',
+        re.IGNORECASE,
+    )
+    for page_file in LISTING_PAGES:
+        if not os.path.exists(page_file):
+            continue
+        with open(page_file, "r", encoding="utf-8") as f:
+            html = f.read()
+        if f"/articles/{slug}" in html:
+            continue
+        match = grid_re.search(html)
+        if not match:
+            continue
+        html = html[: match.end()] + "\n" + card_html + html[match.end():]
+        with open(page_file, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"✅ Updated {os.path.basename(page_file)} with new top featured article card.")
 
 def update_sitemap(slug):
     if not os.path.exists(SITEMAP_FILE):
@@ -1048,7 +1058,7 @@ def run_pipeline():
             print(f"   Notice mirroring: {e}")
 
     # 4. Update Site Indexes & Feeds
-    print("\n📡 Step 4: Updating articles.html, articles-sitemap.xml & rss.xml...")
+    print("\n📡 Step 4: Updating index.html + articles.html, articles-sitemap.xml & rss.xml...")
     update_articles_index(topic_meta, hero_img)
     update_sitemap(topic_meta["slug"])
     update_rss(topic_meta, hero_img)
