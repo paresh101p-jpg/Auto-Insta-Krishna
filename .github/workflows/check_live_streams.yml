@@ -1,0 +1,51 @@
+name: Check YouTube 24/7 Live Streams
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Google API Client
+        run: pip install google-api-python-client google-auth
+
+      - name: Query Active YouTube Live Broadcasts
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python - << 'EOF'
+          import os
+          from google.oauth2.credentials import Credentials
+          from googleapiclient.discovery import build
+
+          creds = Credentials.from_authorized_user_info({
+              "client_id": os.environ["YOUTUBE_CLIENT_ID"],
+              "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
+              "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"],
+              "token_uri": "https://oauth2.googleapis.com/token",
+          })
+          youtube = build("youtube", "v3", credentials=creds)
+
+          res = youtube.liveBroadcasts().list(
+              part="id,snippet,status",
+              broadcastStatus="active",
+              broadcastType="all"
+          ).execute()
+
+          items = res.get("items", [])
+          print(f"Active 24/7 Live Streams Count: {len(items)}")
+          for i, item in enumerate(items, 1):
+              vid = item["id"]
+              title = item["snippet"]["title"]
+              life_cycle = item["status"].get("lifeCycleStatus")
+              privacy = item["status"].get("privacyStatus")
+              print(f"{i}. [{life_cycle} | {privacy}] {title} -> https://youtube.com/watch?v={vid}")
+          EOF
