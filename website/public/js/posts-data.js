@@ -1439,7 +1439,7 @@ window.KRISHNA_POSTS = [
   {
     "id": "arjun-ka-vishad-depression-aur-stress-se-mukti-ke-upay",
     "mediaType": "article",
-    "imageUrl": "https://files.catbox.moe/yp0whs.jpg",
+    "imageUrl": "https://files.catbox.moe/iyr32s.png",
     "articleUrl": "/articles/arjun-ka-vishad-depression-aur-stress-se-mukti-ke-upay",
     "title": "अर्जुन का विषाद: जब जीवन में सब कुछ व्यर्थ लगने लगे तो अवसाद से कैसे निकलें?",
     "quote": "क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते।",
