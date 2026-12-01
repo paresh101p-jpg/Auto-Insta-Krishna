@@ -13,6 +13,8 @@ Autonomous Daily Trending Spiritual Article Engine for Krishna Vibez (krishnavib
 import os
 import sys
 import re
+import html
+import urllib.parse
 import json
 import time
 import random
@@ -294,33 +296,47 @@ def make_seo_title(title: str, max_total: int = 62) -> str:
 
 
 AMAZON_AFFILIATE_TAG = "krishnavibezweb-21"
-AMAZON_AFFILIATE_KEYWORDS = {
-    "Bhagavad Gita": "Bhagavad+Gita",
-    "meditation": "meditation+mat",
-    "Krishna flute": "Krishna+flute",
-    "spiritual book": "spiritual+book",
-    "incense": "incense+sticks",
-    "rudraksha": "rudraksha+mala",
-    "tulsi mala": "tulsi+mala",
-    "diya": "brass+diya",
-    "agarbatti": "agarbatti",
-    "yoga mat": "yoga+mat",
-    "spiritual journal": "spiritual+journal",
-    "Gita as it is": "Bhagavad+Gita+As+It+Is",
-    "Radha Krishna": "Radha+Krishna+idol",
-    "peacock feather": "peacock+feather",
-    "brass diya": "brass+diya",
-    "copper water bottle": "copper+water+bottle",
-    "ayurvedic": "ayurvedic+products",
-    "sandalwood": "sandalwood+incense",
-    "temple decor": "temple+decor",
-    "wallpaper frame": "wallpaper+frame",
-    "Bhagavad Gita Hindi": "Bhagavad+Gita+Hindi",
-    "Krishna statue": "Krishna+statue",
-    "meditation cushion": "meditation+cushion",
-    "prayer beads": "prayer+beads",
-    "spiritual decor": "spiritual+decor",
-}
+AFFILIATE_KEYWORDS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "affiliate_keywords.json")
+
+
+def load_affiliate_keywords():
+    try:
+        with open(AFFILIATE_KEYWORDS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            return {str(k): str(v) for k, v in data.items()}
+    except Exception:
+        pass
+    return {
+        "Bhagavad Gita": "Bhagavad+Gita",
+        "meditation": "meditation+mat",
+        "Krishna flute": "Krishna+flute",
+        "spiritual book": "spiritual+book",
+        "incense": "incense+sticks",
+        "rudraksha": "rudraksha+mala",
+        "tulsi mala": "tulsi+mala",
+        "diya": "brass+diya",
+        "agarbatti": "agarbatti",
+        "yoga mat": "yoga+mat",
+        "spiritual journal": "spiritual+journal",
+        "Gita as it is": "Bhagavad+Gita+As+It+Is",
+        "Radha Krishna": "Radha+Krishna+idol",
+        "peacock feather": "peacock+feather",
+        "brass diya": "brass+diya",
+        "copper water bottle": "copper+water+bottle",
+        "ayurvedic": "ayurvedic+products",
+        "sandalwood": "sandalwood+incense",
+        "temple decor": "temple+decor",
+        "wallpaper frame": "wallpaper+frame",
+        "Bhagavad Gita Hindi": "Bhagavad+Gita+Hindi",
+        "Krishna statue": "Krishna+statue",
+        "meditation cushion": "meditation+cushion",
+        "prayer beads": "prayer+beads",
+        "spiritual decor": "spiritual+decor",
+    }
+
+
+AMAZON_AFFILIATE_KEYWORDS = load_affiliate_keywords()
 
 
 def add_affiliate_links(content_html: str, max_links: int = 2) -> str:
@@ -355,6 +371,10 @@ def build_complete_article_page(topic_meta, content_html):
     slug = topic_meta["slug"]
     title = topic_meta["title"]
     seo_title = make_seo_title(title)
+    safe_title = html.escape(title, quote=True)
+    _qt = re.sub(r"[|:।!?]+.*$", "", title).strip()
+    _qt = " ".join(_qt.split()[:7])
+    amazon_query = urllib.parse.quote_plus(_qt)
     category = topic_meta["category"]
     meta_desc = topic_meta["meta_desc"]
     keywords = topic_meta["keywords"]
@@ -729,7 +749,7 @@ def build_complete_article_page(topic_meta, content_html):
   <div class="article-wrap">
     <div class="article-badge">🪷 {category}</div>
     <h1 class="article-title">{title}</h1>
-    
+
     <div class="meta-bar">
       <span>✍️ परेश पादसाला (Krishna Vibez)</span>
       <span>📅 {display_date}</span>
@@ -758,6 +778,12 @@ def build_complete_article_page(topic_meta, content_html):
       {affiliate_disclosure}
     </article>
 
+
+    <div class="amazon-affiliate-cta" style="margin:28px 0;padding:20px 22px;border:1px solid rgba(245,197,66,0.35);border-radius:14px;background:linear-gradient(145deg,rgba(245,197,66,0.10),rgba(255,153,0,0.06));text-align:center;">
+      <p style="margin:0 0 12px;font-size:1.05rem;color:#FFD966;font-weight:700;">🛒 "{safe_title}" से जुड़ी पुस्तकें Amazon पर देखें</p>
+      <a href="https://www.amazon.in/s?k={amazon_query}+Bhagavad+Gita+Krishna&tag=krishnavibezweb-21" target="_blank" rel="noopener sponsored nofollow" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#FF9900;color:#111 !important;font-weight:800;text-decoration:none !important;">Amazon पर संबंधित पुस्तकें देखें</a>
+      <p style="margin:10px 0 0;font-size:0.82rem;color:#b9b9b9;">Affiliate link — खरीदारी पर krishnavibez.in को बिना अतिरिक्त शुल्क कमीशन मिल सकता है।</p>
+    </div>
     <div class="share-bar">
       <span style="font-weight:700; color:var(--gold-primary);">इस पावन ज्ञान को अपनों के साथ साझा करें:</span>
       <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text={title}%20-%20{canonical_url}" target="_blank" rel="noopener">WhatsApp</a>
@@ -770,8 +796,21 @@ def build_complete_article_page(topic_meta, content_html):
     </div>
   </div>
 
+  <div class="ezoic-ad-wrap" style="margin:16px auto;max-width:1200px;text-align:center;"><div id="ezoic-pub-ad-placeholder-118"></div></div>
+  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];ezstandalone.cmd.push(function(){var ids=[118,111,112,113,114,115,116,117];var present=ids.filter(function(id){return document.getElementById('ezoic-pub-ad-placeholder-'+id);});if(present.length) ezstandalone.showAds.apply(ezstandalone,present);});</script>
 </body>
 </html>"""
+    # Inject Ezoic header scripts
+    ezoic_head = '''
+  <!-- EzoicAds: Privacy Scripts -->
+  <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+  <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+  <!-- EzoicAds: Header Script -->
+  <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];</script>
+  <script src="//ezoicanalytics.com/analytics.js"></script>'''
+    if "EzoicAds" not in page_html:
+        page_html = page_html.replace("<head>", "<head>" + ezoic_head, 1)
     return page_html, hero_img
 
 def update_articles_index(topic_meta, hero_img):
@@ -948,7 +987,7 @@ def post_to_facebook(topic_meta, hero_img):
         if resp.status_code == 200 and "id" in data:
             post_id = data["id"]
             print(f"✅ SUCCESS! Article posted to Krishna Vibez Facebook Page. Post ID: {post_id}")
-            
+
             # Record in history
             hist = []
             if os.path.exists(HISTORY_FILE):
