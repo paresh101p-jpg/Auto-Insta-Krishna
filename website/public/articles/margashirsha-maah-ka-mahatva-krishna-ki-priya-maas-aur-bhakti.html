@@ -353,7 +353,256 @@
     a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-primary); outline-offset: 2px; }
     a:active, button:active { transform: translateY(1px); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
-  </style>
+  
+/* RUN template parity CSS */
+/* Hallmark | genre: spiritual | theme: luxury-dark | redesign: full */
+    html, body { overflow-x: clip; }
+    .article-page-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 18px 70px;
+    }
+    .breadcrumbs {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .breadcrumbs a {
+      color: var(--gold-primary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .breadcrumbs a:hover {
+      color: var(--text-pure);
+      text-decoration: underline;
+    }
+    .article-header {
+      margin-bottom: 28px;
+    }
+    .article-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .article-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      background: var(--gold-12);
+      border: 1px solid var(--gold-35);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .article-read-badge {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .article-main-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.35;
+      color: var(--text-pure);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .article-author-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-primary);
+    }
+    .article-featured-img-wrap {
+      margin: 26px 0 34px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-25);
+      box-shadow: 0 15px 40px var(--black-60);
+    }
+    .article-featured-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .article-body-content {
+      font-family: var(--font-hindi), sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-body);
+    }
+    .article-body-content h2 {
+      font-size: 1.45rem;
+      color: var(--gold-primary);
+      margin: 36px 0 16px;
+      font-family: var(--font-title);
+      border-left: 4px solid var(--gold-primary);
+      padding-left: 12px;
+      line-height: 1.35;
+    }
+    .article-body-content h3 {
+      font-size: 1.2rem;
+      color: var(--text-pure);
+      margin: 24px 0 12px;
+    }
+    .article-body-content p {
+      margin-bottom: 20px;
+    }
+    .shlok-box {
+      background: linear-gradient(135deg, var(--gold-12), var(--navy-card-85));
+      border: 1.5px solid var(--gold-45);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 30px 0;
+      text-align: center;
+      box-shadow: 0 10px 30px var(--gold-10);
+    }
+    .shlok-sanskrit {
+      font-family: var(--font-hindi);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-pure);
+      line-height: 1.7;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .shlok-ref {
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+    .padachheda-box {
+      background: var(--navy-surface);
+      border: 1px dashed var(--white-15);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 22px 0;
+      font-size: 0.95rem;
+      color: var(--text-silver);
+    }
+    .practical-box {
+      background: var(--cyan-06);
+      border: 1px solid var(--cyan-35);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 32px 0;
+    }
+    .practical-box h3 {
+      color: var(--peacock-cyan);
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+    .practical-box ul {
+      padding-left: 20px;
+      margin: 12px 0 0;
+    }
+    .practical-box li {
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .faq-section {
+      margin-top: 45px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .faq-item {
+      background: var(--navy-card-85);
+      border: 1px solid var(--white-08);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .faq-question {
+      font-size: 1.08rem;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .faq-answer p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-silver);
+      line-height: 1.7;
+    }
+    .whatsapp-join-card {
+      margin: 40px 0;
+      padding: 24px;
+      background: var(--whatsapp-15);
+      border: 1.5px solid var(--whatsapp-35);
+      border-radius: 16px;
+      text-align: center;
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-whatsapp);
+      color: var(--text-pure);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px var(--whatsapp-35);
+      margin-top: 12px;
+      transition: transform 0.2s;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+    }
+    .author-bio-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--navy-card-85);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 40px;
+    }
+    .author-bio-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      flex-shrink: 0;
+    }
+    .author-bio-text h4 {
+      color: var(--text-pure);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    .author-bio-text p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+    @media (max-width: 640px) {
+      .author-bio-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-primary); outline-offset: 2px; }
+    a:active, button:active { transform: translateY(1px); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
 </head>
 <body>
 
