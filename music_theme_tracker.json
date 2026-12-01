@@ -1,11 +1,12 @@
 {
-  "next_index": 11,
+  "next_index": 4,
   "used_indices": [
     5,
     14,
     32,
     33,
     34,
-    10
+    10,
+    3
   ]
 }
