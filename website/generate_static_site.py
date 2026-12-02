@@ -282,6 +282,30 @@ def build_post_html(post, template_html):
     html_out = re.sub(r'<span id="dAuthor">.*?</span>', f'<span id="dAuthor">{escape_attr(author)}</span>', html_out, count=1)
     html_out = re.sub(r'<span id="dReadTime">.*?</span>', f'<span id="dReadTime">{escape_attr(read_time)}</span>', html_out, count=1)
 
+    # 6b. Populate live views badge (article-views.js / Abacus API updates [id^="kv-views-count"] at runtime)
+    html_out = re.sub(
+        r'<span class="kv-live-views-badge"[^>]*>.*?</span>',
+        f'<span class="kv-live-views-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.35);color:#F5C542;font-size:0.85rem;font-weight:600;margin-left:8px;">👁️ <span id="kv-views-count-top">—</span> Views</span>',
+        html_out,
+        count=1
+    )
+
+    # 6c. Populate Share Bar (WhatsApp, Facebook, Telegram)
+    post_share_url = f"https://krishnavibez.in/post/{post_id}"
+    share_title = escape_attr(title)
+    share_bar_html = f"""      <div class="share-bar">
+        <span style="font-weight:700; color:var(--gold-primary);">इस पावन ज्ञान को अपनों के साथ साझा करें:</span>
+        <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text={share_title} - {post_share_url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u={post_share_url}" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="share-btn share-tg" href="t.me/share/url?url={post_share_url}&text={share_title}" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>"""
+    html_out = re.sub(
+        r'<div class="share-bar">[\s\S]*?</div>',
+        share_bar_html,
+        html_out,
+        count=1
+    )
+
     # 7. Populate Media Wrapper
     media_overlay = f"""
         <button class="card-media-like-btn" id="detailMediaLikeBtn" onclick="handleDetailLikeToggle(event)" title="पसंद करें (Like)" aria-label="Like post">
@@ -294,11 +318,9 @@ def build_post_html(post, template_html):
 
     if is_video:
         media_inner = f"""
-        <video src="{escape_attr(media_url)}" class="post-detail-img" controls autoplay loop playsinline title="{escape_attr(seo_alt)}" aria-label="{escape_attr(seo_alt)}" style="width:100%;max-height:680px;background:#000;display:block;"></video>
         {media_overlay}"""
     else:
         media_inner = f"""
-        <img id="dImage" src="{escape_attr(media_url)}" alt="{escape_attr(seo_alt)}" title="{escape_attr(seo_alt)}" class="post-detail-img" width="1080" height="1350">
         {media_overlay}"""
 
     html_out = re.sub(

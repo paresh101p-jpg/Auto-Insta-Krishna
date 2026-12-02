@@ -232,13 +232,20 @@
           <span>📅 <span id="dDate">—</span></span>
           <span>✍️ <span id="dAuthor">Krishna Vibez</span></span>
           <span>⏱️ <span id="dReadTime">3 min read</span></span>
+          <span class="kv-live-views-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.35);color:#F5C542;font-size:0.85rem;font-weight:600;margin-left:8px;">👁️ <span id="kv-views-count-top">—</span> Views</span>
         </div>
+
+      <!-- Share Bar -->
+      <div class="share-bar">
+        <span style="font-weight:700; color:var(--gold-primary);">इस पावन ज्ञान को अपनों के साथ साझा करें:</span>
+        <a class="share-btn share-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="share-btn share-fb" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="share-btn share-tg" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
       </header>
 
-      <!-- High-Res Image Preview Wrap -->
-      <div class="post-detail-img-wrap">
-        <img id="dImage" src="" alt="" class="post-detail-img" loading="eager" decoding="async" width="1080" height="1350">
-      </div>
+      <!-- High-Res Image Preview Wrap (पॉप्युलेटेड SSG और JS द्वारा — केवल एक इमेज) -->
+      <div class="post-detail-img-wrap"></div>
 
       <!-- Real Live Metrics & Engagement Strip -->
       <div class="detail-metrics-strip" id="detailMetricsStrip">
@@ -423,6 +430,7 @@
   <!-- Scripts -->
   <script src="js/posts-data.js?v=2026101810" defer></script>
   <script src="js/app.js?v=2026101810" defer></script>
+  <script src="js/article-views.js?v=1" defer></script>
   <script src="js/mobile-nav.js?v=20261021" defer></script>
   <script>
     let currentPostId = null;
