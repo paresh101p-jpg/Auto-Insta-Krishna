@@ -57,10 +57,12 @@
         if (!alreadyViewed) sessionStorage.setItem(sessionKey, '1');
         const count = typeof data.value === 'number' ? data.value : 1;
 
-        // If a static badge is already hardcoded in HTML, just update its count
-        const existingCountEl = document.getElementById('kv-views-count');
-        if (existingCountEl) {
-          existingCountEl.textContent = formatViews(count);
+        // Update all view count elements if they exist
+        const viewCountEls = document.querySelectorAll('[id^="kv-views-count"]');
+        if (viewCountEls.length > 0) {
+          viewCountEls.forEach(el => {
+            el.textContent = formatViews(count);
+          });
         } else {
           const badge = document.createElement('span');
           badge.className = 'kv-live-views-badge';
