@@ -33,7 +33,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
   <title>{TITLE} — Krishna Vibez</title>
   <meta name="description" content="{META_DESC}">
   <meta name="keywords" content="{KEYWORDS}">
-  <meta name="author" content="Paresh Padsala (Krishna Vibez)">
+  <meta name="author" content="परेश पडसाला (Krishna Vibez)">
   <link rel="canonical" href="{CANONICAL_URL}">
 
   <!-- Open Graph / WhatsApp / Facebook Rich Preview -->
@@ -99,7 +99,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
         "mainEntityOfPage": "{CANONICAL_URL}",
         "author": {{
           "@type": "Person",
-          "name": "Paresh Padsala",
+          "name": "परेश पडसाला (Krishna Vibez)",
           "jobTitle": "Founder & Editor",
           "url": "https://www.instagram.com/pareshpadsala_/"
         }},
@@ -399,7 +399,7 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
     <h1 class="article-title">{TITLE}</h1>
 
     <div class="article-meta">
-      <span>✍️ <b>लेखक:</b> परेश पादसाला</span>
+      <span>✍️ <b>लेखक:</b> परेश पडसाला</span>
       <span>📅 <b>दिनांक:</b> 21 नवंबर 2026</span>
       <span>⏱️ <b>पठन समय:</b> 8 मिनट (2500+ शब्द)</span>
       <span>🏷️ <b>श्रेणी:</b> भगवद्गीता सार एवं एकादशी रहस्य</span>

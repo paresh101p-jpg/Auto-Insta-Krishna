@@ -71,7 +71,7 @@ article = f"""    <div class="article-badge">🔥 काल भैरव जय�
     <h1 class="article-title">{TITLE}</h1>
 
     <div class="meta-bar">
-      <span>✍️ परेश पादसाला (Krishna Vibez)</span>
+      <span>✍️ परेश पडसाला (Krishna Vibez)</span>
       <span>📅 02-12-2026</span>
       <span>⏱️ 12 मिनट पठन</span>
     </div>
@@ -391,7 +391,7 @@ ld = {
             "headline": TITLE, "description": META, "image": HERO_CB,
             "datePublished": NOW_ISO, "dateModified": NOW_ISO, "inLanguage": "hi-IN",
             "mainEntityOfPage": URL,
-            "author": {"@type": "Person", "name": "Paresh Padsala", "url": "https://krishnavibez.in/about"},
+            "author": {"@type": "Person", "name": "परेश पडसाला (Krishna Vibez)", "url": "https://krishnavibez.in/about"},
             "publisher": {"@type": "Organization", "name": "Krishna Vibez",
                           "logo": {"@type": "ImageObject", "url": "https://krishnavibez.in/favicon-192.png"}},
         },
@@ -415,7 +415,7 @@ head = f"""<!DOCTYPE html>
   <title>{TITLE} — Krishna Vibez</title>
   <meta name="description" content="{META}">
   <meta name="keywords" content="{KEYWORDS}">
-  <meta name="author" content="Paresh Padsala (Krishna Vibez)">
+  <meta name="author" content="परेश पडसाला (Krishna Vibez)">
   <link rel="canonical" href="{URL}">
 
   <meta property="og:site_name" content="Krishna Vibez">

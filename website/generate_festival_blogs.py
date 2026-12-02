@@ -201,6 +201,13 @@ def build_html_article(item):
     html_content = f"""<!DOCTYPE html>
 <html lang="hi">
 <head>
+  <!-- EzoicAds: Privacy Scripts -->
+  <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+  <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+  <!-- EzoicAds: Header Script -->
+  <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];</script>
+  <script src="//ezoicanalytics.com/analytics.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google AdSense Account & Auto Ads -->
@@ -303,6 +310,8 @@ def build_html_article(item):
       </div>
     </div>
   </footer>
+  <div class="ezoic-ad-wrap" style="margin:16px auto;max-width:1200px;text-align:center;"><div id="ezoic-pub-ad-placeholder-118"></div></div>
+  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];ezstandalone.cmd.push(function(){var ids=[118,111,112,113,114,115,116,117];var present=ids.filter(function(id){return document.getElementById('ezoic-pub-ad-placeholder-'+id);});if(present.length) ezstandalone.showAds.apply(ezstandalone,present);});</script>
 </body>
 </html>"""
     return html_content

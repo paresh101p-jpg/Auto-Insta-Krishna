@@ -165,7 +165,7 @@ def build_post_html(post, template_html):
                 "articleSection": category,
                 "author": {
                     "@type": "Person",
-                    "name": "Paresh Padsala",
+                    "name": "परेश पडसाला (Krishna Vibez)",
                     "jobTitle": "Spiritual Creator & Editor",
                     "url": "https://www.instagram.com/krishnavibez/"
                 },
@@ -330,6 +330,21 @@ def main():
     for p in posts:
         post_id = p["id"]
         post_html = build_post_html(p, template_html)
+        # Auto-inject Ezoic
+        if 'EzoicAds' not in post_html and '<head>' in post_html:
+            post_html = post_html.replace('<head>', '<head>\n  <!-- EzoicAds: Privacy Scripts -->\n  <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>\n  <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>\n  <!-- EzoicAds: Header Script -->\n  <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>\n  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];</script>\n  <script src="//ezoicanalytics.com/analytics.js"></script>', 1)
+        if 'ezoic-pub-ad-placeholder-118' not in post_html:
+            import re as _re
+            _m = _re.search(r'</header>', post_html, _re.I)
+            _ph = '\n  <div class="ezoic-ad-wrap" style="margin:16px auto;max-width:1200px;text-align:center;"><div id="ezoic-pub-ad-placeholder-118"></div></div>\n'
+            if _m:
+                post_html = post_html[:_m.end()] + _ph + post_html[_m.end():]
+            else:
+                _m2 = _re.search(r'<body[^>]*>', post_html, _re.I)
+                if _m2:
+                    post_html = post_html[:_m2.end()] + _ph + post_html[_m2.end():]
+        if 'ezstandalone.showAds' not in post_html and '</body>' in post_html:
+            post_html = post_html.replace('</body>', '  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];ezstandalone.cmd.push(function(){var ids=[118,111,112,113,114,115,116,117];var present=ids.filter(function(id){return document.getElementById(\'ezoic-pub-ad-placeholder-\'+id);});if(present.length) ezstandalone.showAds.apply(ezstandalone,present);});</script>\n</body>', 1)
         file_path = os.path.join(OUTPUT_POST_DIR, f"{post_id}.html")
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(post_html)
@@ -428,7 +443,7 @@ def main():
       <link>{url}</link>
       <guid isPermaLink="true">{url}</guid>
       <pubDate>{rfc_date}</pubDate>
-      <dc:creator>Paresh Padsala (Krishna Vibez)</dc:creator>
+      <dc:creator>परेश पडसाला (Krishna Vibez)</dc:creator>
       <category>{html.escape(cat)}</category>
       <description><![CDATA[{desc}]]></description>
       <media:content url="{html.escape(img_url, quote=True)}" medium="image"/>
@@ -453,7 +468,7 @@ def main():
       <link>{url}</link>
       <guid isPermaLink="true">{url}</guid>
       <pubDate>{rfc_date}</pubDate>
-      <dc:creator>Paresh Padsala (Krishna Vibez)</dc:creator>
+      <dc:creator>परेश पडसाला (Krishna Vibez)</dc:creator>
       <category>{html.escape(cat)}</category>
       <description><![CDATA[{desc}]]></description>
       <enclosure url="{html.escape(media_url, quote=True)}" type="{media_type}" length="1048576"/>

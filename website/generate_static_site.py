@@ -188,7 +188,7 @@ def build_post_html(post, template_html):
                 "articleSection": category,
                 "author": {
                     "@type": "Person",
-                    "name": "Paresh Padsala",
+                    "name": "परेश पडसाला (Krishna Vibez)",
                     "jobTitle": "Spiritual Creator & Editor",
                     "url": "https://www.instagram.com/krishnavibez/"
                 },
@@ -640,7 +640,7 @@ def generate_rss(posts):
       <link>{link}</link>
       <guid isPermaLink="true">{link}</guid>
       <pubDate>{rfc_date}</pubDate>
-      <dc:creator>Paresh Padsala (Krishna Vibez)</dc:creator>
+      <dc:creator>परेश पडसाला (Krishna Vibez)</dc:creator>
       <category>{category}</category>
       <description><![CDATA[{desc}]]></description>
       <enclosure url="{media_url}" type="{media_type}" length="{length}" />

@@ -423,7 +423,7 @@ def build_complete_article_page(topic_meta, content_html):
             "mainEntityOfPage": canonical_url,
             "author": {
                 "@type": "Person",
-                "name": "Paresh Padsala",
+                "name": "परेश पडसाला (Krishna Vibez)",
                 "url": "https://krishnavibez.in/about"
             },
             "publisher": {
@@ -486,7 +486,7 @@ def build_complete_article_page(topic_meta, content_html):
   <title>{seo_title}</title>
   <meta name="description" content="{meta_desc}">
   <meta name="keywords" content="{keywords}">
-  <meta name="author" content="Paresh Padsala (Krishna Vibez)">
+  <meta name="author" content="परेश पडसाला (Krishna Vibez)">
   <link rel="canonical" href="{canonical_url}">
 
   <!-- Open Graph / WhatsApp / Facebook Rich Preview -->
@@ -753,7 +753,7 @@ def build_complete_article_page(topic_meta, content_html):
     <h1 class="article-title">{title}</h1>
 
     <div class="meta-bar">
-      <span>✍️ परेश पादसाला (Krishna Vibez)</span>
+      <span>✍️ परेश पडसाला (Krishna Vibez)</span>
       <span>📅 {display_date}</span>
       <span>⏱️ 8 मिनट पठन</span>
     </div>
@@ -895,7 +895,7 @@ def update_rss(topic_meta, hero_img):
       <link>{article_url}</link>
       <guid isPermaLink="true">{article_url}</guid>
       <pubDate>{now_rfc}</pubDate>
-      <dc:creator>Paresh Padsala (Krishna Vibez)</dc:creator>
+      <dc:creator>परेश पडसाला (Krishna Vibez)</dc:creator>
       <category>{category}</category>
       <description><![CDATA[{meta_desc}]]></description>
       <enclosure url="{hero_img}" type="image/jpeg" length="153600" />

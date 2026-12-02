@@ -429,7 +429,7 @@ def publish_to_website(media_url, caption, is_video=False, custom_post_id=None, 
       <link>{post_link}</link>
       <guid isPermaLink="true">{post_link}</guid>
       <pubDate>{rfc_date}</pubDate>
-      <dc:creator>Paresh Padsala (Krishna Vibez)</dc:creator>
+      <dc:creator>परेश पडसाला (Krishna Vibez)</dc:creator>
       <category>{category}</category>
       <description><![CDATA[{clean_desc}]]></description>
       <enclosure url="{media_url}" type="{media_type}" length="{length}"/>

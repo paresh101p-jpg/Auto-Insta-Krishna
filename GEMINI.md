@@ -235,7 +235,7 @@ Whenever power cuts, system reboots, or execution stops, the entire pipeline is 
 3. **Dailyhunt (DH Creator) Syndication & Monetization**:
    - Account: Approved Creator with 18,600+ followers.
    - Creator Handle: `@KrishnaVibez`
-   - Creator Profile: `Krishna Vibez` / Paresh Padsala (`paresh101p@gmail.com`).
+   - Creator Profile: `Krishna Vibez` / परेश पडसाला (Krishna Vibez) (`paresh101p@gmail.com`).
    - Public Profile Link: `https://m.dailyhunt.in/profile/KrishnaVibez`
    - DH Creator Dashboard: `https://dhcreator.dailyhunt.in/app/profile`
    - Current Status: On Hold by Dailyhunt Support (Ticket `#36815474`, 17 Oct 2026: "Bank approval and RSS Feed process is now on hold, will reach out once requirements arise"). Creator account `@KrishnaVibez` remains active and safe.

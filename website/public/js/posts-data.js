@@ -697,7 +697,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "spiritual-purpose",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "क्षणिक सुख और शाश्वत आनंद में क्या अंतर है? आत्म-साक्षात्कार का रहस्य — Krishna Vibez",
     "tags": [
@@ -721,7 +721,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "mastery-of-mind",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "स्थितप्रज्ञ कौन है? हर परिस्थिति में शांत और अडिग रहने वाले महापुरुष के 4 लक्षण — Krishna Vibez",
     "tags": [
@@ -745,7 +745,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "bhakti-yoga",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "अनन्य शरणागति और भगवान की कृपा का प्रत्यक्ष अनुभव कैसे करें? — Krishna Vibez",
     "tags": [
@@ -769,7 +769,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "lifestyle",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "सात्त्विक, राजसिक और तामसिक भोजन का मन, बुद्धि और ऊर्जा पर प्रभाव — Krishna Vibez",
     "tags": [
@@ -793,7 +793,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "equanimity",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "समत्वं योग उच्यते: सुख-दुःख, लाभ-हानि और जय-पराजय में स्थिर रहने की कला — Krishna Vibez",
     "tags": [
@@ -817,7 +817,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "divine-love",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "राधा कृष्ण का निस्वार्थ प्रेम: वासना और सच्चे आत्मिक प्रेम में क्या अंतर है? — Krishna Vibez",
     "tags": [
@@ -841,7 +841,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "mind-control",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "ओवरथिंकिंग और भविष्य की चिंता कैसे बंद करें? श्री कृष्ण के 3 स्वर्णिम नियम — Krishna Vibez",
     "tags": [
@@ -865,7 +865,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "karma-yoga",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "निष्काम कर्म क्या है? आधुनिक जीवन और करियर में बिना तनाव सफलता पाने का रहस्य — Krishna Vibez",
     "tags": [
@@ -889,7 +889,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "mind-control",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "चंचल मन को एकाग्र और शांत कैसे करें? श्री कृष्ण का अभ्यास और वैराग्य सूत्र — Krishna Vibez",
     "tags": [
@@ -913,7 +913,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "anger-management",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "क्रोधाद्भवति संमोहः: क्रोध से बुद्धि नाश और मन को शांत रखने के 5 दिव्य नियम — Krishna Vibez",
     "tags": [
@@ -968,7 +968,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "faith-devotion",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "जब जीवन में चारों तरफ अंधेरा हो, तब कान्हा पर अटूट विश्वास कैसे रखें? — Krishna Vibez",
     "tags": [
@@ -992,7 +992,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "dharma-duty",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "कर्तव्य बनाम मोह: जब दिल और दिमाग में संघर्ष हो तो सही फैसला कैसे लें? — Krishna Vibez",
     "tags": [
@@ -1016,7 +1016,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "karma-yoga",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन का वास्तविक अर्थ: जीवन और करियर में इसका सही प्रयोग — Krishna Vibez",
     "tags": [
@@ -1040,7 +1040,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "karma-yoga",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "कर्म फल का अकाट्य नियम: जो हम बोते हैं वही क्यों काटते हैं? — Krishna Vibez",
     "tags": [
@@ -1064,7 +1064,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "cosmic-vision",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो: समय की महाशक्ति और विश्वरूप दर्शन का रहस्य — Krishna Vibez",
     "tags": [
@@ -1088,7 +1088,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "spiritual-purpose",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "मानव जीवन का असली उद्देश्य क्या है? धर्म, अर्थ, काम और मोक्ष का संतुलन — Krishna Vibez",
     "tags": [
@@ -1112,7 +1112,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "self-discipline",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "इंद्रियों पर नियंत्रण कैसे पाएं? कछुए की तरह इंद्रियों को समेटने का गीता सूत्र — Krishna Vibez",
     "tags": [
@@ -1136,7 +1136,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "higher-wisdom",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "सत्त्व, रज और तम: तीनों गुणों से ऊपर उठकर गुणातीत बनने की दिव्य विधि — Krishna Vibez",
     "tags": [
@@ -1160,7 +1160,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "meditation",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "गीता के अनुसार ध्यान (Meditation) कैसे करें? मन की एकाग्रता का 5-चरणीय अष्टांग सूत्र — Krishna Vibez",
     "tags": [
@@ -1184,7 +1184,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "dharma-duty",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "धर्म क्या है और अधर्म क्या है? कुरुक्षेत्र में श्री कृष्ण द्वारा धर्म की वास्तविक परिभाषा — Krishna Vibez",
     "tags": [
@@ -1208,7 +1208,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "virtues",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "दैवी और आसुरी संपदा: अच्छे और बुरे स्वभाव के लक्षण एवं सद्गुणों का विकास — Krishna Vibez",
     "tags": [
@@ -1232,7 +1232,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "self-discipline",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "आत्म-संयम और आंतरिक ऊर्जा का संरक्षण: आध्यात्मिक और बौद्धिक विकास का आधार — Krishna Vibez",
     "tags": [
@@ -1256,7 +1256,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "higher-wisdom",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "शरीर और आत्मा का अंतर: क्षेत्र और क्षेत्रज्ञ विभाग योग का गूढ़ आध्यात्मिक रहस्य — Krishna Vibez",
     "tags": [
@@ -1280,7 +1280,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "bhakti-yoga",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज: पूर्ण समर्पण और भक्ति योग की अलौकिक शक्ति — Krishna Vibez",
     "tags": [
@@ -1304,7 +1304,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "youth-students",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "विद्यार्थियों और प्रतियोगी परीक्षाओं के लिए भगवद्गीता के 7 सबसे शक्तिशाली सूत्र — Krishna Vibez",
     "tags": [
@@ -1328,7 +1328,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "relationships",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "सच्चा मित्र और सच्चा शत्रु कौन है? श्री कृष्ण-सुदामा और कृष्ण-अर्जुन की मित्रता — Krishna Vibez",
     "tags": [
@@ -1352,7 +1352,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "gita-gyan",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "8 मिनट पठन",
     "altText": "श्रीमद्भगवद्गीता के 18 अध्यायों का संपूर्ण सार: एक ही लेख में जीवन की हर समस्या का समाधान — Krishna Vibez",
     "tags": [
@@ -1376,7 +1376,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "gita-gyan",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "भगवद्गीता का सबसे शक्तिशाली और सिद्ध श्लोक कौन सा है? नित्य जप का अलौकिक फल — Krishna Vibez",
     "tags": [
@@ -1400,7 +1400,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "youth-students",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "6 मिनट पठन",
     "altText": "आज के युवाओं के लिए भगवद्गीता: बर्नआउट, एंग्जायटी और करियर असमंजस का संपूर्ण हल — Krishna Vibez",
     "tags": [
@@ -1424,7 +1424,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "soul-wisdom",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "नैनं छिन्दन्ति शस्त्राणि: मृत्यु का भय और आत्मा की अमरता का शाश्वत सत्य — Krishna Vibez",
     "tags": [
@@ -1448,7 +1448,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "stress-relief",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "अर्जुन का विषाद: जब जीवन में सब कुछ व्यर्थ लगने लगे तो अवसाद से कैसे निकलें? — Krishna Vibez",
     "tags": [
@@ -1472,7 +1472,7 @@ window.KRISHNA_POSTS = [
     "categorySlug": "ego-freedom",
     "date": "14 नवंबर 2026",
     "isoDate": "2026-11-14",
-    "author": "Paresh Padsala",
+    "author": "परेश पडसाला (Krishna Vibez)",
     "readTime": "5 मिनट पठन",
     "altText": "अहंकार इंसान का सबसे बड़ा शत्रु क्यों है? श्री कृष्ण के अनुसार विनम्रता की शक्ति — Krishna Vibez",
     "tags": [

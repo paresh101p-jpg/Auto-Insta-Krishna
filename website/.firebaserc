@@ -2,6 +2,14 @@
   "projects": {
     "default": "krishna-vibez"
   },
-  "targets": {},
+  "targets": {
+    "krishna-vibez": {
+      "hosting": {
+        "krishnavibez": [
+          "krishnavibez-in"
+        ]
+      }
+    }
+  },
   "etags": {}
 }

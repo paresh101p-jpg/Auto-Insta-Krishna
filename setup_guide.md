@@ -1,6 +1,6 @@
 # Auto-Instagram & Facebook Cross-Posting Bots Setup Guide
 
-This document serves as a complete memory and reference guide for the automatic Instagram and Facebook posting bots created for **Paresh Padsala** and **Pooja Gupta**.
+This document serves as a complete memory and reference guide for the automatic Instagram and Facebook posting bots created for **परेश पडसाला (Krishna Vibez)** and **Pooja Gupta**.
 
 ## 1. Architecture Overview
 There are two completely independent bots running on separate GitHub repositories. They **do not and will never mix** because they use completely different Facebook Page IDs, Access Tokens, and GitHub Repositories.

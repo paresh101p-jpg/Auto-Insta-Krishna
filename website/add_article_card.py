@@ -126,7 +126,7 @@ def add_to_rss(slug, title, summary, tag, image, now_ist):
       <link>{BASE_URL}/articles/{slug}</link>
       <guid isPermaLink="true">{BASE_URL}/articles/{slug}</guid>
       <pubDate>{rss_date(now_ist)}</pubDate>
-      <dc:creator>Paresh Padsala (Krishna Vibez)</dc:creator>
+      <dc:creator>परेश पडसाला (Krishna Vibez)</dc:creator>
       <category>{html.escape(tag, quote=False)}</category>
       <description><![CDATA[{summary}]]></description>
       <enclosure url="{BASE_URL}{image}" type="image/jpeg" />
