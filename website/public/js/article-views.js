@@ -56,28 +56,35 @@
       .then((data) => {
         if (!alreadyViewed) sessionStorage.setItem(sessionKey, '1');
         const count = typeof data.value === 'number' ? data.value : 1;
-        const badge = document.createElement('span');
-        badge.className = 'kv-live-views-badge';
-        badge.style.cssText =
-          'display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.35);color:#F5C542;font-size:0.85rem;font-weight:600;margin-left:8px;';
-        badge.innerHTML = `👁️ <span>${formatViews(count)}</span> Views`;
 
-        const shareBtn = createShareButton(document.title, window.location.href, false);
-
-        const meta = document.querySelector('.article-meta, .article-meta-strip');
-        if (meta) {
-          meta.appendChild(badge);
-          meta.appendChild(shareBtn);
+        // If a static badge is already hardcoded in HTML, just update its count
+        const existingCountEl = document.getElementById('kv-views-count');
+        if (existingCountEl) {
+          existingCountEl.textContent = formatViews(count);
         } else {
-          const title = document.querySelector('.article-title, h1');
-          if (title && title.parentNode) {
-            const wrap = document.createElement('div');
-            wrap.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 14px;';
-            badge.style.marginLeft = '0';
-            shareBtn.style.marginLeft = '0';
-            wrap.appendChild(badge);
-            wrap.appendChild(shareBtn);
-            title.parentNode.insertBefore(wrap, title.nextSibling);
+          const badge = document.createElement('span');
+          badge.className = 'kv-live-views-badge';
+          badge.style.cssText =
+            'display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.35);color:#F5C542;font-size:0.85rem;font-weight:600;margin-left:8px;';
+          badge.innerHTML = `👁️ <span>${formatViews(count)}</span> Views`;
+
+          const shareBtn = createShareButton(document.title, window.location.href, false);
+
+          const meta = document.querySelector('.article-meta, .article-meta-strip');
+          if (meta) {
+            meta.appendChild(badge);
+            meta.appendChild(shareBtn);
+          } else {
+            const title = document.querySelector('.article-title, h1');
+            if (title && title.parentNode) {
+              const wrap = document.createElement('div');
+              wrap.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 14px;';
+              badge.style.marginLeft = '0';
+              shareBtn.style.marginLeft = '0';
+              wrap.appendChild(badge);
+              wrap.appendChild(shareBtn);
+              title.parentNode.insertBefore(wrap, title.nextSibling);
+            }
           }
         }
       })
