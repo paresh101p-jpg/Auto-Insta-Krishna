@@ -25,7 +25,8 @@ OUT_FILE = os.path.join(ARTICLES_DIR, SLUG + ".html")
 CANONICAL = f"https://krishnavibez.in/articles/{SLUG}"
 DATE_STR = "2026-12-04"
 NOW_ISO = "2026-12-04T10:00:00+05:30"
-HERO = f"https://krishnavibez.in/images/articles/{SLUG}-hero.jpg"
+HERO_PATH = f"/images/articles/{SLUG}-hero.jpg"
+HERO = "https://krishnavibez.in" + HERO_PATH
 
 TITLE = "विवाह पंचमी 2026: श्री राम-सीता विवाह की दिव्य कथा, पूजा विधि, मुहूर्त और 5 जीवन सूत्र"
 TITLE_FULL = TITLE + " — Krishna Vibez"
@@ -209,6 +210,40 @@ BODY = r"""
 """
 
 
+
+# --- in-article images (must exist in public/images/articles/) -----------------
+INLINE_IMAGES = [
+    {
+        "before": '<section class="article-content" id="tithi">',
+        "src": "/images/articles/vivah-panchami-mandap-1.jpg",
+        "alt": "मिथिला के भव्य विवाह मंडप में अग्नि के समक्ष श्री राम और माता सीता का दिव्य विवाह - Krishna Vibez",
+    },
+    {
+        "before": '<section class="article-content" id="arth">',
+        "src": "/images/articles/vivah-panchami-garland-2.jpg",
+        "alt": "विवाह पंचमी पर श्री राम और माता सीता का जयमाला एवं वरमाला ग्रहण का भावपूर्ण क्षण - Krishna Vibez",
+    },
+    {
+        "before": '<section class="article-content" id="sutra">',
+        "src": "/images/articles/vivah-panchami-diya-3.jpg",
+        "alt": "दो दीपों की ज्योति एक होकर दांपत्य और आत्मिक मिलन का प्रतीक बनती हुई - Krishna Vibez",
+    },
+]
+
+
+def add_inline_images(body):
+    """Insert the 3 article images right before the next section starts."""
+    for item in INLINE_IMAGES:
+        block = ('<p><img src="%s" alt="%s" style="width: 100%%; height: auto; '
+                 'border-radius: 12px; display: block;" width="960" height="540" loading="lazy"></p>\n\n'
+                 % (item["src"], item["alt"]))
+        anchor = item["before"]
+        if anchor in body and item["src"] not in body:
+            body = body.replace(anchor, block + anchor, 1)
+    return body
+
+
+
 def replace_once(text, old, new):
     if old not in text:
         raise ValueError("Pattern not found: " + old[:80])
@@ -285,7 +320,7 @@ def build():
     </div>
 
     <div class="hero-img-box">
-      <img src="__HERO__" alt="__TITLE__" loading="eager" width="1200" height="675">
+      <img src="__HERO_PATH__" alt="__TITLE__" loading="eager" width="1200" height="675" fetchpriority="high">
     </div>
 __TOC__
     <article class="article-content">
@@ -319,16 +354,27 @@ __BODY__
     body = (body.replace("__CATEGORY__", CATEGORY)
                 .replace("__TITLE__", TITLE)
                 .replace("__READ_TIME__", READ_TIME)
-                .replace("__HERO__", HERO)
+                .replace("__HERO_PATH__", HERO_PATH)
                 .replace("__TOC__", toc)
                 .replace("__BODY__", BODY)
                 .replace("__CANONICAL__", CANONICAL))
+
+    body = add_inline_images(body)
 
     html_out = head + "\n" + body
 
     os.makedirs(ARTICLES_DIR, exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         f.write(html_out)
+
+    hero_file = os.path.join(PUBLIC_DIR, HERO_PATH.lstrip("/"))
+    if not os.path.exists(hero_file):
+        print("WARNING: hero image missing ->", hero_file)
+
+    for item in INLINE_IMAGES:
+        f = os.path.join(PUBLIC_DIR, item["src"].lstrip("/"))
+        if not os.path.exists(f):
+            print("WARNING: inline image missing ->", f)
 
     print("Generated:", OUT_FILE)
     print("Size:", len(html_out), "chars")
