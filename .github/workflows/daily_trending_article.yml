@@ -42,7 +42,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Krishna Vibez Article Publisher"
-          git add website/public/articles/*.html website/public/articles.html website/public/articles-sitemap.xml website/public/rss.xml shared_articles_history.json website/scripts/submitted-urls.json
+          git add website/public/articles/*.html website/public/articles.html website/public/articles-sitemap.xml website/public/rss.xml shared_articles_history.json
           git commit -m "feat(article): publish daily trending spiritual article & update feeds [skip ci]" || true
           git pull --rebase origin master || true
           git push origin master || true
