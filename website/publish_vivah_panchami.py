@@ -235,7 +235,7 @@ def add_inline_images(body):
     """Insert the 3 article images right before the next section starts."""
     for item in INLINE_IMAGES:
         block = ('<p><img src="%s" alt="%s" style="width: 100%%; height: auto; '
-                 'border-radius: 12px; display: block;" width="960" height="540" loading="lazy"></p>\n\n'
+                 'border-radius: 12px; display: block;" width="960" height="540"></p>\n\n'
                  % (item["src"], item["alt"]))
         anchor = item["before"]
         if anchor in body and item["src"] not in body:
