@@ -31,6 +31,44 @@ def escape_attr(val):
         return ""
     return html.escape(str(val), quote=True)
 
+BRAND_SUFFIX = " — Krishna Vibez"
+
+def build_seo_title(title, limit=60):
+    """Keep the <title> inside 30-60 chars without cutting mid-word.
+
+    If the post title plus brand fits, keep the brand. If only the title fits,
+    drop the brand. Otherwise trim at a word boundary and add an ellipsis.
+    """
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    if not t:
+        return BRAND_SUFFIX.strip(" —")
+    if len(t) + len(BRAND_SUFFIX) <= limit:
+        return t + BRAND_SUFFIX
+    if len(t) <= limit:
+        return t
+    cut = t[: limit - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    cut = cut.rstrip(" ,;:—-…")
+    return (cut or t[: limit - 1]) + "…"
+
+def build_seo_desc(text, min_len=70, max_len=158):
+    """Keep meta descriptions inside 70-160 chars without cutting mid-word."""
+    d = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(d) > max_len:
+        cut = d[: max_len - 1]
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0]
+        d = cut.rstrip(" ,;:—-…") + "…"
+    if len(d) < min_len:
+        d = (d + " श्री कृष्ण के दिव्य उपदेश, भगवद्गीता सार और दैनिक आध्यात्मिक चिंतन।").strip()
+        if len(d) > max_len:
+            cut = d[: max_len - 1]
+            if " " in cut:
+                cut = cut.rsplit(" ", 1)[0]
+            d = cut.rstrip(" ,;:—-…") + "…"
+    return d
+
 def load_posts():
     if not os.path.exists(POSTS_DATA_PATH):
         raise FileNotFoundError(f"posts-data.js not found at {POSTS_DATA_PATH}")
@@ -82,10 +120,8 @@ def build_post_html(post, template_html):
     post_id = post["id"]
     title = post.get("title", "श्री कृष्ण अमृत विचार एवं दर्शन")
     quote = post.get("quote", "")
-    full_title = f"{title} — Krishna Vibez"
-    clean_desc = (post.get("shortDesc") or quote or "").replace("\r", " ").replace("\n", " ").strip()
-    if len(clean_desc) > 175:
-        clean_desc = clean_desc[:172] + "…"
+    full_title = build_seo_title(title)
+    clean_desc = build_seo_desc(post.get("shortDesc") or quote or "")
     
     post_url = f"https://krishnavibez.in/post/{post_id}"
     is_video = (post.get("mediaType") == "video") or bool(post.get("videoUrl")) or str(post.get("imageUrl", "")).endswith(".mp4")
@@ -172,7 +208,7 @@ def build_post_html(post, template_html):
                     "@type": "WebPage",
                     "@id": post_url,
                     "url": post_url,
-                    "name": full_title
+                    "name": title
                 },
                 "headline": title,
                 "alternativeHeadline": quote,
@@ -297,7 +333,7 @@ def build_post_html(post, template_html):
         <span style="font-weight:700; color:var(--gold-primary);">इस पावन ज्ञान को अपनों के साथ साझा करें:</span>
         <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text={share_title} - {post_share_url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u={post_share_url}" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a class="share-btn share-tg" href="t.me/share/url?url={post_share_url}&text={share_title}" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="share-btn share-tg" href="https://t.me/share/url?url={post_share_url}&text={share_title}" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>"""
     html_out = re.sub(
         r'<div class="share-bar">[\s\S]*?</div>',

@@ -15,7 +15,8 @@ Features:
 - Table of Contents, FAQ section, Meta Tags, Canonical links
 - Integrated into posts-data.js & sitemap.xml & static SSG HTML files
 """
-import os, sys, json, re, glob, shutil
+import os
+import re, sys, json, re, glob, shutil
 from datetime import datetime
 
 base_dir = r"E:\Paresh\Auto Post\Auto-Insta-Krishna\website"
@@ -28,7 +29,7 @@ articles_data = [
         "id": "diwali-spiritual-significance-krishna-naraka-chaturdashi",
         "slug": "diwali-spiritual-significance-krishna-naraka-chaturdashi",
         "title": "दिवाली का आध्यात्मिक रहस्य: दीपों का महापर्व, श्री कृष्ण द्वारा नरकासुर वध और घर में सुख-समृद्धि के अचूक नियम",
-        "meta_desc": "दिवाली 2026 पर जानिए दीपों का वास्तविक आध्यात्मिक अर्थ, भगवान श्री कृष्ण द्वारा नरकासुर वध की पावन कथा, लक्ष्मी पूजन विधि और जीवन से अंधकार मिटाने के गुप्त सूत्र।",
+        "meta_desc": "दिवाली 2026 पर जानिए दीपों का वास्तविक आध्यात्मिक अर्थ, भगवान श्री कृष्ण द्वारा नरकासुर वध की पावन कथा, लक्ष्मी पूजन विधि और जीवन से अंधकार मिटाने के सूत्र।",
         "image": "https://krishnavibez.in/images/articles/gita-jayanti-mokshada-viral-hero.jpg",
         "tags": ["Diwali", "Deepawali", "KrishnaVibez", "NarakaChaturdashi", "LakshmiPuja", "SpiritualWisdom"],
         "date": "2026-11-06T10:00:00+05:30",
@@ -124,7 +125,12 @@ print(f"Generating {len(articles_data)} Mega Festival Pillar Blog Posts for kris
 def build_html_article(item):
     slug = item['slug']
     title = item['title']
-    desc = item['meta_desc']
+    desc = re.sub(r"\s+", " ", item['meta_desc']).strip()
+    if len(desc) > 158:
+        cut = desc[:157]
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0]
+        desc = cut.rstrip(" ,;:—-…") + "…"
     img = item['image']
     date = item['date']
     tags = item['tags']
