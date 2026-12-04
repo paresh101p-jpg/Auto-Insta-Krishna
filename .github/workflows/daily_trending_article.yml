@@ -67,6 +67,11 @@ jobs:
         working-directory: website
         run: python -u scripts/submit_google_indexing.py
 
+      - name: Commit submitted Google Indexing URLs
+        run: |
+          git add website/scripts/submitted-urls.json
+          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing URLs [skip ci]" && git pull --rebase origin master && git push origin master)
+
       - name: Post Article Link to Facebook (after deploy, avoids 404 preview)
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID || '1808917602588221' }}
