@@ -42,9 +42,9 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Krishna Vibez Article Publisher"
-          git add website/public/articles/*.html website/public/articles.html website/public/articles-sitemap.xml website/public/rss.xml shared_articles_history.json
+          git add website/public/articles/*.html website/public/articles.html website/public/index.html website/public/articles-sitemap.xml website/public/rss.xml shared_articles_history.json pending_fb_post.json
           git commit -m "feat(article): publish daily trending spiritual article & update feeds [skip ci]" || true
-          git pull --rebase origin master || true
+          git pull --rebase --autostash origin master || true
           git push origin master || true
 
       - name: Set up Node.js for Firebase
@@ -69,8 +69,14 @@ jobs:
 
       - name: Commit submitted Google Indexing URLs
         run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Krishna Vibez Article Publisher"
           git add website/scripts/submitted-urls.json
-          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing URLs [skip ci]" && git pull --rebase origin master && git push origin master)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update submitted Google Indexing URLs [skip ci]"
+            git pull --rebase --autostash origin master || true
+            git push origin master || true
+          fi
 
       - name: Post Article Link to Facebook (after deploy, avoids 404 preview)
         env:
@@ -84,5 +90,5 @@ jobs:
           git config --local user.name "Krishna Vibez Article Publisher"
           git add shared_articles_history.json pending_fb_post.json || true
           git commit -m "feat(article): record facebook post for daily article [skip ci]" || true
-          git pull --rebase origin master || true
+          git pull --rebase --autostash origin master || true
           git push origin master || true
