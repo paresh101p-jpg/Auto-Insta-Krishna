@@ -17,16 +17,30 @@ SITEMAP_PATH = "public/sitemap.xml"
 ARTICLES_SITEMAP_PATH = "public/articles-sitemap.xml"
 SUBMITTED_FILE = "scripts/submitted-urls.json"
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _resolve_repo_root():
+    """Find the git repository root (script lives in <repo>/website/scripts)."""
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=script_dir,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return result.stdout.strip()
+    except Exception as exc:  # noqa: BLE001
+        print(f"git rev-parse failed: {exc}")
+    return os.path.dirname(os.path.dirname(script_dir))
+
+
+REPO_ROOT = _resolve_repo_root()
 
 # Paths that the article engine / this script may leave modified and that the
 # GitHub workflow must persist back to the repository.
-SYNC_PATHS = [
-    "website/scripts",
-    "website/public",
-    "shared_articles_history.json",
-    "pending_fb_post.json",
-]
+SYNC_DIRS = ["website"]
+SYNC_FILES = ["shared_articles_history.json", "pending_fb_post.json"]
 
 COMMIT_MESSAGE = "chore: update submitted Google Indexing URLs [skip ci]"
 
@@ -64,8 +78,11 @@ def sync_to_repository():
     """
     _git(["config", "user.email", "action@github.com"])
     _git(["config", "user.name", "Krishna Vibez Article Publisher"])
-    if _git(["add", "-A", "--"] + SYNC_PATHS) != 0:
-        return
+    for directory in SYNC_DIRS:
+        _git(["add", "-A", "--", directory])
+    for filename in SYNC_FILES:
+        if os.path.exists(os.path.join(REPO_ROOT, filename)):
+            _git(["add", "-A", "--", filename])
     if _git(["diff", "--cached", "--quiet"]) == 0:
         print("git: nothing to commit, working tree already clean.")
         return
