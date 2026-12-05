@@ -8,6 +8,7 @@ Free tier: ~200 URLs/day per project (no cost).
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 from datetime import datetime
@@ -15,6 +16,62 @@ from datetime import datetime
 SITEMAP_PATH = "public/sitemap.xml"
 ARTICLES_SITEMAP_PATH = "public/articles-sitemap.xml"
 SUBMITTED_FILE = "scripts/submitted-urls.json"
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Paths that the article engine / this script may leave modified and that the
+# GitHub workflow must persist back to the repository.
+SYNC_PATHS = [
+    "website/scripts",
+    "website/public",
+    "shared_articles_history.json",
+    "pending_fb_post.json",
+]
+
+COMMIT_MESSAGE = "chore: update submitted Google Indexing URLs [skip ci]"
+
+
+def _git(args, timeout=180):
+    """Run a git command from the repository root, never raising."""
+    try:
+        result = subprocess.run(
+            ["git"] + args,
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        out = (result.stdout or "").strip()
+        err = (result.stderr or "").strip()
+        print(f"git {' '.join(args)} -> rc={result.returncode}")
+        if out:
+            print(f"  {out[-800:]}")
+        if err:
+            print(f"  {err[-800:]}")
+        return result.returncode
+    except Exception as exc:  # noqa: BLE001 - never fail the job on git issues
+        print(f"git {' '.join(args)} -> error: {exc}")
+        return 1
+
+
+def sync_to_repository():
+    """Commit leftover working-tree changes and push, so later steps stay clean.
+
+    The 7:00 AM workflow leaves files such as website/public/index.html and
+    pending_fb_post.json modified but unstaged. A plain `git pull --rebase`
+    then aborts with "You have unstaged changes", failing the whole job.
+    Committing everything here keeps the tree clean for the remaining steps.
+    """
+    _git(["config", "user.email", "action@github.com"])
+    _git(["config", "user.name", "Krishna Vibez Article Publisher"])
+    if _git(["add", "-A", "--"] + SYNC_PATHS) != 0:
+        return
+    if _git(["diff", "--cached", "--quiet"]) == 0:
+        print("git: nothing to commit, working tree already clean.")
+        return
+    _git(["commit", "-m", COMMIT_MESSAGE])
+    _git(["pull", "--rebase", "--autostash", "origin", "master"])
+    _git(["push", "origin", "master"])
 
 
 def load_submitted_urls():
@@ -61,7 +118,7 @@ def submit_to_google_indexing(urls, sa_json):
         from google.oauth2 import service_account
         from googleapiclient.discovery import build
     except ImportError:
-        print("google-api-python-client not installed — skipping Google Indexing API")
+        print("google-api-python-client not installed - skipping Google Indexing API")
         return [], len(urls)
 
     # Write service account key to temp file
@@ -100,7 +157,8 @@ def submit_to_google_indexing(urls, sa_json):
 def main():
     sa_json = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON")
     if not sa_json:
-        print("GOOGLE_SERVICE_ACCOUNT_JSON not set — skipping Google Indexing API submission.")
+        print("GOOGLE_SERVICE_ACCOUNT_JSON not set - skipping Google Indexing API submission.")
+        sync_to_repository()
         sys.exit(0)
 
     current_urls = get_sitemap_urls()
@@ -112,6 +170,7 @@ def main():
 
     if not new_urls:
         print("No new URLs to submit.")
+        sync_to_repository()
         sys.exit(0)
 
     submitted_list, failed = submit_to_google_indexing(new_urls, sa_json)
@@ -121,6 +180,8 @@ def main():
     save_submitted_urls(all_submitted)
 
     print(f"Done: {len(submitted_list)} submitted, {failed} failed. Total tracked: {len(all_submitted)}.")
+
+    sync_to_repository()
 
 
 if __name__ == "__main__":
