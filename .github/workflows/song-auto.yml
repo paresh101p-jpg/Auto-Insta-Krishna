@@ -7,6 +7,10 @@ on:
         description: 'Action: upload (4 AM) or publish_check (9 AM)'
         required: false
         default: 'all'
+      target_url:
+        description: 'Optional specific song URL to force-upload'
+        required: false
+        default: ''
   repository_dispatch:
     types: [upload_song_4am, check_song_9am, run_sunday_song]
   schedule:
@@ -63,6 +67,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PRIVACY_STATUS: 'unlisted'
+          FORCE_SONG_URL: ${{ github.event.inputs.target_url }}
         run: |
           python -u song_full_pipeline.py upload
 
