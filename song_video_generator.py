@@ -434,7 +434,7 @@ def clean_lyrics_text(text):
     if not text:
         return ""
     # [ ] के अंदर का सारा टेक्स्ट (ब्रैकेट्स सहित) हटाएं
-    cleaned = re.sub(r'\[.*?\]', '', text)
+    cleaned = re.sub(r'\[.*?\]', '', text, flags=re.DOTALL)
     # मल्टीपल खाली लाइन्स हटाएं
     lines = [l.strip() for l in cleaned.splitlines() if l.strip()]
     return "\n".join(lines)
@@ -772,7 +772,9 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
                         next_s = raw_subs[i + 1][0]
                         if e_sec > next_s:
                             e_sec = max(s_sec + 0.5, next_s - 0.05)
-                    subtitles.append((s_sec, e_sec, txt))
+                    txt = clean_lyrics_text(txt)
+                    if txt:
+                        subtitles.append((s_sec, e_sec, txt))
             else:
                 # 2. सादा टेक्स्ट: [ ] हटाकर पंक्तियों को पूरे गाने पर समान रूप से बांटें
                 clean_txt = clean_lyrics_text(raw_lyric_str)
