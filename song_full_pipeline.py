@@ -124,7 +124,6 @@ def apply_audio_fingerprint_shield(input_path, output_path=None):
 
     filter_str = (
         "silenceremove=start_periods=1:start_duration=0.3:start_threshold=-50dB:detection=peak,"
-        "silenceremove=stop_periods=1:stop_duration=0.8:stop_threshold=-50dB:detection=peak,"
         "atempo=1.015,"
         "equalizer=f=220:t=q:w=1.2:g=2.5,"
         "equalizer=f=3200:t=q:w=1.2:g=2.0,"
@@ -154,7 +153,6 @@ def clean_audio(input_path, output_path):
     """ऑडियो को साफ करना, साइलेंस हटाना, फ़िंगरप्रिंट शील्ड लगाना व 320k MP3 में बदलना"""
     filter_str = (
         "silenceremove=start_periods=1:start_duration=0.3:start_threshold=-50dB:detection=peak,"
-        "silenceremove=stop_periods=1:stop_duration=0.8:stop_threshold=-50dB:detection=peak,"
         "atempo=1.015,"
         "equalizer=f=220:t=q:w=1.2:g=2.5,"
         "equalizer=f=3200:t=q:w=1.2:g=2.0,"
