@@ -26,7 +26,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-day:
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.ist_day.outputs.allowed }}
+    steps:
+      - name: Check IST Day (Mon, Wed, Fri only)
+        id: ist_day
+        run: |
+          DAY=$(TZ="Asia/Kolkata" date +%u)
+          echo "Current IST day-of-week: $DAY (1=Mon, 3=Wed, 5=Fri)"
+          if [[ "$DAY" == "1" || "$DAY" == "3" || "$DAY" == "5" ]]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping: Today is not Mon, Wed, or Fri (IST)."
+          fi
+
   reel-pipeline:
+    needs: check-day
+    if: needs.check-day.outputs.allowed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
