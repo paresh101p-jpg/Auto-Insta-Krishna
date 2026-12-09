@@ -1500,5 +1500,42 @@
   </script>
   <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];ezstandalone.cmd.push(function(){var ids=[118,111,112,113,114,115,116,117];var present=ids.filter(function(id){return document.getElementById('ezoic-pub-ad-placeholder-'+id);});if(present.length) ezstandalone.showAds.apply(ezstandalone,present);});</script>
   <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];ezstandalone.cmd.push(function(){var ids=[118,111,112,113,114,115,116,117];var present=ids.filter(function(id){return document.getElementById('ezoic-pub-ad-placeholder-'+id);});if(present.length) ezstandalone.showAds.apply(ezstandalone,present);});</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = Array.from(document.querySelectorAll("article, .article-card, .post-card"));
+  const loadMoreBtn = Array.from(document.querySelectorAll("button, a")).find((el) => /Load More|और लेख देखें/i.test(el.textContent));
+  if (!cards.length) return;
+  if (loadMoreBtn) loadMoreBtn.style.display = "none";
+
+  const perPage = 9;
+  const totalPages = Math.ceil(cards.length / perPage);
+  if (totalPages <= 1) return;
+
+  const nav = document.createElement("div");
+  nav.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0;";
+  const parent = (loadMoreBtn && loadMoreBtn.parentElement) || cards[0].parentElement.parentElement;
+  parent.appendChild(nav);
+
+  function showPage(p) {
+    cards.forEach((c, i) => {
+      c.style.display = (i >= (p - 1) * perPage && i < p * perPage) ? "" : "none";
+    });
+    nav.querySelectorAll("button").forEach((b, idx) => {
+      const active = idx + 1 === p;
+      b.style.background = active ? "#fbbf24" : "#1e293b";
+      b.style.color = active ? "#0f172a" : "#f8fafc";
+    });
+  }
+
+  for (let i = 1; i <= totalPages; i++) {
+    const b = document.createElement("button");
+    b.textContent = i;
+    b.style.cssText = "padding:8px 14px;border-radius:8px;border:1px solid #334155;font-weight:700;cursor:pointer;";
+    b.onclick = () => { showPage(i); window.scrollTo({ top: 300, behavior: "smooth" }); };
+    nav.appendChild(b);
+  }
+  showPage(1);
+});
+</script>
 </body>
 </html>
