@@ -403,6 +403,11 @@
   ]
 }
 </script>
+<style>
+  article img, .article-card img, .post-card img { width: 100% !important; height: 220px !important; object-fit: cover !important; }
+  article h2 a, article h3 a, .article-card h2 a, .article-card h3 a { color: #f8fafc !important; text-decoration: none !important; }
+  article a, .article-card a { color: #fbbf24 !important; }
+</style>
 </head>
 <body>
 
@@ -1571,6 +1576,15 @@ document.addEventListener("DOMContentLoaded", () => {
     nav.appendChild(b);
   }
   showPage(1);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("img").forEach((img) => {
+    const fixImg = () => { if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = "https://files.catbox.moe/vuz89d.jpg"; } };
+    if (img.complete && img.naturalWidth === 0) fixImg();
+    img.addEventListener("error", fixImg);
+  });
 });
 </script>
 </body>
