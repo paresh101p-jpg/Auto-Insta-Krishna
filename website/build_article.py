@@ -14,6 +14,11 @@ ARTICLES_DIR = os.path.join(BASE, "public", "articles")
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--spec", required=True, help="Path to JSON spec file")
+    p.add_argument(
+        "--template",
+        default=CANONICAL,
+        help="Article HTML to copy the layout from (default: canonical gita-jayanti page)",
+    )
     args = p.parse_args()
 
     with open(args.spec, "r", encoding="utf-8") as f:
@@ -29,10 +34,10 @@ def main():
     toc_items = spec.get("toc_items", [])
     sections_html = spec["sections_html"]
 
-    with open(CANONICAL, "r", encoding="utf-8") as f:
+    with open(args.template, "r", encoding="utf-8") as f:
         tpl = f.read()
 
-    old_slug = "gita-jayanti-mokshada-ekadashi-bhagavad-gita-sar"
+    old_slug = os.path.splitext(os.path.basename(args.template))[0]
     old_url = f"https://krishnavibez.in/articles/{old_slug}"
     new_url = f"https://krishnavibez.in/articles/{slug}"
     new_img = f"https://krishnavibez.in/images/articles/{slug}-hero.jpg"
@@ -41,8 +46,19 @@ def main():
     tpl = tpl.replace(f"https://krishnavibez.in/images/articles/{old_slug}-hero.jpg", new_img)
     tpl = tpl.replace(f"/images/articles/{old_slug}-hero.jpg", f"/images/articles/{slug}-hero.jpg")
 
+    # Social preview + JSON-LD image must point at the new hero, never a template/catbox image.
+    tpl = re.sub(r'(<meta\s+property="og:image"\s+content=")[^"]*(")', rf"\g<1>{new_img}\2", tpl, count=1)
+    tpl = re.sub(r'(<meta\s+name="twitter:image"\s+content=")[^"]*(")', rf"\g<1>{new_img}\2", tpl, count=1)
+    tpl = re.sub(r'("image"\s*:\s*")[^"]*(")', rf"\g<1>{new_img}\2", tpl, count=1)
+
     esc_title = html.escape(title)
     esc_desc = html.escape(desc)
+
+    tpl = re.sub(
+        r'(<div class="hero-img-box">\s*<img\s)[^>]*>',
+        rf'\g<1>src="/images/articles/{slug}-hero.jpg" alt="{esc_title}" loading="eager" width="1200" height="675" fetchpriority="high">',
+        tpl, count=1, flags=re.S,
+    )
 
     tpl = re.sub(r"<title>.*?</title>", f"<title>{esc_title} | KrishnaVibez</title>", tpl, count=1, flags=re.S)
     tpl = re.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")', rf'\g<1>{esc_desc}\2', tpl, count=1)
