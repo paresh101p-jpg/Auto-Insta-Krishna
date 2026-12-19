@@ -564,4 +564,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+  <url>
+    <loc>https://krishnavibez.in/articles/jab-jeevan-me-sab-galat-ho-shri-krishna-1-baat</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://krishnavibez.in/articles/brahma-muhurta-me-jagne-ke-7-chamatkari-labh</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
 </urlset>
