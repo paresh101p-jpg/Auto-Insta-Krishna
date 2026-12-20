@@ -1,0 +1,53 @@
+name: Update YouTube Video Thumbnail
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube Video ID"
+        required: true
+        type: string
+      thumb_url:
+        description: "Direct URL of the thumbnail image"
+        required: true
+        type: string
+
+jobs:
+  update-thumbnail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download & Upload Thumbnail to YouTube
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          VIDEO_ID: ${{ github.event.inputs.video_id }}
+          THUMB_URL: ${{ github.event.inputs.thumb_url }}
+        run: |
+          curl -sL "$THUMB_URL" -o thumb.jpg
+          python3 - << 'EOF'
+          import os, json, urllib.request, urllib.parse
+
+          token_data = json.loads(os.environ["YOUTUBE_TOKEN_JSON"])
+          access_token = token_data.get("token") or token_data.get("access_token")
+          if token_data.get("refresh_token") and token_data.get("client_id") and token_data.get("client_secret"):
+              data = urllib.parse.urlencode({
+                  "client_id": token_data["client_id"],
+                  "client_secret": token_data["client_secret"],
+                  "refresh_token": token_data["refresh_token"],
+                  "grant_type": "refresh_token"
+              }).encode()
+              req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data)
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  access_token = json.loads(r.read().decode())["access_token"]
+
+          video_id = os.environ["VIDEO_ID"]
+          url = f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media"
+          with open("thumb.jpg", "rb") as f:
+              img_bytes = f.read()
+          req = urllib.request.Request(url, data=img_bytes, headers={
+              "Authorization": f"Bearer {access_token}",
+              "Content-Type": "image/jpeg"
+          })
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              print("STATUS:", resp.status)
+              print(resp.read().decode()[:300])
+          EOF
