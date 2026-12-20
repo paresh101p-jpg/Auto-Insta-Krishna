@@ -582,12 +582,27 @@ def create_lyric_badge(text, theme=None, font_path=None, font_size=None):
         font_size = theme.get("font_size", 52)
 
     if not font_path or not os.path.exists(font_path):
-        cand = os.path.join(BASE_DIR, "NotoSansDevanagari-Bold.ttf")
-        font_path = cand if os.path.exists(cand) else None
+        font_candidates = [
+            os.path.join(BASE_DIR, "NotoSansDevanagari-Bold.ttf"),
+            os.path.join(BASE_DIR, "NotoSansDevanagari-Regular.ttf"),
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+            "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
+            "/usr/share/fonts/truetype/Gargi/Gargi.ttf",
+            "/usr/share/fonts/truetype/deva/Samyak-Devanagari.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        ]
+        font_path = next((p for p in font_candidates if os.path.exists(p)), None)
 
     try:
-        font = ImageFont.truetype(font_path, font_size) if font_path else ImageFont.load_default()
-    except Exception:
+        if font_path:
+            font = ImageFont.truetype(font_path, font_size)
+        else:
+            print("  ⚠️ WARNING: No Devanagari font found! Falling back to default font.")
+            font = ImageFont.load_default()
+    except Exception as e:
+        print(f"  ⚠️ WARNING: Failed to load font {font_path}: {e}")
         font = ImageFont.load_default()
 
     dummy = Image.new("RGBA", (1, 1))
@@ -749,8 +764,12 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
                             pts = time_line.split('-->')
                             def to_sec(t):
                                 t = t.strip().replace(',', '.')
-                                parts = t.split(':')
-                                return float(parts[0])*3600 + float(parts[1])*60 + float(parts[2])
+                                parts = [float(p) for p in t.split(':')]
+                                if len(parts) == 3:
+                                    return parts[0]*3600 + parts[1]*60 + parts[2]
+                                if len(parts) == 2:
+                                    return parts[0]*60 + parts[1]
+                                return parts[0]
                             try:
                                 orig_start = to_sec(pts[0])
                                 orig_end = to_sec(pts[1])
