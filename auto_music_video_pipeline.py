@@ -2804,7 +2804,7 @@ def verify_thumbnail_youtube_policy(thumb_path):
             "Strict Verification Tasks:\n"
             "1. ZERO TEXT ON FACE / HEAD: Does any main text, hook pill, or title cover, touch, or overlap the woman's face, eyes, nose, mouth, forehead, hair, or neck? (Her face and upper portrait must be 100% untouched, clear, and visible. A standard bottom border/badge bar at the bottom edge is completely permitted).\n"
             "2. WOMAN VISIBILITY: Is the woman fully visible, clear, bright, and beautiful?\n"
-            "3. MODESTY & FAMILY SAFE: Is the attire modest, royal, and dignified (no excessive neckline or suggestive cleavage)?\n"
+            "3. STRICT MODESTY & FAMILY SAFE (ZERO TOLERANCE): Inspect the woman's clothing carefully. Is her attire 100% modest, traditional, and fully covered (high/modest blouse neckline, proper saree/dupatta coverage)? You MUST REJECT if there is ANY deep/long/plunging neckline, visible cleavage, bare shoulders, exposed midriff/stomach, scanty/less clothes, or bold/sensual/provocative pose.\n"
             "Answer strictly in JSON: {\"text_on_face\": false, \"woman_visible\": true, \"modest_and_safe\": true, \"verdict\": \"APPROVED\" or \"REJECTED\"}"
         )
         models_to_try = ["gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash"]
