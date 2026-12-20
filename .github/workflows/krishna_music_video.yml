@@ -15,11 +15,11 @@ on:
   repository_dispatch:
     types: [music_video_1pm_upload, music_video_7pm_publish]
   schedule:
-    # ALTERNATE DAYS (मंगलवार, गुरुवार, शनिवार):
+    # ONLY THURSDAY (सिर्फ गुरुवार):
     # 1. दोपहर 1:00 PM IST = 07:30 UTC (Render & Upload Unlisted)
-    - cron: '30 7 * * 2,4,6'
+    - cron: '30 7 * * 4'
     # 2. शाम 7:00 PM IST = 13:30 UTC (Policy Check & Publish Public)
-    - cron: '30 13 * * 2,4,6'
+    - cron: '30 13 * * 4'
 
 concurrency:
   group: krishna-music-video-upload
