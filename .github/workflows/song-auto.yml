@@ -14,9 +14,7 @@ on:
   repository_dispatch:
     types: [upload_song_4am, check_song_9am, run_sunday_song]
   schedule:
-    # 1. रविवार सुबह 4:00 AM IST = 22:30 UTC Previous Day (Saturday) (Upload as Unlisted)
-    - cron: '30 22 * * 6'
-    # 2. रविवार सुबह 9:00 AM IST = 03:30 UTC Sunday (Audit Policy/Strike & Publish Public)
+    # सिर्फ हर रविवार 1 गाना (सुबह 9:00 AM IST = 03:30 UTC Sunday, Unlisted Only)
     - cron: '30 3 * * 0'
 
 concurrency:
@@ -40,7 +38,8 @@ jobs:
 
       - name: Install System Dependencies (ffmpeg & fonts)
         run: |
-          which ffmpeg || sudo apt-get install -y --no-install-recommends ffmpeg fonts-deva || true
+          sudo apt-get update -qq || true
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-deva fonts-noto-core || true
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt google-api-python-client google-auth-oauthlib google-auth pillow requests
