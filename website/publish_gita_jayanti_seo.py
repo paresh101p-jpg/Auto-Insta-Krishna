@@ -62,9 +62,6 @@ ARTICLE_HTML = f"""<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" href="/favicon-192.png">
 
-  <!-- Google AdSense Account & Auto Ads -->
-  <meta name="google-adsense-account" content="ca-pub-4064462736581300">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4064462736581300" crossorigin="anonymous"></script>
 
   <!-- Google tag (gtag.js) - Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7W6128K1Z"></script>
