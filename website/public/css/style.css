@@ -3230,3 +3230,12 @@ img, video, iframe {
 .read-more-btn { position: relative; }
 .read-more-btn::after { content: ""; position: absolute; inset: -8px; }
 .footer-social-row a { min-width: 44px; min-height: 44px; justify-content: center; }
+
+/* ===== Adsterra Ad Slots (non-intrusive) ===== */
+.ad-slot{display:flex;justify-content:center;align-items:center;margin:18px auto;padding:0;width:100%;overflow:hidden}
+.ad-slot iframe{border:0;display:block;margin:0 auto;max-width:100%;background:transparent}
+.ad-slot-desktop{display:none}
+.ad-slot-mobile{display:flex}
+@media (min-width: 768px){.ad-slot-desktop{display:flex}.ad-slot-mobile{display:none}}
+.ad-slot-native{max-width:1200px;min-height:120px}
+.ad-slot-label{font-size:10px;color:#8a8a8a;text-align:center;margin-bottom:4px;letter-spacing:.04em}
