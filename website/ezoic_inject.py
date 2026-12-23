@@ -19,6 +19,9 @@ EZOIC_SHOWADS = '''  <script>window.ezstandalone=window.ezstandalone||{};ezstand
 def inject_ezoic_html(html: str) -> str:
     if not html or '<html' not in html.lower():
         return html
+    # Skip ad wrapper iframes (Adsterra/Monetag) - Ezoic injection breaks them
+    if 'data-ad-wrapper="true"' in html:
+        return html
     if 'EzoicAds' not in html and '<head>' in html:
         html = html.replace('<head>', '<head>' + EZOIC_HEAD, 1)
     if 'ezoic-pub-ad-placeholder-118' not in html:

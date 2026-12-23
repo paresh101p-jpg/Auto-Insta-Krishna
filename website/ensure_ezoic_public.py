@@ -14,6 +14,10 @@ SHOWADS = '  <script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cm
 
 changed = 0
 for root, dirs, files in os.walk(PUBLIC):
+    # Skip ad wrapper iframes (Adsterra/Monetag) - Ezoic injection breaks them
+    rel_root = os.path.relpath(root, PUBLIC).replace('\\','/')
+    if rel_root == 'ads' or rel_root.startswith('ads/'):
+        continue
     for f in files:
         if not f.lower().endswith('.html'):
             continue
