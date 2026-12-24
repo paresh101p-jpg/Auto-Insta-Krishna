@@ -82,7 +82,7 @@
       nav.innerHTML =
         '<div class="nav-container">' +
           '<a href="/" class="brand-link">' +
-            '<img src="/assets/logo.png" alt="Krishna Vibez Logo" class="brand-logo-img">' +
+            '<img src="/assets/logo-80.png" alt="Krishna Vibez Logo" class="brand-logo-img">' +
             '<div class="brand-text-wrap">' +
               '<span class="brand-name">KRISHNA VIBEZ</span>' +
               '<span class="brand-tagline">DIVINE INSPIRATION</span>' +
@@ -152,7 +152,6 @@
         var endAd = makeBannerBox('kv-article-bottom-ad');
         if (article.parentNode) article.parentNode.insertBefore(endAd, article.nextSibling);
       }
-    }
     }
 
     // 3. Left & Right Sticky 160x600 Skyscraper Ads on wide desktop screens (>= 1540px, zero overlap)
