@@ -67,8 +67,53 @@
     return wrap;
   }
 
+
+  function ensureSiteHeaderAndNav() {
+    if (!document.body) return;
+    if (!document.querySelector('link[href*="css/style.css"]')) {
+      var st = document.createElement('link');
+      st.rel = 'stylesheet';
+      st.href = '/css/style.css?v=4.6';
+      document.head.appendChild(st);
+    }
+    if (!document.querySelector('nav.navbar')) {
+      var nav = document.createElement('nav');
+      nav.className = 'navbar';
+      nav.innerHTML =
+        '<div class="nav-container">' +
+          '<a href="/" class="brand-link">' +
+            '<img src="/assets/logo.png" alt="Krishna Vibez Logo" class="brand-logo-img">' +
+            '<div class="brand-text-wrap">' +
+              '<span class="brand-name">KRISHNA VIBEZ</span>' +
+              '<span class="brand-tagline">DIVINE INSPIRATION</span>' +
+            '</div>' +
+          '</a>' +
+          '<div class="nav-center">' +
+            '<a href="/" class="nav-link">होम (Home)</a>' +
+            '<a href="/articles" class="nav-link active">ज्ञान लेख</a>' +
+            '<a href="/feed" class="nav-link">दैनिक दर्शन</a>' +
+            '<a href="/about" class="nav-link">हमारे बारे में</a>' +
+            '<a href="/contact" class="nav-link">संपर्क</a>' +
+          '</div>' +
+          '<div class="nav-actions">' +
+            '<a href="https://whatsapp.com/channel/0029VbDxJHk30LKNtj4Er62J" target="_blank" rel="noopener noreferrer" class="nav-social-btn whatsapp" title="WhatsApp Channel"><span>WhatsApp</span></a>' +
+            '<a href="https://t.me/krishnavibezz" target="_blank" rel="noopener noreferrer" class="nav-social-btn telegram" title="Telegram Channel"><span>Telegram</span></a>' +
+            '<a href="https://in.pinterest.com/MojiloMart/" target="_blank" rel="noopener noreferrer" class="nav-social-btn pinterest" title="Pinterest"><span>Pinterest</span></a>' +
+          '</div>' +
+        '</div>';
+      document.body.prepend(nav);
+    }
+    if (!document.querySelector('script[src*="mobile-nav.js"]')) {
+      var mn = document.createElement('script');
+      mn.src = '/js/mobile-nav.js?v=20261021';
+      mn.defer = true;
+      document.body.appendChild(mn);
+    }
+  }
+
   function mountArticleAndHeaderAds() {
     if (!document.body) return;
+    ensureSiteHeaderAndNav();
     // 1. Top Header Banner on any page (if not already mounted by mobile-nav.js)
     if (!document.getElementById('kv-top-header-ad')) {
       var nav = document.querySelector('nav.navbar') || document.querySelector('header');
