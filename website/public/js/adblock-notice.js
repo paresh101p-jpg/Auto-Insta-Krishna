@@ -54,6 +54,62 @@
     } catch(e) {}
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(runCheck, 1200); });
-  else setTimeout(runCheck, 1200);
+
+  function makeBannerBox(id) {
+    var isDesktop = window.innerWidth >= 768;
+    var wrap = document.createElement('div');
+    wrap.id = id;
+    wrap.setAttribute('aria-label', 'Advertisement');
+    wrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px;margin:14px auto;overflow:hidden;clear:both;';
+    wrap.innerHTML = isDesktop
+      ? '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-728x90.html" width="728" height="90" loading="lazy" title="Adsterra banner 728x90" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>'
+      : '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-320x50.html" width="320" height="50" loading="lazy" title="Adsterra banner 320x50" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>';
+    return wrap;
+  }
+
+  function mountArticleAndHeaderAds() {
+    if (!document.body) return;
+    // 1. Top Header Banner on any page (if not already mounted by mobile-nav.js)
+    if (!document.getElementById('kv-top-header-ad')) {
+      var nav = document.querySelector('nav.navbar') || document.querySelector('header');
+      var topAd = makeBannerBox('kv-top-header-ad');
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(topAd, nav.nextSibling);
+      else document.body.prepend(topAd);
+    }
+
+    // 2. High-earning In-Article Placements on /articles/* pages
+    var article = document.querySelector('article');
+    if (article) {
+      if (!document.getElementById('container-705b6a10fc0424ed4254274e8d414ada')) {
+        var headings = article.querySelectorAll('h2');
+        var anchor = headings.length >= 3 ? headings[2] : (headings.length >= 2 ? headings[1] : null);
+        var nativeWrap = document.createElement('div');
+        nativeWrap.className = 'kv-article-native-ad';
+        nativeWrap.setAttribute('aria-label', 'Advertisement');
+        nativeWrap.style.cssText = 'width:100%;max-width:100%;margin:22px auto;padding:12px 0;border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);text-align:center;';
+        var lbl = document.createElement('div');
+        lbl.style.cssText = 'font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:6px;';
+        lbl.textContent = 'Sponsored';
+        var cont = document.createElement('div');
+        cont.id = 'container-705b6a10fc0424ed4254274e8d414ada';
+        var sc = document.createElement('script');
+        sc.async = true;
+        sc.setAttribute('data-cfasync', 'false');
+        sc.src = 'https://bicea.org/21/705b6a10fc0424ed4254274e8d414ada';
+        nativeWrap.appendChild(lbl);
+        nativeWrap.appendChild(sc);
+        nativeWrap.appendChild(cont);
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(nativeWrap, anchor);
+        else article.appendChild(nativeWrap);
+      }
+
+      if (!document.getElementById('kv-article-bottom-ad')) {
+        var endAd = makeBannerBox('kv-article-bottom-ad');
+        if (article.parentNode) article.parentNode.insertBefore(endAd, article.nextSibling);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ mountArticleAndHeaderAds(); setTimeout(runCheck, 1200); });
+  else { mountArticleAndHeaderAds(); setTimeout(runCheck, 1200); }
 })();
