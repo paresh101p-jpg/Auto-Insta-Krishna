@@ -1,8 +1,5 @@
 {
   "hosting": {
-    "predeploy": [
-      "python ensure_ezoic_public.py"
-    ],
     "public": "public",
     "ignore": [
       "firebase.json",
