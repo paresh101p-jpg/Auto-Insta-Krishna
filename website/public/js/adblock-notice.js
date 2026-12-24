@@ -70,6 +70,18 @@
 
   function ensureSiteHeaderAndNav() {
     if (!document.body) return;
+    // Fix relative assets/logo.png inside /articles/* pages
+    document.querySelectorAll('.navbar img.brand-logo-img').forEach(function (im) {
+      im.src = '/assets/logo-80.png';
+      im.width = 40;
+      im.height = 40;
+      im.onerror = function () { im.onerror = null; im.src = '/assets/logo.png'; };
+    });
+    // Remove duplicate <header class="articles-hero"> on individual article pages
+    if (document.querySelector('.article-wrap h1.article-title')) {
+      var dupHdr = document.querySelector('header.articles-hero');
+      if (dupHdr) dupHdr.remove();
+    }
     if (!document.querySelector('link[href*="css/style.css"]')) {
       var st = document.createElement('link');
       st.rel = 'stylesheet';
@@ -155,7 +167,8 @@
     }
 
     // 3. Left & Right Sticky 160x600 Skyscraper Ads on wide desktop screens (>= 1540px, zero overlap)
-    if (window.innerWidth >= 1540 && !document.getElementById('kv-sticky-ad-left')) {
+    var minW = document.querySelector('.article-wrap') ? 1220 : 1520;
+    if (window.innerWidth >= minW && !document.getElementById('kv-sticky-ad-left')) {
       ['left', 'right'].forEach(function (side) {
         var box = document.createElement('div');
         box.id = 'kv-sticky-ad-' + side;
@@ -181,7 +194,7 @@
     ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, runAds, { once: true, passive: true });
     });
-    window.addEventListener('load', function () { setTimeout(runAds, 3500); });
+    window.addEventListener('load', function () { setTimeout(runAds, document.querySelector('.article-wrap') ? 400 : 3500); });
     setTimeout(runCheck, 2500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootKvExtras);
