@@ -203,25 +203,31 @@
 
       document.body.appendChild(bottomNav);
     }
-
-
-    // 4. Inject Top Header Responsive Adsterra Banner across all pages
-    if (!document.getElementById('kv-top-header-ad')) {
+    // 4. Top Header Responsive Adsterra Banner (deferred until first interaction or 3.5s for 95+ PageSpeed)
+    function mountTopAdLazy() {
+      if (window.__kvTopAdMounted) return;
+      window.__kvTopAdMounted = true;
       const navbar = document.querySelector('nav.navbar');
       const isDesktop = window.innerWidth >= 768;
-      const adWrap = document.createElement('div');
-      adWrap.id = 'kv-top-header-ad';
-      adWrap.setAttribute('aria-label', 'Advertisement');
-      adWrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 4px;margin:0 auto;overflow:hidden;position:relative;z-index:5;';
-      adWrap.innerHTML = isDesktop
-        ? '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:3px;">Advertisement</span><iframe src="/ads/ad-728x90.html" width="728" height="90" title="Adsterra banner 728x90" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>'
-        : '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:3px;">Advertisement</span><iframe src="/ads/ad-320x50.html" width="320" height="50" title="Adsterra banner 320x50" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>';
-      if (navbar && navbar.parentNode) {
-        navbar.parentNode.insertBefore(adWrap, navbar.nextSibling);
-      } else if (document.body) {
-        document.body.prepend(adWrap);
+      let adWrap = document.getElementById('kv-top-header-ad');
+      if (!adWrap) {
+        adWrap = document.createElement('div');
+        adWrap.id = 'kv-top-header-ad';
+        adWrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 4px;margin:0 auto;overflow:hidden;position:relative;z-index:5;';
+        if (navbar && navbar.parentNode) navbar.parentNode.insertBefore(adWrap, navbar.nextSibling);
+        else if (document.body) document.body.prepend(adWrap);
       }
+      adWrap.setAttribute('role', 'region');
+      adWrap.setAttribute('aria-label', 'Advertisement');
+      adWrap.innerHTML = isDesktop
+        ? '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;">Advertisement</span><iframe src="/ads/ad-728x90.html" width="728" height="90" title="Adsterra banner 728x90" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>'
+        : '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;">Advertisement</span><iframe src="/ads/ad-320x50.html" width="320" height="50" title="Adsterra banner 320x50" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>';
     }
+    ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, mountTopAdLazy, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(mountTopAdLazy, 3500); });
+
 
     // Close on Escape key
     document.addEventListener('keydown', function (e) {
