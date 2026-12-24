@@ -153,6 +153,22 @@
         if (article.parentNode) article.parentNode.insertBefore(endAd, article.nextSibling);
       }
     }
+    }
+
+    // 3. Left & Right Sticky 160x600 Skyscraper Ads on wide desktop screens (>= 1540px, zero overlap)
+    if (window.innerWidth >= 1540 && !document.getElementById('kv-sticky-ad-left')) {
+      ['left', 'right'].forEach(function (side) {
+        var box = document.createElement('div');
+        box.id = 'kv-sticky-ad-' + side;
+        box.setAttribute('aria-label', 'Advertisement');
+        box.style.cssText = 'position:fixed;' + side + ':10px;top:50%;transform:translateY(-50%);z-index:40;width:160px;display:flex;flex-direction:column;align-items:center;';
+        box.innerHTML =
+          '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.5;margin-bottom:3px;">Ad</span>' +
+          '<iframe src="/ads/ad-160x600.html" width="160" height="600" loading="lazy" title="Adsterra skyscraper ' + side + '" scrolling="no" style="border:0;width:160px;height:600px;display:block;overflow:hidden;border-radius:8px;"></iframe>';
+        document.body.appendChild(box);
+      });
+    }
+
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ mountArticleAndHeaderAds(); setTimeout(runCheck, 1200); });
