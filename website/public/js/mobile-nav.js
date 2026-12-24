@@ -87,7 +87,7 @@
       drawer.innerHTML = `
         <div class="drawer-header">
           <a href="/" class="drawer-brand" onclick="closeMobileNav()">
-            <img src="/assets/logo.png" alt="Krishna Vibez" class="drawer-logo">
+            <img src="/assets/logo-80.png" alt="Krishna Vibez" class="drawer-logo">
             <div class="drawer-brand-text">
               <span class="drawer-brand-name">KRISHNA VIBEZ</span>
               <span class="drawer-brand-sub">दैनिक दिव्य दर्शन</span>
