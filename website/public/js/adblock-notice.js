@@ -59,11 +59,11 @@
     var isDesktop = window.innerWidth >= 768;
     var wrap = document.createElement('div');
     wrap.id = id;
-    wrap.setAttribute('aria-label', 'Advertisement');
+    wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Advertisement');
     wrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px;margin:14px auto;overflow:hidden;clear:both;';
     wrap.innerHTML = isDesktop
-      ? '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-728x90.html" width="728" height="90" loading="lazy" title="Adsterra banner 728x90" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>'
-      : '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-320x50.html" width="320" height="50" loading="lazy" title="Adsterra banner 320x50" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>';
+      ? '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-728x90.html" width="728" height="90" loading="lazy" title="Adsterra banner 728x90" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>'
+      : '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-320x50.html" width="320" height="50" loading="lazy" title="Adsterra banner 320x50" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>';
     return wrap;
   }
 
@@ -130,10 +130,10 @@
         var anchor = headings.length >= 3 ? headings[2] : (headings.length >= 2 ? headings[1] : null);
         var nativeWrap = document.createElement('div');
         nativeWrap.className = 'kv-article-native-ad';
-        nativeWrap.setAttribute('aria-label', 'Advertisement');
+        nativeWrap.setAttribute('role', 'region'); nativeWrap.setAttribute('aria-label', 'Advertisement');
         nativeWrap.style.cssText = 'width:100%;max-width:100%;margin:22px auto;padding:12px 0;border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);text-align:center;';
         var lbl = document.createElement('div');
-        lbl.style.cssText = 'font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.55;margin-bottom:6px;';
+        lbl.style.cssText = 'font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:6px;';
         lbl.textContent = 'Sponsored';
         var cont = document.createElement('div');
         cont.id = 'container-705b6a10fc0424ed4254274e8d414ada';
@@ -160,10 +160,10 @@
       ['left', 'right'].forEach(function (side) {
         var box = document.createElement('div');
         box.id = 'kv-sticky-ad-' + side;
-        box.setAttribute('aria-label', 'Advertisement');
+        box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Advertisement');
         box.style.cssText = 'position:fixed;' + side + ':10px;top:50%;transform:translateY(-50%);z-index:40;width:160px;display:flex;flex-direction:column;align-items:center;';
         box.innerHTML =
-          '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;opacity:0.5;margin-bottom:3px;">Ad</span>' +
+          '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;">Ad</span>' +
           '<iframe src="/ads/ad-160x600.html" width="160" height="600" loading="lazy" title="Adsterra skyscraper ' + side + '" scrolling="no" style="border:0;width:160px;height:600px;display:block;overflow:hidden;border-radius:8px;"></iframe>';
         document.body.appendChild(box);
       });
@@ -171,6 +171,20 @@
 
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ mountArticleAndHeaderAds(); setTimeout(runCheck, 1200); });
-  else { mountArticleAndHeaderAds(); setTimeout(runCheck, 1200); }
+  function bootKvExtras() {
+    ensureSiteHeaderAndNav();
+    var adsDone = false;
+    function runAds() {
+      if (adsDone) return;
+      adsDone = true;
+      mountArticleAndHeaderAds();
+    }
+    ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, runAds, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(runAds, 3500); });
+    setTimeout(runCheck, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootKvExtras);
+  else bootKvExtras();
 })();
