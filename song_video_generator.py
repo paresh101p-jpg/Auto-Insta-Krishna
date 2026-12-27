@@ -840,7 +840,10 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
     global_time = 0.0
 
     for s_idx, (src_img, slide_dur) in enumerate(zip(prepared_slides, slide_durations)):
-        slide_frames = int(slide_dur * fps)
+        slide_frames = int(math.ceil(slide_dur * fps))
+        if s_idx == num_slides - 1:
+            # Ensure video always covers the full audio tail without cutting
+            slide_frames += int(fps * 1.0)
         rng_p = random.Random(s_idx * 23 + 47)
         particles = [
             SlideParticle(rng_p, song_flora_sprites, motion_style, initial_spread=True)
@@ -955,7 +958,6 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
         "-map_metadata", "-1",
         "-c:a", "aac",
         "-b:a", "320k",
-        "-shortest",
         output_video_path
     ]
     res = subprocess.run(cmd_mux, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
