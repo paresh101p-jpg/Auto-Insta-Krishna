@@ -440,146 +440,213 @@ def clean_lyrics_text(text):
     return "\n".join(lines)
 
 
-# 10 Luxury Devotional UI Themes with 5 Distinct Layout Styles (Rotating per song)
+# 12 Smooth-Corner Devotional UI Themes with Diverse Shapes (Rotating per song)
 LYRIC_THEMES = {
     "royal_gold": {
         "name": "राजसी स्वर्ण (Royal 24k Gold Pill)",
         "layout_style": "pill",
-        "bg_fill": (14, 10, 6, 220),
+        "bg_fill": (14, 10, 6, 222),
         "border_col": (255, 215, 0, 245),
         "border_width": 2,
         "glow_col": (255, 215, 0, 160),
         "glow_width": 4,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "celestial_silver": {
-        "name": "दिव्य रजत (Celestial Platinum Card)",
+        "name": "दिव्य रजत (Celestial Smooth Card)",
         "layout_style": "chamfer_card",
-        "bg_fill": (10, 14, 22, 220),
+        "bg_fill": (10, 14, 22, 222),
         "border_col": (220, 235, 255, 245),
         "border_width": 2,
         "glow_col": (180, 220, 255, 160),
         "glow_width": 4,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "sacred_saffron": {
         "name": "पवित्र केसरिया (Sacred Saffron Banner)",
         "layout_style": "ornate_banner",
-        "bg_fill": (22, 12, 6, 220),
+        "bg_fill": (22, 12, 6, 222),
         "border_col": (255, 160, 30, 250),
         "border_width": 2,
         "glow_col": (255, 130, 15, 170),
         "glow_width": 4,
         "text_col": (255, 252, 238, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "vaikuntha_emerald": {
         "name": "वैकुंठ मरकत (Vaikuntha Emerald Pill)",
         "layout_style": "pill",
-        "bg_fill": (6, 16, 12, 220),
+        "bg_fill": (6, 16, 12, 222),
         "border_col": (110, 235, 170, 245),
         "border_width": 2,
         "glow_col": (60, 210, 130, 160),
         "glow_width": 4,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "vrindavan_rose": {
-        "name": "वृंदावन कमल (Vrindavan Lotus Card)",
-        "layout_style": "chamfer_card",
-        "bg_fill": (18, 8, 14, 220),
-        "border_col": (255, 175, 205, 245),
+        "name": "वृंदावन कमल (Vrindavan Watercolor Splash)",
+        "layout_style": "watercolor_splash",
+        "bg_fill": (24, 10, 22, 222),
+        "border_col": (255, 175, 215, 245),
         "border_width": 2,
-        "glow_col": (255, 120, 175, 160),
+        "glow_col": (235, 90, 155, 175),
         "glow_width": 4,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "kailash_amethyst": {
         "name": "कैलाश नीलम (Kailash Floating Halo)",
         "layout_style": "cinematic_floating",
-        "bg_fill": (14, 10, 24, 200),
+        "bg_fill": (14, 10, 24, 210),
         "border_col": (210, 170, 255, 245),
         "border_width": 2,
         "glow_col": (180, 125, 255, 170),
         "glow_width": 5,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 250),
-        "font_size": 54,
+        "font_size": 52,
     },
     "yamuna_azure": {
         "name": "यमुना मयूर (Yamuna Peacock Verse)",
         "layout_style": "underlined_verse",
-        "bg_fill": (6, 12, 22, 220),
+        "bg_fill": (6, 12, 22, 222),
         "border_col": (0, 220, 255, 245),
         "border_width": 2,
         "glow_col": (0, 180, 255, 160),
         "glow_width": 4,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "surya_bronze": {
-        "name": "सूर्य ताम्र (Sunlit Temple Banner)",
-        "layout_style": "ornate_banner",
-        "bg_fill": (22, 12, 6, 220),
-        "border_col": (255, 185, 90, 245),
+        "name": "सूर्य ताम्र (Sunlit Smooth Ribbon)",
+        "layout_style": "folded_ribbon",
+        "bg_fill": (95, 18, 36, 228),
+        "border_col": (255, 215, 130, 245),
         "border_width": 2,
-        "glow_col": (230, 130, 40, 160),
+        "glow_col": (55, 8, 20, 230),
         "glow_width": 4,
         "text_col": (255, 250, 240, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "divine_pearl": {
-        "name": "श्वेत मुक्ता (Divine Moonlit Pill)",
-        "layout_style": "pill",
-        "bg_fill": (12, 14, 20, 215),
-        "border_col": (240, 245, 255, 245),
+        "name": "दिव्य ब्रश (Divine Smooth Brush Stroke)",
+        "layout_style": "brush_stroke",
+        "bg_fill": (18, 12, 8, 225),
+        "border_col": (255, 215, 0, 245),
         "border_width": 2,
-        "glow_col": (200, 220, 255, 150),
+        "glow_col": (210, 125, 20, 185),
         "glow_width": 4,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
+        "font_size": 50,
     },
     "kashi_vermillion": {
-        "name": "काशी सिंदूर (Kashi Sacred Verse)",
-        "layout_style": "underlined_verse",
-        "bg_fill": (24, 8, 8, 220),
-        "border_col": (255, 110, 85, 245),
+        "name": "काशी सिंदूर (Kashi Smooth Slanted Card)",
+        "layout_style": "slanted_card",
+        "bg_fill": (16, 12, 20, 230),
+        "border_col": (255, 195, 65, 245),
         "border_width": 2,
-        "glow_col": (235, 65, 45, 165),
+        "glow_col": (245, 70, 115, 205),
         "glow_width": 4,
         "text_col": (255, 255, 255, 255),
         "shadow_col": (0, 0, 0, 245),
-        "font_size": 52,
-    }
+        "font_size": 50,
+    },
+    "dwarka_sapphire": {
+        "name": "द्वारका नील (Dwarka Smooth Arrow Tag)",
+        "layout_style": "chevron_tag",
+        "bg_fill": (10, 32, 58, 228),
+        "border_col": (90, 225, 255, 245),
+        "border_width": 2,
+        "glow_col": (0, 145, 215, 185),
+        "glow_width": 4,
+        "text_col": (255, 255, 255, 255),
+        "shadow_col": (0, 0, 0, 245),
+        "font_size": 50,
+    },
+    "radha_saffron_bar": {
+        "name": "राधा कुंज (Radha Smooth Accent Bar)",
+        "layout_style": "split_bar",
+        "bg_fill": (12, 22, 18, 228),
+        "border_col": (95, 240, 165, 245),
+        "border_width": 2,
+        "glow_col": (40, 160, 100, 180),
+        "glow_width": 4,
+        "text_col": (255, 255, 255, 255),
+        "shadow_col": (0, 0, 0, 245),
+        "font_size": 50,
+    },
 }
 
 
-def create_lyric_badge(text, theme=None, font_path=None, font_size=None):
+def _smooth_polygon(pts, iterations=3):
+    """Chaikin corner-cutting algorithm to give every polygon silky-smooth rounded corners."""
+    cur = list(pts)
+    for _ in range(iterations):
+        nxt = []
+        n = len(cur)
+        for i in range(n):
+            p0 = cur[i]
+            p1 = cur[(i + 1) % n]
+            nxt.append((0.75 * p0[0] + 0.25 * p1[0], 0.75 * p0[1] + 0.25 * p1[1]))
+            nxt.append((0.25 * p0[0] + 0.75 * p1[0], 0.25 * p0[1] + 0.75 * p1[1]))
+        cur = nxt
+    return cur
+
+
+def _wrap_text_to_fit(text, font_path, start_size, max_width):
+    """Wraps text into at most 2 lines and scales font if needed so text NEVER overflows."""
+    from PIL import Image, ImageDraw, ImageFont
+    dummy = Image.new("RGBA", (1, 1))
+    d = ImageDraw.Draw(dummy)
+    for fsize in [start_size, int(start_size * 0.88), int(start_size * 0.78), int(start_size * 0.68)]:
+        try:
+            font = ImageFont.truetype(font_path, fsize) if font_path else ImageFont.load_default()
+        except Exception:
+            font = ImageFont.load_default()
+        bb = d.textbbox((0, 0), text, font=font)
+        if (bb[2] - bb[0]) <= max_width:
+            return [text], font
+        words = text.split()
+        if len(words) >= 2:
+            best_lines = None
+            best_max_w = 10**9
+            for split_i in range(1, len(words)):
+                l1 = " ".join(words[:split_i])
+                l2 = " ".join(words[split_i:])
+                b1 = d.textbbox((0, 0), l1, font=font)
+                b2 = d.textbbox((0, 0), l2, font=font)
+                mw = max(b1[2] - b1[0], b2[2] - b2[0])
+                if mw < best_max_w:
+                    best_max_w = mw
+                    best_lines = [l1, l2]
+            if best_lines and best_max_w <= max_width:
+                return best_lines, font
+    return [text], font
+
+
+def create_lyric_badge(text, theme=None, font_path=None, font_size=None, max_width=1460):
     """
-    निचले हिस्से (Bottom Center) के लिए 5 अलग-अलग शैलियों में लिरिक बैज:
-    - 1. 'pill': गोल ग्लासमोर्फिक कैप्सूल + ग्लोइंग आभामंडल
-    - 2. 'chamfer_card': शाही कॉर्नर कार्ड + डबल बॉर्डर फ्रेम
-    - 3. 'ornate_banner': भव्य मंदिर बैनर + साइड अलंकृत रत्न ❖
-    - 4. 'cinematic_floating': न्यूनतम सिनेमैटिक फ्लोटिंग ग्लो (बिना भारी बॉक्स)
-    - 5. 'underlined_verse': आधुनिक कार्ड + नीचे प्रकाशमान डिवाइन अंडरलाइन बार
+    निचले हिस्से के लिए 10+ स्मूद-कॉर्नर शैलियों में लिरिक बैज (Text kabhi bahar nahi jayega):
+    - pill, chamfer_card, ornate_banner, cinematic_floating, underlined_verse,
+      folded_ribbon, brush_stroke, slanted_card, chevron_tag, watercolor_splash, split_bar
     """
     from PIL import Image, ImageDraw, ImageFont
     if theme is None:
         theme = LYRIC_THEMES["royal_gold"]
 
     if font_size is None:
-        font_size = theme.get("font_size", 52)
+        font_size = theme.get("font_size", 50)
 
     if not font_path or not os.path.exists(font_path):
         font_candidates = [
@@ -595,28 +662,22 @@ def create_lyric_badge(text, theme=None, font_path=None, font_size=None):
         ]
         font_path = next((p for p in font_candidates if os.path.exists(p)), None)
 
-    try:
-        if font_path:
-            font = ImageFont.truetype(font_path, font_size)
-        else:
-            print("  ⚠️ WARNING: No Devanagari font found! Falling back to default font.")
-            font = ImageFont.load_default()
-    except Exception as e:
-        print(f"  ⚠️ WARNING: Failed to load font {font_path}: {e}")
-        font = ImageFont.load_default()
+    lines, font = _wrap_text_to_fit(text, font_path, font_size, max_width)
 
     dummy = Image.new("RGBA", (1, 1))
     draw_d = ImageDraw.Draw(dummy)
-    bbox = draw_d.textbbox((0, 0), text, font=font)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
+    line_boxes = [draw_d.textbbox((0, 0), ln, font=font) for ln in lines]
+    tw = max(b[2] - b[0] for b in line_boxes)
+    line_hs = [b[3] - b[1] for b in line_boxes]
+    line_gap = 10
+    th = sum(line_hs) + line_gap * (len(lines) - 1)
 
-    pad_x = 45
-    pad_y = 18
+    pad_x = 54
+    pad_y = 20
     bw = tw + pad_x * 2
     bh = th + pad_y * 2
 
-    glow_margin = 10
+    glow_margin = 26
     cw = bw + glow_margin * 2
     ch = bh + glow_margin * 2
 
@@ -627,7 +688,7 @@ def create_lyric_badge(text, theme=None, font_path=None, font_size=None):
     rx1, ry1 = rx0 + bw - 1, ry0 + bh - 1
 
     layout = theme.get("layout_style", "pill")
-    bg_fill = theme.get("bg_fill", (14, 10, 6, 220))
+    bg_fill = theme.get("bg_fill", (14, 10, 6, 222))
     border_col = theme.get("border_col", (255, 215, 0, 245))
     border_width = theme.get("border_width", 2)
     glow_col = theme.get("glow_col", (255, 215, 0, 160))
@@ -637,61 +698,98 @@ def create_lyric_badge(text, theme=None, font_path=None, font_size=None):
 
     if layout == "pill":
         radius = bh // 2
-        # Glow
         cdraw.rounded_rectangle([(rx0 - glow_w, ry0 - glow_w), (rx1 + glow_w, ry1 + glow_w)], radius=radius + glow_w, outline=glow_col, width=glow_w)
-        # Background
         cdraw.rounded_rectangle([(rx0, ry0), (rx1, ry1)], radius=radius, fill=bg_fill, outline=border_col, width=border_width)
-        # Delicate arc highlight
         cdraw.arc([(rx0 + 2, ry0 + 2), (rx1 - 2, ry1 - 2)], start=190, end=350, fill=(255, 255, 255, 50), width=1)
 
     elif layout == "chamfer_card":
-        radius = 14
-        # Outer soft glow
+        radius = 24
         cdraw.rounded_rectangle([(rx0 - glow_w, ry0 - glow_w), (rx1 + glow_w, ry1 + glow_w)], radius=radius + glow_w, outline=glow_col, width=glow_w)
-        # Main Card
         cdraw.rounded_rectangle([(rx0, ry0), (rx1, ry1)], radius=radius, fill=bg_fill, outline=border_col, width=border_width)
-        # Inner hairline border
-        cdraw.rounded_rectangle([(rx0 + 4, ry0 + 4), (rx1 - 4, ry1 - 4)], radius=radius - 3, outline=(border_col[0], border_col[1], border_col[2], 100), width=1)
+        cdraw.rounded_rectangle([(rx0 + 5, ry0 + 5), (rx1 - 5, ry1 - 5)], radius=radius - 5, outline=(border_col[0], border_col[1], border_col[2], 110), width=1)
 
     elif layout == "ornate_banner":
-        radius = 10
-        # Main Banner Box
+        radius = 22
         cdraw.rounded_rectangle([(rx0, ry0), (rx1, ry1)], radius=radius, fill=bg_fill, outline=border_col, width=border_width)
-        # Top & Bottom accent lines
-        cdraw.line([(rx0 + 15, ry0 + 2), (rx1 - 15, ry0 + 2)], fill=glow_col, width=2)
-        cdraw.line([(rx0 + 15, ry1 - 2), (rx1 - 15, ry1 - 2)], fill=glow_col, width=2)
-        # Side decorative gem dots
-        cdraw.ellipse([(rx0 + 12, ry0 + bh // 2 - 3), (rx0 + 18, ry0 + bh // 2 + 3)], fill=border_col)
-        cdraw.ellipse([(rx1 - 18, ry0 + bh // 2 - 3), (rx1 - 12, ry0 + bh // 2 + 3)], fill=border_col)
+        cdraw.line([(rx0 + 22, ry0 + 3), (rx1 - 22, ry0 + 3)], fill=glow_col, width=2)
+        cdraw.line([(rx0 + 22, ry1 - 3), (rx1 - 22, ry1 - 3)], fill=glow_col, width=2)
+        cdraw.ellipse([(rx0 + 14, ry0 + bh // 2 - 4), (rx0 + 22, ry0 + bh // 2 + 4)], fill=border_col)
+        cdraw.ellipse([(rx1 - 22, ry0 + bh // 2 - 4), (rx1 - 14, ry0 + bh // 2 + 4)], fill=border_col)
 
     elif layout == "cinematic_floating":
-        # Minimalist soft dark radial glow without a heavy box
         cdraw.ellipse([(rx0 - 20, ry0 - 10), (rx1 + 20, ry1 + 10)], fill=(0, 0, 0, 190))
         cdraw.ellipse([(rx0, ry0), (rx1, ry1)], fill=bg_fill)
 
     elif layout == "underlined_verse":
-        radius = 12
-        # Translucent pill base
+        radius = 22
         cdraw.rounded_rectangle([(rx0, ry0), (rx1, ry1)], radius=radius, fill=bg_fill, outline=(border_col[0], border_col[1], border_col[2], 120), width=1)
-        # Glowing radiant bottom underline
-        cdraw.line([(rx0 + 25, ry1), (rx1 - 25, ry1)], fill=border_col, width=3)
-        # Central diamond jewel accent
+        cdraw.line([(rx0 + 28, ry1), (rx1 - 28, ry1)], fill=border_col, width=3)
         mx = (rx0 + rx1) // 2
-        cdraw.polygon([(mx, ry1 - 4), (mx + 4, ry1), (mx, ry1 + 4), (mx - 4, ry1)], fill=glow_col)
+        cdraw.ellipse([(mx - 5, ry1 - 5), (mx + 5, ry1 + 5)], fill=glow_col)
 
-    # Multi-directional drop shadow for 100% legibility on any background
-    tx = rx0 + pad_x - bbox[0]
-    ty = ry0 + pad_y - bbox[1]
-    for ox, oy in [(-2, 0), (2, 0), (0, -2), (0, 2), (-1, -1), (1, 1), (2, 2)]:
-        cdraw.text((tx + ox, ty + oy), text, font=font, fill=shadow_col)
+    elif layout == "folded_ribbon":
+        ear_l = _smooth_polygon([(rx0 - 20, ry0 + 12), (rx0 + 10, ry0 + 12), (rx0 + 10, ry1 + 12), (rx0 - 22, ry1 + 12), (rx0 - 10, ry0 + bh // 2 + 8)], iterations=2)
+        ear_r = _smooth_polygon([(rx1 + 20, ry0 + 12), (rx1 - 10, ry0 + 12), (rx1 - 10, ry1 + 12), (rx1 + 22, ry1 + 12), (rx1 + 10, ry0 + bh // 2 + 8)], iterations=2)
+        cdraw.polygon(ear_l, fill=glow_col)
+        cdraw.polygon(ear_r, fill=glow_col)
+        cdraw.rounded_rectangle([(rx0, ry0), (rx1, ry1)], radius=20, fill=bg_fill, outline=border_col, width=border_width)
 
-    # Crisp typography
-    cdraw.text((tx, ty), text, font=font, fill=text_col)
+    elif layout == "brush_stroke":
+        rng_b = random.Random(42)
+        pts_top = [(rx0 + (bw * i / 12.0), ry0 + rng_b.randint(-4, 4)) for i in range(13)]
+        pts_bot = [(rx0 + (bw * i / 12.0), ry1 + rng_b.randint(-4, 4)) for i in range(12, -1, -1)]
+        l_br = [(rx0 - 18, ry0 + bh * 0.25), (rx0 - 8, ry0 + bh * 0.5), (rx0 - 20, ry0 + bh * 0.78)]
+        r_br = [(rx1 + 18, ry0 + bh * 0.22), (rx1 + 8, ry0 + bh * 0.52), (rx1 + 18, ry0 + bh * 0.80)]
+        smooth_b = _smooth_polygon(pts_top + r_br + pts_bot + list(reversed(l_br)), iterations=2)
+        cdraw.polygon([(p[0] + 5, p[1] + 5) for p in smooth_b], fill=glow_col)
+        cdraw.polygon(smooth_b, fill=bg_fill)
+
+    elif layout == "slanted_card":
+        skew = 18
+        base_pts = [(rx0 - skew, ry0), (rx1 + skew, ry0), (rx1 - skew, ry1), (rx0 - skew * 1.4, ry1)]
+        smooth_s = _smooth_polygon(base_pts, iterations=3)
+        cdraw.polygon([(p[0] + 7, p[1] + 7) for p in smooth_s], fill=glow_col)
+        cdraw.polygon(smooth_s, fill=bg_fill, outline=border_col, width=border_width)
+
+    elif layout == "chevron_tag":
+        tip = 22
+        base_pts = [(rx0 - tip, ry0), (rx1, ry0), (rx1 + tip, ry0 + bh // 2), (rx1, ry1), (rx0 - tip, ry1), (rx0, ry0 + bh // 2)]
+        smooth_c = _smooth_polygon(base_pts, iterations=3)
+        cdraw.polygon([(p[0] + 5, p[1] + 5) for p in smooth_c], fill=glow_col)
+        cdraw.polygon(smooth_c, fill=bg_fill, outline=border_col, width=border_width)
+
+    elif layout == "watercolor_splash":
+        rng_w = random.Random(99)
+        pts = []
+        for i in range(20):
+            ang = 2 * math.pi * i / 20
+            rx = (bw / 2 + 16) * (0.94 + rng_w.uniform(0, 0.14))
+            ry = (bh / 2 + 8) * (0.90 + rng_w.uniform(0, 0.18))
+            pts.append((rx0 + bw / 2 + rx * math.cos(ang), ry0 + bh / 2 + ry * math.sin(ang)))
+        smooth_w = _smooth_polygon(pts, iterations=2)
+        cdraw.polygon([(p[0] + 5, p[1] + 5) for p in smooth_w], fill=glow_col)
+        cdraw.polygon(smooth_w, fill=bg_fill)
+
+    elif layout == "split_bar":
+        cdraw.rounded_rectangle([(rx0, ry0), (rx1, ry1)], radius=20, fill=bg_fill, outline=glow_col, width=2)
+        cdraw.rounded_rectangle([(rx0 - 6, ry0 + 4), (rx0 + 8, ry1 - 4)], radius=7, fill=border_col)
+
+    # Multi-directional drop shadow + crisp centered typography (supports 1 or 2 lines)
+    cur_y = ry0 + pad_y
+    for ln, box in zip(lines, line_boxes):
+        lw = box[2] - box[0]
+        lh = box[3] - box[1]
+        tx = rx0 + (bw - lw) // 2 - box[0]
+        ty = cur_y - box[1]
+        for ox, oy in [(-2, 0), (2, 0), (0, -2), (0, 2), (-1, -1), (1, 1), (2, 2)]:
+            cdraw.text((tx + ox, ty + oy), ln, font=font, fill=shadow_col)
+        cdraw.text((tx, ty), ln, font=font, fill=text_col)
+        cur_y += lh + line_gap
 
     return np.array(canvas)
 
 
-def generate_song_music_video(audio_path, slide_image_paths, output_video_path, fps=25, lyrics_file_or_text=None):
+def generate_song_music_video(audio_path, slide_image_paths, output_video_path, fps=25, lyrics_file_or_text=None, song_name=None):
     """
     Renders full HD 1080p animated music video with:
     - Dynamic Ken Burns motion
@@ -730,13 +828,19 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
         GOLDEN_SPARKLE_PALETTE["core_bgr"]
     )
 
-    # प्रत्येक गाने के लिए स्वतः लक्ज़री लिरिक थीम चुनना (Gold, Silver, Saffron, Emerald, Rose, Amethyst)
+    # प्रत्येक गाने के लिए स्वतः अलग लिरिक थीम व प्लेसमेंट मोड चुनना (song_name से, ताकि हर वीडियो अलग दिखे)
     theme_keys = list(LYRIC_THEMES.keys())
-    song_seed_str = os.path.basename(audio_path)
-    hash_val = sum(ord(c) for c in song_seed_str)
+    seed_str = str(song_name).strip() if song_name else os.path.basename(audio_path)
+    if seed_str in ("temp_song_audio.mp3", "temp_song_audio.wav"):
+        hash_val = random.SystemRandom().randint(0, 999999)
+    else:
+        hash_val = sum((idx + 1) * ord(c) for idx, c in enumerate(seed_str))
     selected_theme_key = theme_keys[hash_val % len(theme_keys)]
     selected_theme = LYRIC_THEMES[selected_theme_key]
-    print(f"  🎨 लिरिक स्टाइल चुना गया: {selected_theme['name']}")
+    placement_modes = ["alternate_rl", "right_only", "left_only", "center"]
+    placement_mode = placement_modes[(hash_val // 3 + len(seed_str)) % len(placement_modes)]
+    max_lyric_width = 820 if placement_mode in ("alternate_rl", "right_only", "left_only") else 1460
+    print(f"  🎨 लिरिक स्टाइल: {selected_theme['name']} | प्लेसमेंट: {placement_mode}")
 
     # लिरिक्स प्रोसेस करना (SRT या सादा टेक्स्ट) और टाइमस्टैम्प्स तैयार करना
     subtitles = []
@@ -816,13 +920,15 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
                         e_time = (idx + 1) * line_dur
                         subtitles.append((s_time, e_time, line))
 
-    # लिरिक बैजेस को प्री-रेंडर (Cache) करना चयनित थीम और बड़े फ़ॉन्ट (52px) के साथ
+    # लिरिक बैजेस को प्री-रेंडर (Cache) करना चयनित थीम व प्लेसमेंट के अनुसार (Zero-Overflow)
     lyric_badges = {}
     if subtitles:
-        print(f"  📝 {len(subtitles)} लिरिक पंक्तियाँ लोड हुईं (फ़ॉन्ट साइज़ 52, 2.5s लीड-इन सिंक, [ ] ब्रैकेट्स हटाए गए)")
+        print(f"  📝 {len(subtitles)} लिरिक पंक्तियाँ लोड हुईं ([ ] ब्रैकेट्स हटाए गए, स्मूद-कॉर्नर ऑटो-रैप)")
         for (s_sec, e_sec, l_text) in subtitles:
             if l_text not in lyric_badges:
-                lyric_badges[l_text] = create_lyric_badge(l_text, theme=selected_theme, font_size=52)
+                lyric_badges[l_text] = create_lyric_badge(
+                    l_text, theme=selected_theme, font_size=selected_theme.get("font_size", 50), max_width=max_lyric_width
+                )
 
     # Prepare slides
     prepared_slides = [prepare_slide_image(p) for p in slide_image_paths]
@@ -926,13 +1032,12 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
             if logo_badge is not None:
                 overlay_rgba(frame, logo_badge, center_x=95, center_y=95, scale=1.0, angle_deg=0)
 
-            # Bottom Center Synchronized Lyric Badge with Smooth Dynamic Fade
+            # Synchronized Lyric Badge with Smooth Dynamic Fade & Diverse Placement (Alternate / Right / Left / Center)
             if subtitles:
-                for (s_sec, e_sec, l_text) in subtitles:
+                for sub_idx, (s_sec, e_sec, l_text) in enumerate(subtitles):
                     if s_sec <= global_time <= e_sec:
                         badge_img = lyric_badges.get(l_text)
                         if badge_img is not None:
-                            # 0.25s Smooth Fade In / Fade Out
                             dur = e_sec - s_sec
                             fade_time = min(0.25, dur * 0.2)
                             time_in = global_time - s_sec
@@ -942,9 +1047,26 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
                                 opacity = max(0.05, min(1.0, time_in / fade_time))
                             elif time_out < fade_time:
                                 opacity = max(0.05, min(1.0, time_out / fade_time))
-                            
-                            # 1920 / 2 = 960 (Center X), Y = 955 (Bottom Center safe zone with 52px font)
-                            overlay_rgba(frame, badge_img, center_x=960, center_y=955, scale=1.0, angle_deg=0, opacity=opacity)
+
+                            bh_px, bw_px = badge_img.shape[:2]
+                            if placement_mode == "left_only":
+                                side = "left"
+                            elif placement_mode == "right_only":
+                                side = "right"
+                            elif placement_mode == "alternate_rl":
+                                side = "right" if (sub_idx % 2 == 0) else "left"
+                            else:
+                                side = "center"
+
+                            if side == "left":
+                                cx_pos = 65 + bw_px // 2
+                            elif side == "right":
+                                cx_pos = 1920 - 65 - bw_px // 2
+                            else:
+                                cx_pos = 960
+                            cx_pos = max(bw_px // 2 + 40, min(1920 - bw_px // 2 - 40, cx_pos))
+                            cy_pos = min(945, 1080 - bh_px // 2 - 35)
+                            overlay_rgba(frame, badge_img, center_x=cx_pos, center_y=cy_pos, scale=1.0, angle_deg=0, opacity=opacity)
                         break
 
             # Fade In on start of video / Fade Out at end

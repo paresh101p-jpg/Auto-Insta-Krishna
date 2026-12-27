@@ -887,7 +887,7 @@ def upload_next_to_youtube():
     # 1080p एनिमेटेड वीडियो जनरेशन
     print("\n🎬 1080p एनिमेटेड म्यूजिक वीडियो तैयार हो रहा है (Ken Burns + Flora Particles + Sparkles + Synced Lyrics)...")
     from song_video_generator import generate_song_music_video
-    video_ready = generate_song_music_video(TEMP_AUDIO, slide_paths, TEMP_VIDEO, lyrics_file_or_text=lyrics_cand)
+    video_ready = generate_song_music_video(TEMP_AUDIO, slide_paths, TEMP_VIDEO, lyrics_file_or_text=lyrics_cand, song_name=song_name)
     if not video_ready:
         print("❌ वीडियो जनरेशन विफल!")
         return False
