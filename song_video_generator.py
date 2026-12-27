@@ -752,37 +752,48 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
             raw_lyric_str = str(lyrics_file_or_text)
 
         if raw_lyric_str:
-            # 1. यदि SRT फॉर्मेट है
+            # 1. यदि SRT फॉर्मेट है (Handles both \n\n and single \n block separators)
             if "-->" in raw_lyric_str:
                 raw_subs = []
-                blocks = re.split(r'\n\s*\n', raw_lyric_str.strip())
-                for b in blocks:
-                    lines = [l.strip() for l in b.splitlines() if l.strip()]
-                    if len(lines) >= 2:
-                        time_line = lines[1] if '-->' in lines[1] else lines[0]
-                        if '-->' in time_line:
-                            pts = time_line.split('-->')
-                            def to_sec(t):
-                                t = t.strip().replace(',', '.')
-                                parts = [float(p) for p in t.split(':')]
-                                if len(parts) == 3:
-                                    return parts[0]*3600 + parts[1]*60 + parts[2]
-                                if len(parts) == 2:
-                                    return parts[0]*60 + parts[1]
-                                return parts[0]
-                            try:
-                                orig_start = to_sec(pts[0])
-                                orig_end = to_sec(pts[1])
-                                t_idx = 2 if '-->' in lines[1] else 1
-                                txt = ' '.join(lines[t_idx:])
-                                txt = re.sub(r'\[.*?\]', '', txt).strip()
-                                if txt:
-                                    # 100% सटीक आवाज सिंक: जिस क्षण गायक गाना शुरू करे, ठीक उसी क्षण लिरिक्स स्क्रीन पर दिखे
-                                    s_time = orig_start
-                                    e_time = orig_end
-                                    raw_subs.append((s_time, e_time, txt))
-                            except Exception:
-                                pass
+                def to_sec(t):
+                    t = t.strip().replace(',', '.')
+                    parts = [float(p) for p in t.split(':')]
+                    if len(parts) == 3:
+                        return parts[0] * 3600 + parts[1] * 60 + parts[2]
+                    if len(parts) == 2:
+                        return parts[0] * 60 + parts[1]
+                    return parts[0]
+
+                all_lines = [l.strip() for l in raw_lyric_str.splitlines()]
+                i = 0
+                while i < len(all_lines):
+                    line = all_lines[i]
+                    if '-->' in line:
+                        pts = line.split('-->')
+                        try:
+                            orig_start = to_sec(pts[0])
+                            orig_end = to_sec(pts[1])
+                            i += 1
+                            txt_lines = []
+                            while i < len(all_lines):
+                                nxt = all_lines[i]
+                                if not nxt:
+                                    i += 1
+                                    break
+                                if '-->' in nxt:
+                                    break
+                                if nxt.isdigit() and i + 1 < len(all_lines) and '-->' in all_lines[i + 1]:
+                                    break
+                                txt_lines.append(nxt)
+                                i += 1
+                            txt = ' '.join(txt_lines)
+                            txt = re.sub(r'\[.*?\]', '', txt).strip()
+                            if txt:
+                                raw_subs.append((orig_start, orig_end, txt))
+                        except Exception:
+                            i += 1
+                    else:
+                        i += 1
 
                 # Pass 2: अगली पंक्ति के आरंभ समय के साथ सुगम सामंजस्य (Zero Clashing)
                 for i in range(len(raw_subs)):
@@ -840,10 +851,12 @@ def generate_song_music_video(audio_path, slide_image_paths, output_video_path, 
     global_time = 0.0
 
     for s_idx, (src_img, slide_dur) in enumerate(zip(prepared_slides, slide_durations)):
-        slide_frames = int(math.ceil(slide_dur * fps))
         if s_idx == num_slides - 1:
-            # Ensure video always covers the full audio tail without cutting
-            slide_frames += int(fps * 1.0)
+            # Ensure last slide covers any remaining audio + 1.0s buffer so audio never cuts off
+            remaining_sec = max(slide_dur, total_duration - global_time) + 1.0
+            slide_frames = int(math.ceil(remaining_sec * fps))
+        else:
+            slide_frames = int(round(slide_dur * fps))
         rng_p = random.Random(s_idx * 23 + 47)
         particles = [
             SlideParticle(rng_p, song_flora_sprites, motion_style, initial_spread=True)

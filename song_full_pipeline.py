@@ -103,10 +103,17 @@ def upload_to_catbox(file_path, retries=3):
     for attempt in range(retries):
         try:
             res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                 text=True, timeout=90)
+                                 text=True, timeout=180)
             url = res.stdout.strip()
             if url.startswith("https://files.catbox.moe/"):
-                return url
+                # Verify Catbox stored the complete file (not 0-byte or truncated)
+                expected_size = os.path.getsize(file_path)
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    actual_size = sum(len(chunk) for chunk in iter(lambda: resp.read(65536), b""))
+                if expected_size > 0 and actual_size >= expected_size * 0.98:
+                    return url
+                print(f"  ⚠️ Catbox upload verification failed (expected {expected_size}B, got {actual_size}B), retrying...")
         except Exception:
             pass
         time.sleep(2)

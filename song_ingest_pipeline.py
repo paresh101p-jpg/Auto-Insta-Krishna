@@ -46,25 +46,42 @@ def get_gemini_key():
             pass
     return ""
 
-def upload_to_catbox(file_path):
-    """Uploads local file to Catbox CDN to get a permanent cloud URL"""
+def _verify_catbox_url(url, expected_size):
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=60, stream=True)
+        if r.status_code == 200:
+            actual_size = sum(len(c) for c in r.iter_content(chunk_size=65536))
+            if expected_size <= 0 or actual_size >= expected_size * 0.98:
+                return True
+            print(f"  ⚠️ Catbox verification failed ({url}): expected {expected_size}B, got {actual_size}B")
+    except Exception as e:
+        print(f"  ⚠️ Catbox verify error ({url}): {e}")
+    return False
+
+def upload_to_catbox(file_path, retries=3):
+    """Uploads local file to Catbox CDN and verifies full size before returning URL"""
     if not os.path.exists(file_path) or os.path.getsize(file_path) < 100:
         return None
-    try:
-        cmd = ["curl", "-k", "-s", "-F", "reqtype=fileupload", "-F", f"fileToUpload=@{file_path}", "https://catbox.moe/user/api.php"]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        out = res.stdout.strip()
-        if res.returncode == 0 and out.startswith("http"):
-            return out
-    except Exception as e:
-        print(f"  ⚠️ Catbox curl error: {e}")
-    try:
-        with open(file_path, "rb") as f:
-            r = requests.post("https://catbox.moe/user/api.php", data={"reqtype": "fileupload"}, files={"fileToUpload": f}, headers=HEADERS, timeout=120)
-            if r.status_code == 200 and r.text.strip().startswith("http"):
-                return r.text.strip()
-    except Exception as e:
-        print(f"  ⚠️ Catbox requests error: {e}")
+    expected_size = os.path.getsize(file_path)
+    for attempt in range(retries):
+        try:
+            cmd = ["curl", "-k", "-s", "-F", "reqtype=fileupload", "-F", f"fileToUpload=@{file_path}", "https://catbox.moe/user/api.php"]
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+            out = res.stdout.strip()
+            if res.returncode == 0 and out.startswith("http") and _verify_catbox_url(out, expected_size):
+                return out
+        except Exception as e:
+            print(f"  ⚠️ Catbox curl error: {e}")
+        try:
+            with open(file_path, "rb") as f:
+                r = requests.post("https://catbox.moe/user/api.php", data={"reqtype": "fileupload"}, files={"fileToUpload": f}, headers=HEADERS, timeout=180)
+                if r.status_code == 200 and r.text.strip().startswith("http"):
+                    out = r.text.strip()
+                    if _verify_catbox_url(out, expected_size):
+                        return out
+        except Exception as e:
+            print(f"  ⚠️ Catbox requests error: {e}")
+        time.sleep(2)
     return None
 
 def download_temp_file(url, out_path):
