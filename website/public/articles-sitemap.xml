@@ -1002,4 +1002,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+  <url>
+    <loc>https://krishnavibez.in/articles/narsingh-avatar-bhakt-prahlad-atut-vishwas-katha</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://krishnavibez.in/articles/gajendra-moksha-katha-shri-hari-sankat-mukti</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
 </urlset>
