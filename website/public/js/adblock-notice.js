@@ -29,7 +29,7 @@
 
   function detectedByBait(){
     var bait = document.createElement('div');
-    bait.className = 'adsbox ad-banner ad-unit adsbygoogle ad-placement';
+    bait.className = 'adsbox ad-banner ad-unit ad-placement sponsored-banner';
     bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;pointer-events:none;';
     bait.innerHTML = '&nbsp;';
     document.body.appendChild(bait);
