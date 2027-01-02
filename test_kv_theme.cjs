@@ -114,8 +114,12 @@ async function main(){
   const aura=await page.locator('.hero-img-box').first().evaluate(n=>({name:getComputedStyle(n,'::after').animationName,iterations:getComputedStyle(n,'::after').animationIterationCount,click:getComputedStyle(n,'::after').pointerEvents}));assert.deepEqual(aura,{name:'kv-divine-aura',iterations:'1',click:'none'});
   await page.keyboard.press('Tab');
   await page.waitForSelector('.kv-desktop-banner-sticky iframe[src]',{timeout:10000});
+  // A sticky element must first be scrolled into its sticky state (not its
+  // normal-flow position). Same physical assertion as the existing PC suite.
+  await page.evaluate(()=>window.scrollTo({top:650,behavior:'instant'}));
+  await page.waitForFunction(()=>{const nav=document.querySelector('.navbar'),bar=document.querySelector('.kv-desktop-banner-sticky');return nav&&bar&&Math.abs(bar.getBoundingClientRect().top-nav.getBoundingClientRect().bottom)<4;},null,{timeout:2500});
   const g=await page.evaluate(()=>{const bar=document.querySelector('.kv-desktop-banner-sticky'),nav=document.querySelector('.navbar'),frame=bar.querySelector('iframe').getBoundingClientRect(),close=bar.querySelector('.kv-banner-close').getBoundingClientRect(),toggle=document.querySelector('#kv-theme-toggle').getBoundingClientRect();return {navBottom:nav.getBoundingClientRect().bottom,barTop:bar.getBoundingClientRect().top,frameW:frame.width,frameH:frame.height,closeBottom:close.bottom,frameTop:frame.top,toggleBottom:toggle.bottom}});
-  assert.equal(g.frameW,728);assert.equal(g.frameH,90);assert.ok(g.closeBottom<=g.frameTop&&g.toggleBottom<=g.frameTop);assert.ok(Math.abs(g.barTop-g.navBottom)<4);
+  console.log('light sticky geometry',g);assert.equal(g.frameW,728);assert.equal(g.frameH,90);assert.ok(g.closeBottom<=g.frameTop&&g.toggleBottom<=g.frameTop);assert.ok(Math.abs(g.barTop-g.navBottom)<4);
   if(w===1366)for(const p of sharedPages.slice(2)){await goto(page,p);await state(page,'light');}
   await ctx.close();
  }
