@@ -106,16 +106,20 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Prepare exact root Hosting CLI and preflight credentials (no deployment)
+      - name: Require existing Hosting credential (no deployment)
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
           set -euo pipefail
           set +x
           test -n "$FIREBASE_TOKEN"
+      - name: Prepare exact root Hosting CLI without credentials
+        run: |
+          set -euo pipefail
           python3 trusted/root_hosting_guard.py --repo trusted
           rm trusted/website/.kv-root-hosting.json
           npm install --prefix "$RUNNER_TEMP/kv-firebase-cli" --no-save --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
+          test "$("$RUNNER_TEMP/kv-firebase-cli/node_modules/.bin/firebase" --version)" = 16.0.1
       - name: Promote exactly nine approved files and commit once
         id: commit
         run: |
