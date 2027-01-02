@@ -4,6 +4,7 @@ import argparse, hashlib, json, re, shutil, zipfile
 from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
 from PIL import Image
+from future_article_guard import verify_banner_contract
 
 ORIGIN="https://krishnavibez.in"
 SLUG=re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -64,6 +65,7 @@ def approve_artifact(archive, package, repo, base, out):
     require(f'<link rel="canonical" href="{ORIGIN}/articles/{slug}">' in page,"canonical mismatch")
     require(all(f'src="/images/articles/{slug}-{s}.jpg"' in page for s in SUFFIXES),"image reference missing")
     require("ezstandalone" not in page,"unapproved Ezoic activation")
+    verify_banner_contract(page)
     for name,tag in (("articles-sitemap.xml","loc"),("rss.xml","link")):
         key="website/public/"+name
         get=lambda root:[e.text for e in root.iter() if e.tag.rsplit("}",1)[-1]==tag and e.text is not None]

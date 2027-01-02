@@ -1,0 +1,31 @@
+name: KrishnaVibez sticky desktop banner (offline browser)
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'website/public/js/mobile-nav.js'
+      - 'website/public/js/adblock-notice.js'
+      - 'website/public/css/style.css'
+      - 'website/public/articles/*.html'
+      - 'website/public/articles.html'
+      - 'test_kv_sticky_banner.cjs'
+      - '.github/workflows/website-sticky-banner-offline.yml'
+permissions:
+  contents: read
+concurrency:
+  group: kv-sticky-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  mocked-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned browser test harness
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kv-sticky-browser" --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/kv-sticky-browser/node_modules/.bin/playwright" install chromium
+      - name: Run desktop, mobile and legacy fixtures with all ad traffic mocked
+        run: NODE_PATH="$RUNNER_TEMP/kv-sticky-browser/node_modules" node test_kv_sticky_banner.cjs

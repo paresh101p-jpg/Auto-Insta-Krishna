@@ -5,6 +5,10 @@ import html
 import json
 import os
 import re
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from future_article_guard import verify_banner_contract
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CANONICAL = os.path.join(BASE, "public", "articles", "gita-jayanti-mokshada-ekadashi-bhagavad-gita-sar.html")
@@ -92,6 +96,7 @@ def main():
 
     # Nested article routes require root-relative brand assets.
     tpl = tpl.replace('src="assets/logo.png"', 'src="/assets/logo.png"').replace('src="assets/logo-80.png"', 'src="/assets/logo-80.png"')
+    verify_banner_contract(tpl)
     out_path = os.path.join(ARTICLES_DIR, f"{slug}.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(tpl)

@@ -165,6 +165,33 @@ class Proof(HTMLParser):
   if tag=='meta' and a.get('name')=='kv-publish-proof':self.proofs.append(a.get('content'))
   if tag=='a' and 'href' in a:self.links.append(a['href'])
 
+
+class BannerContract(HTMLParser):
+ def __init__(self,page):
+  super().__init__();self.scripts=[];self.units=Counter();self.eager=[];self.feed(page)
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if tag=='script' and a.get('src'):
+   u=urlsplit(a['src'])
+   if u.path.rsplit('/',1)[-1] in ('mobile-nav.js','adblock-notice.js'):
+    if u.scheme or u.netloc or u.path not in ('/js/mobile-nav.js','/js/adblock-notice.js'):
+     raise ValueError('Banner scripts must be root-relative local files')
+    self.scripts.append(u.path)
+  if tag=='iframe':
+   known={'/ads/ad-728x90.html','/ads/ad-320x50.html','/ads/ad-160x600.html'}
+   for attr in ('src','data-kv-ad-src'):
+    if a.get(attr) and urlsplit(a[attr]).path in known:
+     u=urlsplit(a[attr])
+     if attr=='src' or u.scheme or u.netloc or a.get('src'):self.eager.append(u.path)
+     else:self.units[u.path]+=1
+
+def verify_banner_contract(page):
+ p=BannerContract(page)
+ if p.scripts!=['/js/mobile-nav.js','/js/adblock-notice.js']:
+  raise ValueError('Expected exactly one ordered mobile-nav and adblock-notice script')
+ if p.eager or any(n>1 for n in p.units.values()):
+  raise ValueError('Eager or duplicate fixed banner unit')
+
 def stamp_page(page,slug):
  proof=hashlib.sha256((slug+'\0'+page).encode()).hexdigest()
  if re.search(r'kv-publish-proof',page,re.I) or page.count('<head>')!=1:raise ValueError('Missing unique page head')
@@ -175,6 +202,7 @@ def verify_page(page,slug,proof):
  if not SLUG.fullmatch(slug) or not re.fullmatch('[0-9a-f]{64}',proof):raise ValueError('Invalid article proof')
  p=Proof(page)
  if p.canon!=[f'{ORIGIN}/articles/{slug}'] or p.proofs!=[proof]:raise ValueError('Canonical or exact publish proof mismatch')
+ verify_banner_contract(page)
 
 def validate_feeds(slug,old,new):
  url=f'{ORIGIN}/articles/{slug}';rel=f'/articles/{slug}'
