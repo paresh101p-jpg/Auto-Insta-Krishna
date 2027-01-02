@@ -21,6 +21,12 @@ import random
 import requests
 from datetime import datetime, timezone, timedelta
 from google import genai
+from pathlib import Path
+import shutil
+import tempfile
+from future_article_guard import (REFERENCES, inventory, validate_topic, validate_fragment,
+                                  reviewed_reference, stamp_page, verify_page, validate_feeds,
+                                  publish_files, eligible_calendar, calendar_reference)
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -93,152 +99,48 @@ def get_existing_slugs():
     return list(slugs)
 
 def call_gemini(prompt, system_instruction=""):
+    """Only the existing Gemini provider; bounded calls and fail closed on quota."""
     client = genai.Client(api_key=GEMINI_API_KEY)
-    # Priority ordered models: tested high-availability models first, then fallbacks
-    models = [
-        "gemini-3.5-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-3.6-flash",
-        "gemini-3.1-flash-lite",
-        "gemini-3.7-flash",
-        "gemini-3.8-flash"
-    ]
     last_err = None
-    for m in models:
-        for attempt in range(1, 4):
-            try:
-                config = {}
-                if system_instruction:
-                    config["system_instruction"] = system_instruction
-                res = client.models.generate_content(
-                    model=m,
-                    contents=prompt,
-                    config=config if config else None
-                )
-                if res and res.text:
-                    return res.text.strip()
-            except Exception as e:
-                last_err = e
-                err_str = str(e)
-                print(f"   [Model Notice] {m} (attempt {attempt}/3) failed: {e}")
-                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
-                    sleep_sec = 2 * attempt
-                    print(f"   [Backoff] Waiting {sleep_sec}s before retry...")
-                    time.sleep(sleep_sec)
-                else:
-                    break
-    raise RuntimeError(f"All Gemini models failed to generate content. Last error: {last_err}")
+    for m in ("gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"):
+        try:
+            config = {"system_instruction": system_instruction} if system_instruction else None
+            res = client.models.generate_content(model=m, contents=prompt, config=config)
+            if res and res.text:
+                return res.text.strip()
+        except Exception as e:
+            last_err = e
+            err = str(e)
+            if "429" in err or "RESOURCE_EXHAUSTED" in err or "quota" in err.lower():
+                raise RuntimeError("Gemini free quota exhausted; no publication") from e
+            print(f"[Model Notice] {m} unavailable; at most three existing-model calls per stage.")
+    raise RuntimeError("No Gemini output; no publication") from last_err
 
-EMERGENCY_FALLBACK_TOPICS = [
-    {
-        "slug": "bhagavad-gita-overthinking-and-mental-peace",
-        "title": "भगवद्गीता और मानसिक शांति: अनचाहे विचारों और ओवरथिंकिंग से हमेशा के लिए मुक्ति",
-        "category": "जीवन प्रबंधन",
-        "meta_desc": "क्या लगातार विचार आपका चैन छीन रहे हैं? जानिए भगवद्गीता के वे 5 दिव्य सूत्र जो अशांत मन को एकाग्र और शांत बनाते हैं।",
-        "keywords": "भगवद्गीता मानसिक शांति, overthinking solution gita, shri krishna mind control, तनाव मुक्ति गीता",
-        "hook": "चंचलं हि मनः कृष्ण प्रमाथि बलवद्दृढम् — मन हवा की तरह चंचल है, पर अभ्यास और वैराग्य से वश में होता है।",
-        "theme_outline": "भगवद्गीता अध्याय 6 के अनुसार मन की चंचलता, ओवरथिंकिंग, और अशांति को नियंत्रित करने के व्यावहारिक आध्यात्मिक सूत्र।"
-    },
-    {
-        "slug": "karma-yoga-modern-career-growth-guide",
-        "title": "कर्मण्येवाधिकारस्ते: कॉर्पोरेट जीवन और आधुनिक करियर में निष्काम कर्म का जादू",
-        "category": "कर्म योग",
-        "meta_desc": "काम का तनाव और परिणाम की चिंता छोड़िए। जानिए कर्म योग के वो रहस्य जो आपकी उत्पादकता और मन की शांति को दोगुना कर देंगे।",
-        "keywords": "कर्म योग, bhagavad gita karma yoga, corporate stress gita, shri krishna work life balance",
-        "hook": "कर्म पर तुम्हारा अधिकार है, फल पर कभी नहीं — यही परम सफलता और आंतरिक आनंद का मार्ग है।",
-        "theme_outline": "आधुनिक ऑफिस, करियर और व्यवसाय में निष्काम कर्म योग का मनोवैज्ञानिक और व्यावहारिक विश्लेषण।"
-    },
-    {
-        "slug": "krishna-wisdom-anger-management-secrets",
-        "title": "क्रोध से विनाश या संयम से विजय: जानिए क्रोध को नियंत्रित करने का गीता रहस्य",
-        "category": "जीवन प्रबंधन",
-        "meta_desc": "क्रोध में लिया गया निर्णय हमेशा पछतावा देता है। जानिए भगवान श्री कृष्ण ने अर्जुन को क्रोध पर विजय पाने का क्या गुप्त मार्ग बताया।",
-        "keywords": "क्रोध नियंत्रण गीता, anger management krishna, gita shlok krodh, शांति और संयम",
-        "hook": "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः — क्रोध से सम्मोहन और स्मृति का नाश होता है।",
-        "theme_outline": "क्रोध की उत्पत्ति, इसके विनाशकारी परिणाम, और गीता के श्लोकों के आधार पर शांत रहने के 10 व्यावहारिक नियम।"
-    }
-]
 
 def determine_today_topic():
-    now_ist = datetime.now(_IST)
-    date_str = now_ist.strftime("%d-%m-%Y")
-    month_name = now_ist.strftime("%B")
-    existing_slugs = get_existing_slugs()
+    existing = inventory(ARTICLES_DIR)
+    # A reviewed current-region exact-day calendar entry may support timely topics.
+    # Otherwise the trusted source registry falls back to evergreen Gita themes.
+    calendar = eligible_calendar()
+    prompt = f"""Choose one fresh Hindi devotional/practical-life topic. Prefer a timely festival only if a verified calendar source ID is available; otherwise choose evergreen Gita reflection. Do not supply any date/tithi/timing itself; exact current-region date evidence is inserted by code. No health guarantee. Do not claim live research or fabricate citations, quotes or numbered verses. Existing article slugs: {json.dumps([x[0] for x in existing], ensure_ascii=False)}. Select only source_id from {json.dumps({**{k:v[1] for k,v in REFERENCES.items()},**{k:v["topic_terms"] for k,v in calendar.items()}},ensure_ascii=False)}. Return only JSON with exact keys slug, title, category, meta_desc, keywords, hook, theme_outline, source_id. Slug lower ASCII words separated by hyphens; no dates or duplicate themes. Category must be one of गीता ज्ञान | जीवन प्रबंधन | कर्म योग | भक्ति एवं ध्यान, or महापर्व विशेषांक only for reviewed calendar source. Title 10-140 chars, description 50-200. Metadata plain text with no tags or ASCII quotes/ampersands/control characters. Explain practical reflections, not exact scripture. If no unique topic, return no result."""
+    raw = call_gemini(prompt)
+    clean = re.sub(r"^```json\s*|\s*```$", "", raw.strip())
+    return validate_topic(json.loads(clean), existing, calendar)
 
-    prompt = f"""You are the Chief Spiritual Researcher and Head SEO Strategist for Krishna Vibez (krishnavibez.in).
-Today's Date in India (IST): {date_str} ({month_name}).
-
-Your task: Determine today's single most impactful, trending, and high-search-intent spiritual topic for our website.
-CRITICAL RULES:
-1. Research today's Hindu calendar / Panchang / Tithi / Festival (such as Ekadashi, Purnima, Amavasya, Pradosh, Gita Jayanti, Janmashtami, Shivratri, Navratri, Diwali, Kartik / Margashirsha special, or current auspicious period). If today or this upcoming week has an auspicious tithi or festival, PRIORITIZE it with its Lord Krishna / Bhagavad Gita inner spiritual meaning.
-2. If today is a normal day without a major festival, choose a high-volume, deep-search evergreen Bhagavad Gita life-management theme (e.g. Dealing with Overthinking & Anxiety, Karma Yoga in modern professional career, Anger management, Overcoming fear of failure, True detachment vs love, Why bad things happen to good people).
-3. Plagiarism & Duplicate Ban: The topic must be 100% FRESH and NOT duplicate or overlap with any of these existing slugs:
-{json.dumps(existing_slugs[-20:], ensure_ascii=False)}
-
-Output STRICTLY a JSON object with this exact structure and nothing else:
-{{
-  "slug": "url-friendly-lowercase-slug-without-html",
-  "title": "Hindi Title between 60 to 90 characters (compelling, click-worthy, Google Discover optimized)",
-  "category": "One of: महापर्व विशेषांक | गीता ज्ञान | जीवन प्रबंधन | कर्म योग | भक्ति एवं ध्यान",
-  "meta_desc": "Engaging Hindi summary between 140 to 160 characters for Google meta description",
-  "keywords": "8 to 10 high-intent keywords separated by commas in Hindi and English",
-  "hook": "A 2-line poetic or thought-provoking introductory hook quote",
-  "theme_outline": "A short summary of the core thesis and practical lessons covered"
-}}
-"""
-    try:
-        raw = call_gemini(prompt)
-        clean_json = re.sub(r"^```json\s*", "", raw.strip(), flags=re.MULTILINE)
-        clean_json = re.sub(r"\s*```$", "", clean_json.strip(), flags=re.MULTILINE)
-        data = json.loads(clean_json)
-        data["slug"] = re.sub(r"[^a-z0-9\-]", "-", data["slug"].lower()).strip("-")
-        return data
-    except Exception as e:
-        print(f"   [Topic Warning] Dynamic topic research encountered error: {e}. Selecting fresh topic from emergency pool...")
-        for fallback in EMERGENCY_FALLBACK_TOPICS:
-            if fallback["slug"] not in existing_slugs:
-                return fallback
-        # If all fallback slugs were used, generate unique slug with date suffix
-        f = dict(EMERGENCY_FALLBACK_TOPICS[0])
-        f["slug"] = f"{f['slug']}-{now_ist.strftime('%d%m%Y')}"
-        return f
 
 def generate_full_article_content(topic_meta):
-    prompt = f"""You are a master Vedic scholar, philosopher, and senior editor for Krishna Vibez.
-Write a comprehensive, 2200 to 2500+ word, 100% original, deeply insightful pillar article in pure Hindi on the topic:
-TITLE: {topic_meta['title']}
-CATEGORY: {topic_meta['category']}
-THEME: {topic_meta['theme_outline']}
-
-MANDATORY EDITORIAL STANDARDS:
-1. ZERO Plagiarism: Do not copy or paraphrase generic articles. Write with profound emotional depth, authentic spiritual authority, and practical real-world psychological application.
-2. Structure:
-   - Compelling Introduction: Set the emotional and philosophical stage (Why this matters to modern human life).
-   - Chapter 1: The Spiritual & Scriptural Context (Reference to Bhagavad Gita / Shrimad Bhagavatam / Vedic wisdom with authentic Sanskrit shlok and word-by-word meaning).
-   - Chapter 2: The Core Psychological Breakdown (How human mind, ego, desires, or doubts operate).
-   - Chapter 3: Practical Modern Application (How to apply this in career, family, daily stress, relationships, and modern challenges).
-   - Chapter 4: Common Misconceptions & The True Sanatan Truth.
-   - Chapter 5: 10 Golden Life Sutras (Numbered 1 to 10, bold titles with actionable 2-line takeaways).
-   - Chapter 6: Frequently Asked Questions (5 detailed, highly realistic questions people ask on Google with authentic answers).
-   - Chapter 7: Conclusion & Mahamantra Meditation guidance.
-
-OUTPUT FORMAT:
-Generate ONLY the semantic HTML body content (do NOT include <html> or <body> tags, only the article inner HTML starting from <section class="article-content">).
-Use proper tags:
-- <h2> for main section headers
-- <h3> for sub-headings
-- <p> for detailed paragraphs (at least 3-4 rich paragraphs per section)
-- <blockquote> for Sanskrit shlokas and their translation
-- <ol> and <li> for the 10 Golden Sutras
-- <div class="faq-item"><h3>Q...</h3><p>A...</p></div> for the 5 FAQs
-- <div class="article-callout"> for key insights
-"""
+    calendar=eligible_calendar()
+    evidence=calendar.get(topic_meta["source_id"])
+    if topic_meta["source_id"] not in REFERENCES and not evidence: raise ValueError("Calendar evidence expired or unavailable")
+    theme=evidence["topic_terms"] if evidence else REFERENCES[topic_meta["source_id"]][1]
+    prompt = f"""Write a useful, original Hindi devotional/practical-life article (at least 650 meaningful words, target 1200-2000 only if warranted) on {topic_meta['title']}. Reference theme: {theme}. A timely festival topic is permitted only for these reviewed theme terms; no date/tithi timing assertions, as exact date and regional source are inserted by code. This is a reflective interpretation, not literal scripture translation or medical advice. Do not quote scripture, invent citations, cite numbered verses, dates, calendars, festivals, timings, or claim cures/guarantees. Source link is added by code; do not add any URLs or links. Output only balanced HTML fragment, one section class=article-content, h2/h3/p/strong/em/ol/ul/li/div/span/br/hr allowed. No scripts, style, event attributes, images, iframe, SVG, blockquote, comments, extra documents, or anchor tags; class only article-content, faq-item, article-callout. At least 3 substantive h2 and 8 paragraphs; avoid repetitive filler. When using section numbering, label it as article sections, not scripture chapters. Include useful examples and practical reflection."""
     content_html = call_gemini(prompt)
-    content_html = re.sub(r"^```html\s*", "", content_html.strip(), flags=re.MULTILINE)
-    content_html = re.sub(r"\s*```$", "", content_html.strip(), flags=re.MULTILINE)
+    content_html = re.sub(r"^```html\s*|\s*```$", "", content_html.strip())
+    validate_fragment(content_html,evidence=evidence)
     content_html = add_toc_anchor_ids(content_html)
     content_html = add_affiliate_links(content_html)
-    return content_html
+    content_html += calendar_reference(evidence) if evidence else reviewed_reference(topic_meta['source_id'])
+    return validate_fragment(content_html, final=True,evidence=evidence)
 
 TOC_ANCHOR_BY_CHAPTER = {1: "context", 2: "psychology", 3: "practical", 5: "sutras", 6: "faq", 7: "conclusion"}
 
@@ -812,7 +714,7 @@ def build_complete_article_page(topic_meta, content_html):
         page_html = page_html.replace("<head>", "<head>" + ezoic_head, 1)
     return page_html, hero_img
 
-def update_articles_index(topic_meta, hero_img):
+def update_articles_index(topic_meta, hero_img, listing_pages=None):
     slug = topic_meta["slug"]
     title = topic_meta["title"]
     category = topic_meta["category"]
@@ -843,7 +745,7 @@ def update_articles_index(topic_meta, hero_img):
         r'<main[^>]*class="[^"]*articles-grid[^"]*"[^>]*>|<div[^>]*class="articles-grid"[^>]*>',
         re.IGNORECASE,
     )
-    for page_file in LISTING_PAGES:
+    for page_file in (LISTING_PAGES if listing_pages is None else listing_pages):
         if not os.path.exists(page_file):
             continue
         with open(page_file, "r", encoding="utf-8") as f:
@@ -858,8 +760,9 @@ def update_articles_index(topic_meta, hero_img):
             f.write(html)
         print(f"✅ Updated {os.path.basename(page_file)} with new top featured article card.")
 
-def update_sitemap(slug):
-    if not os.path.exists(SITEMAP_FILE):
+def update_sitemap(slug, sitemap_file=None):
+    sitemap_file = SITEMAP_FILE if sitemap_file is None else sitemap_file
+    if not os.path.exists(sitemap_file):
         return
     today_str = datetime.now(_IST).strftime("%Y-%m-%d")
     new_entry = f"""  <url>
@@ -869,16 +772,17 @@ def update_sitemap(slug):
     <priority>0.9</priority>
   </url>
 """
-    with open(SITEMAP_FILE, "r", encoding="utf-8") as f:
+    with open(sitemap_file, "r", encoding="utf-8") as f:
         xml = f.read()
     if f"/articles/{slug}" not in xml:
         xml = xml.replace('</urlset>', new_entry + '</urlset>')
-        with open(SITEMAP_FILE, "w", encoding="utf-8") as f:
+        with open(sitemap_file, "w", encoding="utf-8") as f:
             f.write(xml)
         print("✅ Updated articles-sitemap.xml.")
 
-def update_rss(topic_meta, hero_img):
-    if not os.path.exists(RSS_FILE):
+def update_rss(topic_meta, hero_img, rss_file=None):
+    rss_file = RSS_FILE if rss_file is None else rss_file
+    if not os.path.exists(rss_file):
         return
     slug = topic_meta["slug"]
     title = topic_meta["title"]
@@ -899,7 +803,7 @@ def update_rss(topic_meta, hero_img):
       <media:content url="{hero_img}" medium="image" width="1200" height="675" />
     </item>
 """
-    with open(RSS_FILE, "r", encoding="utf-8") as f:
+    with open(rss_file, "r", encoding="utf-8") as f:
         xml = f.read()
     if article_url not in xml:
         # Prepend to channel after <atom:link ... />
@@ -908,55 +812,34 @@ def update_rss(topic_meta, hero_img):
             xml = xml[:match.end()] + "\n" + item_xml + xml[match.end():]
         else:
             xml = xml.replace('</channel>', item_xml + '</channel>')
-        with open(RSS_FILE, "w", encoding="utf-8") as f:
+        with open(rss_file, "w", encoding="utf-8") as f:
             f.write(xml)
         print("✅ Updated rss.xml for Google Discover.")
 
-def ping_search_engines(article_url):
-    """
-    Submits new article to IndexNow (Bing, Yandex, Seznam, Naver) and WebSub
-    for instant search engine indexing.
-    """
-    print("\n🌐 Step 4.5: Submitting article to IndexNow & Search Engine Instant Indexing...")
-    # 1. IndexNow Submission
-    try:
-        indexnow_payload = {
-            "host": "krishnavibez.in",
-            "key": "c8d1979b9a674e2d83b0f51276a71e3d",
-            "keyLocation": "https://krishnavibez.in/c8d1979b9a674e2d83b0f51276a71e3d.txt",
-            "urlList": [
-                "https://krishnavibez.in/",
-                "https://krishnavibez.in/articles",
-                article_url
-            ]
-        }
-        res = requests.post(
-            "https://api.indexnow.org/indexnow",
-            json=indexnow_payload,
-            headers={
-                "Content-Type": "application/json; charset=utf-8",
-                "User-Agent": "Mozilla/5.0 (compatible; IndexNowClient/1.0; +https://www.indexnow.org)"
-            },
-            timeout=10
-        )
-        print(f"   ✅ IndexNow instant indexing ping: HTTP {res.status_code}")
-    except Exception as e:
-        print(f"   [Notice] IndexNow ping: {e}")
+def verify_pending_live():
+    """Read-only exact live proof before any discovery or Facebook post."""
+    pending = json.loads((Path(REPO_ROOT)/"pending_fb_post.json").read_text(encoding="utf-8"))
+    slug = pending["topic_meta"]["slug"]
+    url = f"https://krishnavibez.in/articles/{slug}"
+    verify_page((Path(ARTICLES_DIR)/f"{slug}.html").read_text(encoding="utf-8"),slug,pending["publish_proof"])
+    response = requests.get(url, timeout=20, allow_redirects=False, headers={"Cache-Control":"no-cache"})
+    if response.status_code != 200 or response.url != url: raise RuntimeError("Live canonical article not HTTP 200; no discovery or social posts")
+    verify_page(response.text,slug,pending["publish_proof"])
+    print("PASS: live exact canonical article and publish proof.")
+    return pending, url
 
-    # 2. WebSub (PubSubHubbub) Submission
-    try:
-        websub_res = requests.post(
-            "https://pubsubhubbub.appspot.com/publish",
-            data={
-                "hub.mode": "publish",
-                "hub.url": "https://krishnavibez.in/rss.xml"
-            },
-            headers={"User-Agent": "KrishnaVibez-Publisher/1.0"},
-            timeout=10
-        )
-        print(f"   ✅ WebSub (PubSubHubbub) ping: HTTP {websub_res.status_code}")
-    except Exception as e:
-        print(f"   [Notice] WebSub ping: {e}")
+
+def verify_and_notify_pending():
+    """After exact committed deployment only. No redirect, no proof mismatch."""
+    pending, url = verify_pending_live()
+    payload={"host":"krishnavibez.in","key":"c8d1979b9a674e2d83b0f51276a71e3d","keyLocation":"https://krishnavibez.in/c8d1979b9a674e2d83b0f51276a71e3d.txt","urlList":["https://krishnavibez.in/","https://krishnavibez.in/articles",url]}
+    indexnow = requests.post("https://api.indexnow.org/indexnow",json=payload,timeout=10)
+    if indexnow.status_code not in (200,202):raise RuntimeError(f"IndexNow returned HTTP {indexnow.status_code}; no retry")
+    print(f"IndexNow accepted HTTP {indexnow.status_code}; not proof of indexing")
+    hub=requests.post("https://pubsubhubbub.appspot.com/publish",data={"hub.mode":"publish","hub.url":"https://krishnavibez.in/rss.xml"},timeout=10)
+    if not 200<=hub.status_code<300:raise RuntimeError(f"WebSub returned HTTP {hub.status_code}; no retry")
+    print("WebSub accepted; regular articles use sitemap/Search Console, not Google Indexing API.")
+
 
 def post_to_facebook(topic_meta, hero_img):
     slug = topic_meta["slug"]
@@ -1020,65 +903,37 @@ def post_to_facebook(topic_meta, hero_img):
         return False, str(e)
 
 def run_pipeline():
-    print("=" * 70)
-    print("🚀 STARTING DAILY TRENDING ARTICLE GENERATOR & PUBLISHER (7:00 AM IST)")
-    print("=" * 70)
-
-    # 1. Determine Topic
-    print("\n🔍 Step 1: Researching today's top trending/timely spiritual topic...")
-    topic_meta = determine_today_topic()
-    print(f"   Selected Topic: {topic_meta['title']}")
-    print(f"   Category: {topic_meta['category']}")
-    print(f"   Slug: {topic_meta['slug']}")
-
-    # 2. Write Article
-    print("\n✍️ Step 2: Generating 2200-2500+ words 100% original high-SEO content...")
-    content_html = generate_full_article_content(topic_meta)
-    print(f"   Generated {len(content_html)} characters of structured semantic HTML.")
-
-    # 3. Assemble Complete Webpage
-    print("\n🎨 Step 3: Assembling full HTML with Schema.org & Discover optimizations...")
-    page_html, hero_img = build_complete_article_page(topic_meta, content_html)
-    article_dest = os.path.join(ARTICLES_DIR, f"{topic_meta['slug']}.html")
-    with open(article_dest, "w", encoding="utf-8") as f:
-        f.write(page_html)
-    print(f"   Saved article to: {article_dest}")
-
-    # Mirror to local directory if exists
-    mirror_dir = r"E:\Paresh\Auto Post\Krishna Vibez\public\articles"
-    if os.path.exists(mirror_dir):
-        try:
-            with open(os.path.join(mirror_dir, f"{topic_meta['slug']}.html"), "w", encoding="utf-8") as mf:
-                mf.write(page_html)
-            print(f"   Mirrored to Krishna Vibez public articles folder.")
-        except Exception as e:
-            print(f"   Notice mirroring: {e}")
-
-    # 4. Update Site Indexes & Feeds
-    print("\n📡 Step 4: Updating index.html + articles.html, articles-sitemap.xml & rss.xml...")
-    update_articles_index(topic_meta, hero_img)
-    update_sitemap(topic_meta["slug"])
-    update_rss(topic_meta, hero_img)
-    ping_search_engines(f"https://krishnavibez.in/articles/{topic_meta['slug']}")
-
-    # 5. Post to Facebook (may be deferred until after Firebase deploy to avoid 404 link previews)
-    skip_fb = os.environ.get("SKIP_FB_POST", "").strip().lower() in ("1", "true", "yes")
-    if skip_fb:
-        print("\n📝 Step 5: Deferring Facebook post until after Firebase deploy (SKIP_FB_POST set)...")
-        pending_path = os.path.join(REPO_ROOT, "pending_fb_post.json")
-        with open(pending_path, "w", encoding="utf-8") as pf:
-            json.dump({"topic_meta": topic_meta, "hero_img": hero_img}, pf, ensure_ascii=False, indent=2)
-        print(f"   Saved pending post metadata to: {pending_path}")
-    else:
-        print("\n📱 Step 5: Publishing rich clickable link to Krishna Vibez Facebook Page...")
-        fb_success, fb_res = post_to_facebook(topic_meta, hero_img)
-
-    print("\n" + "=" * 70)
-    print("🎉 DAILY ARTICLE ENGINE RUN COMPLETED SUCCESSFULLY!")
-    print(f"   Live URL: https://krishnavibez.in/articles/{topic_meta['slug']}")
-    print("=" * 70)
+    """Prepare future article and all discovery files locally; no publishing calls."""
+    pending_path=Path(REPO_ROOT)/"pending_fb_post.json"
+    if pending_path.exists():raise RuntimeError("Previous deferred article still pending; do not overwrite or double-post")
+    topic_meta=determine_today_topic()
+    slug=topic_meta["slug"]
+    target=Path(ARTICLES_DIR)/f"{slug}.html"
+    if target.exists():raise RuntimeError("Refusing to overwrite any existing article")
+    content_html=generate_full_article_content(topic_meta)
+    page,hero=build_complete_article_page(topic_meta,content_html)
+    page,proof=stamp_page(page,slug)
+    sources={"index.html":Path(HOMEPAGE_FILE),"articles.html":Path(ARTICLES_INDEX_FILE),"articles-sitemap.xml":Path(SITEMAP_FILE),"rss.xml":Path(RSS_FILE)}
+    originals={name:p.read_bytes() for name,p in sources.items()}
+    with tempfile.TemporaryDirectory(prefix="kv-article-review-") as temp:
+        temp=Path(temp)
+        for name,b in originals.items():(temp/name).write_bytes(b)
+        update_articles_index(topic_meta,hero,[str(temp/"index.html"),str(temp/"articles.html")])
+        update_sitemap(slug,str(temp/"articles-sitemap.xml"))
+        update_rss(topic_meta,hero,str(temp/"rss.xml"))
+        staged={name:(temp/name).read_bytes() for name in sources}
+        validate_feeds(slug,{k:v.decode('utf-8') for k,v in originals.items()},{k:v.decode('utf-8') for k,v in staged.items()})
+        # Validate against the actual latest article inventory again before writes.
+        validate_topic(topic_meta,inventory(ARTICLES_DIR))
+        payload=json.dumps({"topic_meta":topic_meta,"hero_img":hero,"publish_proof":proof},ensure_ascii=False,indent=2).encode()
+        publish_files({target:page.encode('utf-8'),pending_path:payload},{p:(originals[name],staged[name]) for name,p in sources.items()})
+    print(f"Prepared validated article {slug}; commit/deploy/index occur only in checked workflow.")
     return True
 
 if __name__ == "__main__":
-    success = run_pipeline()
-    sys.exit(0 if success else 1)
+    if len(sys.argv)==2 and sys.argv[1]=="--verify-live-and-notify":
+        verify_and_notify_pending()
+    elif len(sys.argv)==1:
+        sys.exit(0 if run_pipeline() else 1)
+    else:
+        raise SystemExit("Usage: daily_trending_article_engine.py [--verify-live-and-notify]")

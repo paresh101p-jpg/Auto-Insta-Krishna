@@ -1,0 +1,163 @@
+name: Publish reviewed KrishnaVibez mobile article (one release)
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_pr:
+        description: 'Reviewed mobile candidate draft PR number'
+        required: true
+        type: string
+      head_sha:
+        description: 'Exact reviewed candidate PR head SHA'
+        required: true
+        type: string
+      base_sha:
+        description: 'Exact current master / approved artifact base SHA'
+        required: true
+        type: string
+      validation_run:
+        description: 'Successful mobile candidate offline run ID'
+        required: true
+        type: string
+      confirmation:
+        description: 'Type PUBLISH REVIEWED ARTICLE to approve one live deployment'
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+concurrency:
+  group: kv-root-hosting-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'paresh101p-jpg/Auto-Insta-Krishna' && github.ref == 'refs/heads/master' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      BASE_SHA: ${{ inputs.base_sha }}
+      HEAD_SHA: ${{ inputs.head_sha }}
+      PR_NUMBER: ${{ inputs.candidate_pr }}
+      VALIDATION_RUN: ${{ inputs.validation_run }}
+    steps:
+      - name: Require explicit owner release and exact identifiers
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRMATION" = 'PUBLISH REVIEWED ARTICLE'
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]{0,8}$ && "$VALIDATION_RUN" =~ ^[1-9][0-9]{0,15}$ ]]
+          test "$GITHUB_SHA" = "$BASE_SHA"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.base_sha }}
+          persist-credentials: true
+          path: trusted
+      - name: Authenticate reviewed PR and its successful real package CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C trusted rev-parse HEAD)" = "$BASE_SHA"
+          test "$(git -C trusted ls-remote origin refs/heads/master | cut -f1)" = "$BASE_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" > "$RUNNER_TEMP/kv-pr.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VALIDATION_RUN" > "$RUNNER_TEMP/kv-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VALIDATION_RUN/jobs" > "$RUNNER_TEMP/kv-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VALIDATION_RUN/artifacts" > "$RUNNER_TEMP/kv-artifacts.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path(os.environ['RUNNER_TEMP'])
+          pr=json.loads((d/'kv-pr.json').read_text())
+          run=json.loads((d/'kv-run.json').read_text())
+          jobs=json.loads((d/'kv-jobs.json').read_text())['jobs']
+          arts=json.loads((d/'kv-artifacts.json').read_text())['artifacts']
+          repo=os.environ['GITHUB_REPOSITORY'];base=os.environ['BASE_SHA'];head=os.environ['HEAD_SHA']
+          assert pr['number']==int(os.environ['PR_NUMBER']) and pr['state']=='open' and pr['draft'] and not pr['merged']
+          assert pr['base']['ref']=='master' and pr['base']['sha']==base and pr['head']['sha']==head
+          assert pr['head']['repo']['full_name']==repo and pr['base']['repo']['full_name']==repo
+          assert run['id']==int(os.environ['VALIDATION_RUN']) and run['head_sha']==head and run['event']=='pull_request'
+          assert run['path']=='.github/workflows/website-mobile-article-offline.yml' and run['conclusion']=='success'
+          assert run['head_repository']['full_name']==repo
+          assert any(x['number']==pr['number'] for x in run['pull_requests'])
+          steps={x['name']:x['conclusion'] for job in jobs for x in job['steps']}
+          assert steps.get('Verify package-only scope and current master')=='success'
+          assert steps.get('Preserve candidate artifact for independent review (no deployment)')=='success'
+          match=[x for x in arts if x['name']=='kv-mobile-candidate' and not x['expired'] and 0<x['size_in_bytes']<64_000_000]
+          assert len(match)==1
+          (d/'kv-artifact-id').write_text(str(match[0]['id']))
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$(cat "$RUNNER_TEMP/kv-artifact-id")/zip" > "$RUNNER_TEMP/kv-candidate.zip"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.head_sha }}
+          persist-credentials: false
+          path: incoming
+      - name: Trusted offline artifact and exact package validation
+        run: |
+          set -euo pipefail
+          test "$(git -C incoming rev-parse HEAD)" = "$HEAD_SHA"
+          python3 -m pip install --disable-pip-version-check 'Pillow==13.0.0'
+          python3 trusted/mobile_article_package.py check-scope --base trusted --incoming incoming
+          (cd trusted && KV_FIXTURE_ROOT="$PWD" python3 -m unittest -v test_mobile_article_candidate test_mobile_article_package test_mobile_article_release)
+          python3 trusted/mobile_article_release.py verify --archive "$RUNNER_TEMP/kv-candidate.zip" --package incoming/.kv-mobile-input --repo trusted --base "$BASE_SHA" --out "$RUNNER_TEMP/kv-approved"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Require existing Hosting credential (no deployment)
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          set -euo pipefail
+          set +x
+          test -n "$FIREBASE_TOKEN"
+      - name: Prepare exact root Hosting CLI without credentials
+        run: |
+          set -euo pipefail
+          python3 trusted/root_hosting_guard.py --repo trusted
+          rm trusted/website/.kv-root-hosting.json
+          npm install --prefix "$RUNNER_TEMP/kv-firebase-cli" --no-save --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
+          test "$("$RUNNER_TEMP/kv-firebase-cli/node_modules/.bin/firebase" --version)" = 16.0.1
+      - name: Promote exactly nine approved files and commit once
+        id: commit
+        run: |
+          set -euo pipefail
+          test "$(git -C trusted rev-parse HEAD)" = "$BASE_SHA"
+          test "$(git -C trusted ls-remote origin refs/heads/master | cut -f1)" = "$BASE_SHA"
+          test -z "$(git -C trusted status --porcelain)"
+          python3 trusted/mobile_article_release.py apply --staged "$RUNNER_TEMP/kv-approved" --repo trusted > "$RUNNER_TEMP/kv-expected-files"
+          while IFS= read -r path; do git -C trusted add -- "$path"; done < "$RUNNER_TEMP/kv-expected-files"
+          git -C trusted diff --cached --name-only | sort > "$RUNNER_TEMP/kv-added-files"
+          diff -u "$RUNNER_TEMP/kv-expected-files" "$RUNNER_TEMP/kv-added-files"
+          git -C trusted diff --cached --check
+          git -C trusted config user.name 'KrishnaVibez approved article release'
+          git -C trusted config user.email 'action@github.com'
+          git -C trusted commit -m 'feat(article): promote reviewed mobile package [skip ci]'
+          test -z "$(git -C trusted status --porcelain)"
+          git -C trusted push origin HEAD:master
+          sha=$(git -C trusted rev-parse HEAD)
+          test "$sha" = "$(git -C trusted ls-remote origin refs/heads/master | cut -f1)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Deploy exact committed Firebase root Hosting once
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          EXPECTED_SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          set -euo pipefail
+          set +x
+          test -n "$FIREBASE_TOKEN"
+          test "$EXPECTED_SHA" = "$(git -C trusted rev-parse HEAD)"
+          test "$EXPECTED_SHA" = "$(git -C trusted ls-remote origin refs/heads/master | cut -f1)"
+          test -z "$(git -C trusted status --porcelain)"
+          python3 trusted/root_hosting_guard.py --repo trusted
+          (cd trusted/website && "$RUNNER_TEMP/kv-firebase-cli/node_modules/.bin/firebase" deploy --project krishna-vibez --only hosting --config .kv-root-hosting.json --token "$FIREBASE_TOKEN" --non-interactive)
+          rm trusted/website/.kv-root-hosting.json
+      - name: Read-only canonical page and four exact live JPEG proofs
+        env:
+          EXPECTED_SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_SHA" = "$(git -C trusted ls-remote origin refs/heads/master | cut -f1)"
+          python3 trusted/root_hosting_guard.py --repo trusted --manifest "$RUNNER_TEMP/kv-approved/candidate-manifest.json"

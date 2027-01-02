@@ -90,6 +90,8 @@ def main():
         tpl, count=1, flags=re.S,
     )
 
+    # Nested article routes require root-relative brand assets.
+    tpl = tpl.replace('src="assets/logo.png"', 'src="/assets/logo.png"').replace('src="assets/logo-80.png"', 'src="/assets/logo-80.png"')
     out_path = os.path.join(ARTICLES_DIR, f"{slug}.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(tpl)

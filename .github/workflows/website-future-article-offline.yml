@@ -1,0 +1,27 @@
+name: KrishnaVibez future article safety tests (offline)
+on:
+  pull_request:
+    paths:
+      - 'future_article_guard.py'
+      - 'test_future_article_guard.py'
+      - 'daily_trending_article_engine.py'
+      - 'post_pending_article_fb.py'
+      - 'website/build_article.py'
+      - 'website/public/articles/kharmas-me-na-kare-ye-5-kaam-shri-krishna-niyam.html'
+      - 'website/scripts/submit_google_indexing.py'
+      - '.github/workflows/daily_trending_article.yml'
+      - '.github/workflows/website-future-article-offline.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run isolated fake-model and fake-HTTP safety fixtures
+        run: python3 -m unittest -v test_future_article_guard

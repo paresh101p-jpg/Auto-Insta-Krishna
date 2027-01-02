@@ -1,0 +1,42 @@
+name: KrishnaVibez integrated release safety (offline)
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.agents/skills/krishna-article/SKILL.md'
+      - '.github/workflows/*article*.yml'
+      - '.github/workflows/deploy-website.yml'
+      - '.github/workflows/schedule.yml'
+      - '.github/workflows/krishnavibez-release-safety-offline.yml'
+      - 'mobile_article*.py'
+      - 'test_mobile_article*.py'
+      - 'root_hosting_guard.py'
+      - 'future_article_guard.py'
+      - 'test_future_article_guard.py'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    if: github.head_ref == 'dot/krishnavibez-combined-skill-integration-test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install pinned decoder
+        run: python3 -m pip install --disable-pip-version-check 'Pillow==13.0.0'
+      - name: Synthetic integrated package, article, artifact, host and release guards
+        env:
+          KV_FIXTURE_ROOT: ${{ github.workspace }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest -v test_future_article_guard test_mobile_article_candidate test_mobile_article_package test_mobile_article_release
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify exact official Firebase CLI on the runner without credentials
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/kv-firebase-cli" --no-save --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
+          test "$("$RUNNER_TEMP/kv-firebase-cli/node_modules/.bin/firebase" --version)" = 16.0.1

@@ -1,145 +1,60 @@
 ---
 name: krishna-article
-description: End-to-end autonomous Hindi spiritual article publishing & Google Flow 4-image generation workflow for krishnavibez.in. Use ONLY when the user runs /krishna or asks to publish a spiritual article.
+description: Prepare verified Hindi spiritual articles for krishnavibez.in, with exactly four Google Flow images per article and review-gated GitHub publishing. Use only when the user runs /krishna or requests a spiritual article.
 ---
 
-# Krishna Article & Google Flow Workflow
+# Krishna article: phone-safe, reviewed publishing
 
-0. **GitHub + Firebase Source-of-Truth Check First (Hard Rule — phone/local purana ho sakta hai)**: Kabhi bhi stale local/phone copy par bharosa na karein. Sabse pehle repo sync karein: `cd ~/projects/Auto-Insta-Krishna && git fetch origin && git pull --rebase --autostash origin master` (GitHub `origin/master` = code source of truth). Phir Firebase target confirm karein (`cat website/.firebaserc` + `website/firebase.json` + `firebase use` → project `krishna-vibez`) aur live Firebase par koi naya change ho to use local me sync karein (Step 5) — live GitHub/Firebase me jo naya ho, wahi maanna hai.
-1. **Exclude Already Published Topics (0 tokens)**: Run `python3 website/list_published.py` first instead of reading HTML/sitemap files. Never include already-published topics.
-2. **Multi-Article Selection**: Use `ask_question` (`is_multi_select: true`) to show top 10 new trending Hindi spiritual topics.
-3. **Read Article & Extract Hook**: Extract a 2-4 word Hindi Devanagari curiosity hook for the YouTube-style thumbnail.
-4. **Google Flow 4-Image Batch (DeepX-first, self-healing — works on current Flow UI)**:
+## Hard rules
 
-   **Preflight (must pass before generating):**
-   - **Browser health check first (30 s budget, never skip):** open `about:blank` in the AntiGem browser (`browser_open_url`). It MUST finish loading in under 15 s. If `about:blank` itself does not load (tab stuck at ~10%, `browser_eval_js` times out, screenshot times out), the WebView process is hung — **stop immediately and tell the user to close the browser / restart AntiGem**, then continue after they do. Do NOT retry the MCP tools or reload Flow repeatedly: that wastes 10–15 minutes and never fixes a hung WebView. Confirm with curl that the network itself is fine (`curl -s -o /dev/null -w "%{http_code}" https://flow.google.com/`) so the message says browser hang, not internet.
-   - Run `flow_status` / `deepx_status`. If `logged_in` is false, ask the user to sign in once, then re-check. If `deepx_*` errors with "message port closed" while `about:blank` loads fine, close the Flow tab, reopen `https://flow.google.com/`, retry once. These are the only allowed manual stops.
-   - **Timing budget:** 4 images normally take ~2–4 minutes total. If generation has not visibly started within 3 minutes, switch to the fallback layer immediately — do not wait silently.
-   - Quota: user has **1000 images/day**; a 4-image run is ~0.4%. Failure risk from quota is negligible.
+- GitHub `paresh101p-jpg/Auto-Insta-Krishna`, default branch `master`, is the only source of truth. Website: `https://krishnavibez.in/`. Firebase project and root Hosting site: `krishna-vibez`. Do not trust a stale phone copy, a cached website response, or a mismatching Hosting alias.
+- Work exclusively in a new isolated Git worktree/checkout at the fetched exact master SHA. Never autostash or rebase an unrelated user's working tree. If live website and Git disagree, stop and report the discrepancy; never copy live HTML into source files.
+- Prepare only the selected articles; existing article HTML, images, links, canonical URLs, titles, UI, theme, CSS, navigation, footer, and ad/consent configuration must remain unchanged. No Ezoic activation, no new ad scripts, no ads.txt changes, no paid services.
+- This Skill prepares content and a draft PR. It must never push master or main, merge, deploy Firebase, manually call indexing endpoints, or run live release workflows from the phone. The current master push runs automatic hosting and direct Firebase deploy would duplicate it. Only an independently reviewed release workflow may publish after explicit owner approval and verified exact SHA.
+- This candidate requires the hardened mobile article gate before implementation. The existing helper scripts do not provide complete security, duplicate, asset, or atomic-write checks; do not use them to publish without the gate.
 
-   **Prompts (always exactly 4):**
-   - 1 YouTube-style viral hook thumbnail (bold 3D Hindi hook text directly in the Flow prompt, no post-processing overlay).
-   - 3 distinct article images (Wide Establishing, Close-up/Emotion, Conceptual/Symbolic).
-   - Keep each prompt concise (avoid aspect-ratio words inside the prompt text; aspect is set separately).
+## 1. Preflight and choose
 
-   **Primary attempt — `flow_generate_image` / `deepx_batch_generate` (mode textToImage, aspect 16:9, concurrent 4):**
-   - Call with `project_id` (fresh project via `flow_create_project`), `aspect_ratio: "16:9"`, `concurrent_prompts: 4`, `auto_download: true`, `max_retries: 2`, `wait_for_completion: true`, `wait_seconds: 45`.
-   - Poll `flow_get_job` (`job_id`, `wait_seconds: 45`) until `status == "done"` and all 4 child scenes are `completed`.
-   - Collect `media_id`s → `flow_get_media` (download=true) to get local paths.
-   - If this returns **fewer than 4 images** OR errors with `Flow has no setting` / `has no setting` / `aspect ratio` → **immediately go to Fallback Layer** (do not retry the same failing call more than once).
+1. Confirm repository, fetch `origin/master`, record its full SHA, inspect `website/.firebaserc` and `website/firebase.json` read-only. The existing alias mapping must not be mistaken for the verified root Hosting site. If the source or required safe tooling is unavailable, report and do not proceed to release.
+2. List existing articles using `python3 website/list_published.py`, then check normalized existing titles, slugs, listing links, sitemap and RSS; the script only lists slugs and cannot alone prove topics are distinct. Include other selected/reserved topics. No year in evergreen URL; no date suffix collision workaround.
+3. Present up to 10 genuinely new relevant Hindi spiritual topic candidates and allow the user to select multiple. Use the existing multi-select picker where available. State clearly if more than one article is chosen: exactly four Flow images per article, plan and quota shown before generation.
+4. Write natural, original Hindi in a useful, specific devotional voice without copied prose, invented shlokas, medical promises, sensational guarantees or fabricated sources. Verify scripture references in an authoritative source; record provenance. For tithi/festival/date claims verify current year, region, date and authority (multiple sources if conflicting). Otherwise choose an evergreen topic without date claims. Generate a short 2–4 word Hindi hook from the article; do not claim an unverified event.
 
-   **Fallback Layer — direct browser prompt + Generate click (works when settings step is broken):**
-   1. Ensure Flow tab is open on the project (`https://flow.google.com/project/<id>`), desktop view.
-   2. **Set `x1` (1 image per prompt) in Flow settings / Agent settings BEFORE submitting** so 4 prompts generate exactly 4 images (never 8).
-   3. Paste all 4 prompts together or one at a time, and click the `Start generation` button (`button[aria-label='Start generation']`) via `browser_computer` `left_click`.
-   4. Wait ~25–35 s without cancelling or overwriting the prompt box; verify which image is the YouTube-style Hindi hook thumbnail before saving as `<slug>-hero.jpg` (Flow renders newest images first in the DOM).
+## 2. Exactly four Google Flow images per selected article
 
-   **Acceptance gate (all 4 must be true, else retry — never publish partial):**
-   1. 4 distinct image files downloaded (no duplicates, no placeholders).
-   2. Each opens with PIL, 16:9 landscape (~1376x768), non-trivial size (>50 KB).
-   3. `save_flow_images.py` wrote `<slug>-hero.jpg` + `-1/-2/-3.jpg` as 1200x675 progressive JPEG, `chmod 644`.
-   4. `verify_article_assets.py <slug>` prints `OK:`.
+- Use the user's existing Google Flow account only. Do not substitute providers, buy credits, upload private data, or launch images without the agreed count. Check actual available entitlement/credits/quota in the account; no fixed quota assumption. If availability cannot be verified or is insufficient, stop and explain.
+- For the existing AntiGem browser integration, first open `about:blank`; a hung tab/browser must not be retried in a loop. Verify the actual available browser/Flow tools and use the current controls. If sign-in is needed, request a secure once-only owner sign-in. Do not print credentials. A failed/rejected challenge or permission is not an invitation to bypass it.
+- Open a uniquely named, run-owned Flow project. Track exact project ID and four scene IDs in a per-run temporary directory. Set text-to-image, 16:9, one image per prompt (x1), only four distinct slots: 1 hero thumbnail (short legible Hindi hook, no unrelated post-processing), 2 wide scene, 3 close-up/emotion, 4 conceptual/symbolic.
+- Use the available Flow/DeepX integration as primary path. Verify the real x1 setting and current job status before any submission. Do not request auto-retries that can create extra images. Collect each slot's media ID and downloaded file; map by scene identity, not visual DOM order. If primary fails, reconcile existing jobs first. Fall back to the same Flow project/browser UI only for confirmed unsubmitted slots. Do not resubmit an unknown, pending or completed slot. No fifth image or replacement generation unless the user explicitly approves the additional count; if four usable images cannot be obtained, preserve the partial assets and stop.
+- A run succeeds only with exactly four unique source media IDs/files; detect duplicate byte hashes and equivalent decoded image pixels, verify PIL decoding, nontrivial landscape dimensions, and inspect thumbnail hook legibility. Save the four outputs as 1200×675 progressive JPEG quality 88, with exact filenames `<slug>-hero.jpg`, `<slug>-1.jpg`, `<slug>-2.jpg`, `<slug>-3.jpg`. Explicit input paths only, no other session's temp files. Reopen every result to verify format/dimensions and reject corrupted/truncated files or duplicate decoded content.
+- Cleanup only the exact temporary Flow project created and verified as owned by this run, after its four files are preserved; never delete existing projects. If loss of recoverable assets is possible, retain the run-owned project and explain the blocker. Remove only this run's own temporary directory; never use wildcards in shared TMPDIR.
 
-   **Cleanup:** delete the Flow project created for this run and remove temp files, even after a failed attempt (`rm -f "$TMPDIR"/flow_img_* "$TMPDIR"/article_spec*.json`).
-5. **Evergreen URLs & UI Lock**: Never put years (`2024`–`2027`) in URLs/filenames. Never alter existing website UI/CSS.
+## 3. Build one isolated candidate per article
 
----
+The reference chrome is the fetched GitHub, not a live page and not a /post/ layout. Preserve established article family: navbar, articles-hero, article-wrap, badge, title, meta-bar/views badge, hero-img-box, toc-card, article-content, share-bar, back-home, footer, and existing common scripts. One of each intended component. No ambient glow, new CSS, third-party scripts, or changes to shared chrome. Use the source-controlled canonical layout from the existing gita-jayanti article family, after review of inherited ad configuration; do not introduce any Ezoic loaders/callbacks or repeat them in new pages while Ezoic is unapproved.
 
-## MANDATORY: same look as the existing articles
+The new content must have unique title, UTF-8 meta description, current IST publication date, canonical/OG/Twitter/JSON-LD URL and title/description/date/image from the new article (never stale schema copied from the source article). Root-relative logo path. Render untrusted article body from a strict allowlist of safe HTML elements; no script, event handler, javascript/data URL, iframe, inline CSS supplied by model or arbitrary IDs. Allow only approved source URLs, section anchors, and code-generated article images. Generate image markup from the exact filenames, not model-generated paths. All three inline images must be referenced exactly once at real dimensions with alt text and lazy loading; hero eager/fetchpriority high. Do not use remote/catbox article images.
 
-Every new page MUST be pixel-identical in chrome to the current article pages. Do **not** invent markup,
-do **not** use `article_template.html` alone, and do **not** copy a `/post/` style page.
+Mobile only prepares a sealed editorial input. Use the verified same-family reference `website/public/articles/man-bar-bar-bhatke-to-gita-ka-ek-shlok.html` (the former gita-jayanti reference has duplicate nested markup). Do not build on the phone. In GitHub PR CI build in a temporary staging tree, not the shared website/public tree. Validate slug format and path containment; reject pre-existing article or any of its four image filenames. Generate both listing cards, exact sitemap and RSS entries using XML parsing and safe escaping. All four images first; then page and listing/feeds. Verify every staged output before exposing any candidate files; if an error occurs, leave the original source unchanged. Preserve all existing listing links, sitemap/RSS entries and content. The hardened repository gate must enforce these exact rules, not merely a Skill instruction or a magic `OK` string.
 
-**Canonical source of truth** (copy its `<head>` CSS, navbar and footer scripts, then replace only the content):
+## 4. Lightweight phone handoff; heavy quality gate in GitHub
 
-```
-website/public/articles/gita-jayanti-mokshada-ekadashi-bhagavad-gita-sar.html
-# or any page from the "hero-img-box" family, e.g.
-website/public/articles/utpanna-ekadashi-kab-hai-vrat-vidhi-katha.html
-website/public/articles/kal-bhairav-jayanti-puja-vidhi-5-shaktishali-mantra.html
-```
+On the phone only after editorial and Flow checks, save the spec JSON (slug, title, meta_description, editor_verified_sources, sources with claim/url/checked_date, three sections each id/heading/safe html/image_alt, optional badge/read_time/hero_subtitle). Seal the input with `python3 mobile_article_package.py seal --spec <owned-run/spec.json> --files <hero> <1> <2> <3> --base-sha <exact-reviewed-master> --output .kv-mobile-input`. The command only hashes and copies files. Commit exactly six new package files to a unique branch and open a draft PR if owner authorized; no website/public changes, no phone build, no direct deployment. GitHub offline CI verifies package-only diff, current exact master and hashes, runs deterministic preparation and exports a review artifact. This handoff is usable only after the separate guard/workflow is reviewed and installed; until then stop with the sealed package.
 
-Required body order (all of it, exactly once):
+### GitHub quality gate (offline)
 
-```
-nav.navbar                              -> 1
-header.articles-hero (h1 + p)
-div.article-wrap
-  div.article-badge
-  h1.article-title
-  div.meta-bar  (author, date, read time, span#kv-views-count-top badge)
-  div.hero-img-box > img  (the hero, loading="eager" width=1200 height=675)
-  div.toc-card
-  article.article-content > section.article-content ...
-  in-article images (2-3) with inline style="width:100%;height:auto;border-radius:12px"
-  div.share-bar                         -> 1
-  div.back-home
-footer / ezoic tail + article-views.js + mobile-nav.js   (1 each)
-```
+GitHub PR CI runs the hardened mobile gate for the selected slug plus the relevant offline synthetic tests; multiple selected articles are separate sealed packages/PRs to avoid concurrent listing collisions. Do not run the heavy build on the phone. Final verification includes:
 
-Rules:
-- Keep `class="navbar"` exactly once. Never add `ambient-glow` divs to this family (they belong to the old `/post/` pages).
-- Head must keep the site's own CSS `<style>` block untouched — never write new CSS, never change colours.
-- Hero image tag pattern (no extra class, no catbox fallback to an unrelated image):
+- Existing article/title/topic/slug collisions including normalized duplicate and all four image paths; strict path containment; no overwrite.
+- Exact article wrapper counts, one canonical, matching title/description and dates in all relevant metadata, valid JSON-LD and well-formed feeds; safe body.
+- Exactly four unique actual decoded JPEGs, each 1200×675, checks by PIL (missing PIL is a gate failure). All image names and source refs match; cards, OG/Twitter and JSON-LD hero exact. Verify root-relative logo and all new page local image paths without imposing article-size rules on icons/logos.
+- Exactly one new card/link per listing and one exact new URL per sitemap/RSS; zero existing URL loss and no unexpected modified files. HTTP/browser tests use isolated preview/local files; mock external ad/analytics/provider requests, no actual impressions, subscriptions, quota use or production calls.
+- The only candidate changes are new verified article(s), four image files for each, and specifically required existing listing/sitemap/RSS files. If GitHub master changed, fetch again, rebuild staged cards/feeds against new exact master and repeat duplicate+QA checks; never auto-resolve conflicts or overwrite simultaneous output.
 
-```html
-<div class="hero-img-box">
-  <img src="/images/articles/<slug>-hero.jpg" alt="<title>" loading="eager" width="1200" height="675" fetchpriority="high">
-</div>
-```
+## 5. Review and eventual live verification
 
-- In-article image tag pattern:
+- Show the proposed exact title, slug, all four preview images, source notes, QA findings and changed paths. If the owner has approved a draft PR, upload only this verified candidate to an isolated feature branch; no master push, merge or Firebase deploy. Test branch workflow uses fake providers only and does not publish. Do not evade a GitHub access denial.
+- Leave draft PR open with exact source SHA and the verified test report. A production release requires separate owner review of the candidate article, images and artifact and explicit approval. Once the reviewed release workflow is installed, the owner can open GitHub Actions on the phone or ask the assistant to use the exact reviewed values: select **Publish reviewed KrishnaVibez mobile article (one release)**, Run workflow on master; supply candidate PR number, exact head SHA, exact base SHA and successful package validation run ID, then type `PUBLISH REVIEWED ARTICLE`. The workflow verifies owner, package and artifact SHA/provenance, checks fresh master, promotes exact nine site files, deploys the confirmed root Firebase site once, and verifies five live resources. Do not merge the input package PR or run any other deployment. The mobile workflow itself does not execute this release without owner approval.
+- After an authorized release, read-only verify exact canonical live HTTP 200 HTML, matching release proof and all four images HTTP 200 with image/jpeg, not just hero and image 1. Browser preview confirms every selected image decodes (naturalWidth > 0), no unexpected layout changes. Report actual success/failure; no automatic redeploy loop. Google ordinary articles are discovered through verified sitemap; IndexNow/social notification only through the authorized release path after exact live proof. Never claim indexing or ad revenue from a successful HTTP response.
 
-```html
-<p><img src="/images/articles/<slug>-1.jpg" alt="..." style="width: 100%; height: auto; border-radius: 12px; display: block;" width="960" height="540" loading="lazy"></p>
-```
-
-## MANDATORY: images must actually load
-
-The #1 past bug: the HTML referenced `...-hero.jpg` while the file on disk was saved with a shorter
-name → the deployed page showed a broken image and looked nothing like the other articles.
-
-Therefore:
-1. Save the 4 Flow images **locally** into `website/public/images/articles/` with names derived from the slug:
-   - `<slug>-hero.jpg` (thumbnail with the Hindi hook)
-   - `<slug>-1.jpg`, `<slug>-2.jpg`, `<slug>-3.jpg` (article images)
-   All 1200x675 or 1200x670, JPEG, `chmod 644`, no catbox/hotlinks.
-2. Use the **same exact strings** in the HTML, the card image, `og:image`, `twitter:image` and the JSON-LD `image`
-   (`https://krishnavibez.in/images/articles/<slug>-hero.jpg`).
-3. Never upload a JPEG through base64 chunks without re-opening it with PIL afterwards and re-saving it
-   (1200x675, quality 88, progressive) — this catches truncated/corrupt transfers.
-
-## MANDATORY: verify before commit and after deploy
-
-```bash
-cd website
-python3 verify_article_assets.py <slug>     # MUST print "OK: ..."
-```
-
-The script checks: page exists, no year in the slug, all required layout blocks present exactly once,
-every local `<img src>` (and the OG/JSON-LD image) exists on disk and is a readable image,
-the hero uses `<slug>-hero.jpg`, and the cards/sitemap/rss entries exist.
-If it prints `FAILED`, fix the article — never commit.
-
-After `firebase deploy`, hit the live URLs and require HTTP 200 + `image/jpeg`:
-
-```bash
-for u in https://krishnavibez.in/articles/<slug> \
-         https://krishnavibez.in/images/articles/<slug>-hero.jpg \
-         https://krishnavibez.in/images/articles/<slug>-1.jpg ; do
-  curl -s -o /dev/null -w "%{http_code} %{content_type} %{size_download}  $u\n" "$u"
-done
-```
-
-Finally open the live page in the browser and confirm `img.naturalWidth > 0` for the hero and the
-in-article images — `naturalWidth == 0` means the image did not load, even when the HTML is 200.
-
-## Publish order
-
-1. `python3 website/build_article.py --spec $TMPDIR/article_spec.json` → writes the pixel-identical page (reuses canonical head/nav/tail, 0 template tokens).
-2. `python3 website/save_flow_images.py --slug <slug>` → saves all 4 Flow images as `1200x675` progressive JPEGs (`chmod 644`).
-3. `python3 website/add_article_card.py --slug ... --title ... --summary ... --tag ... --image /images/articles/<slug>-hero.jpg --read-time ...`
-4. `python3 verify_article_assets.py <slug>` → must be OK.
-5. **Sync Live Firebase Changes First (Never Overwrite)**: Before adding the card or deploying, check if live Firebase (`https://krishnavibez.in/`) has any newer changes than local `website/public/` (e.g., `index.html`, `articles.html`, or other modified pages) and sync/pull them to local `website/public/` first so live Firebase changes are never lost.
-6. `git pull --rebase --autostash origin master` (only stage the new article HTML, its 4 images, and updated `index.html`/`articles.html`/`articles-sitemap.xml`/`rss.xml`), then `git push origin master`.
-7. Run `firebase deploy --only hosting --project krishna-vibez`, verify live (200 + `naturalWidth`), delete the temporary Google Flow project, and clean up temp files (`rm -f "$TMPDIR"/flow_img_* "$TMPDIR"/article_spec*.json`).
+Keep the user updated at meaningful stages. Never claim completion of a step that was not verified.
