@@ -39,6 +39,14 @@ jobs:
         run: python -m unittest -v test_future_article_guard
       - name: Install known successful model client dependencies
         run: python -m pip install --disable-pip-version-check requests==2.34.2 google-genai==2.33.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate pinned Hosting CLI before generating the article
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/kv-firebase-cli" --no-save --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
+          test "$("$RUNNER_TEMP/kv-firebase-cli/node_modules/.bin/firebase" --version)" = 16.0.1
       - name: Prepare guarded article & feeds (no index/social/deployment)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -80,9 +88,6 @@ jobs:
           test "$sha" = "$(git ls-remote origin refs/heads/master | cut -f1)"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Verified committed article source $sha"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: '22'
       - name: Prepare exact confirmed root Firebase Hosting configuration
         env:
           EXPECTED_SHA: ${{ steps.publish.outputs.sha }}
@@ -108,7 +113,6 @@ jobs:
           if path.exists(): raise ValueError('Unexpected existing temporary config')
           path.write_text(json.dumps(cfg))
           PY
-          npm install --prefix "$RUNNER_TEMP/kv-firebase-cli" --no-save --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
       - name: Deploy exact committed root Hosting site once
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
