@@ -5,6 +5,10 @@ on:
     paths:
       - '.agents/skills/krishna-article/SKILL.md'
       - 'mobile_article_candidate.py'
+      - 'mobile_article_release.py'
+      - 'article_editorial_quality.py'
+      - 'test_article_editorial_quality.py'
+      - 'test_mobile_article_release.py'
       - 'mobile_article_package.py'
       - 'test_mobile_article_candidate.py'
       - 'test_mobile_article_package.py'
@@ -33,7 +37,7 @@ jobs:
         env:
           KV_FIXTURE_ROOT: ${{ github.workspace }}/incoming
           PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 -m unittest -v test_mobile_article_candidate.py test_mobile_article_package.py
+        run: python3 -m unittest -v test_mobile_article_candidate.py test_mobile_article_package.py test_mobile_article_release.py test_article_editorial_quality.py
       - name: Checkout exact base only for a sealed input handoff
         if: ${{ hashFiles('incoming/.kv-mobile-input/manifest.json') != '' }}
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -56,7 +60,7 @@ jobs:
           test "$(git ls-remote https://github.com/paresh101p-jpg/Auto-Insta-Krishna.git refs/heads/master | cut -f1)" = "$BASE_SHA"
           python3 trusted-base/mobile_article_package.py check-scope --base trusted-base --incoming incoming
           test -f trusted-base/mobile_article_package.py
-          (cd trusted-base && KV_FIXTURE_ROOT="$PWD" python3 -m unittest -v test_mobile_article_candidate.py test_mobile_article_package.py)
+          (cd trusted-base && KV_FIXTURE_ROOT="$PWD" python3 -m unittest -v test_mobile_article_candidate.py test_mobile_article_package.py test_mobile_article_release.py test_article_editorial_quality.py)
           python3 trusted-base/mobile_article_package.py build --package incoming/.kv-mobile-input --repo trusted-base --base-sha "$BASE_SHA" --output "$RUNNER_TEMP/kv-mobile-candidate"
           test "$(git ls-remote https://github.com/paresh101p-jpg/Auto-Insta-Krishna.git refs/heads/master | cut -f1)" = "$BASE_SHA"
       - name: Preserve candidate artifact for independent review (no deployment)

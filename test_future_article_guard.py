@@ -3,14 +3,28 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import json, unittest, sys, types, os
+from article_editorial_quality import CHECKS
 from future_article_guard import *
 
 def topic(**updates):
  d={'slug':'calm-reflection-daily-habits','title':'दैनिक चिंतन में धैर्य और संतुलन का अभ्यास','category':'जीवन प्रबंधन','meta_desc':'अपने दैनिक जीवन में संतुलित निर्णय लेने के लिए सरल चिंतन और अभ्यास समझें।','keywords':'धैर्य, संतुलन, चिंतन','hook':'छोटे प्रयास जीवन में स्थिरता लाते हैं।','theme_outline':'दैनिक जीवन में धैर्य का अभ्यास और संतुलित चिंतन','source_id':'gita-2.48'};d.update(updates);return d
 
 def body():
- p='<p>'+('धैर्य और शांत चिंतन जीवन में व्यवहारिक अभ्यास के लिए उपयोगी है। '*85).strip()+'</p>'
- return '<section class="article-content">'+''.join('<h2>भाग '+str(i)+'</h2>'+p*3 for i in range(3))+'</section>'
+ # Synthetic fixture only, deliberately different everyday contexts rather
+ # than repeating one paragraph to satisfy the length threshold.
+ scenarios=[
+ "सुबह जागने के बाद कई काम एक साथ याद आते हैं। इस समय अपने सामने कागज रखकर जरूरी काम लिख लें और पहला काम चुनें।",
+ "परिवार के साथ बातचीत में कभी अलग राय सामने आ जाती है। अपना उत्तर सोचने से पहले सामने वाले की पूरी बात सुनना उपयोगी रहता है।",
+ "कार्यालय में काम की समय सीमा पास हो तो एक कठिन काम को छोटे चरणों में बाँटना मददगार है। हर चरण का क्रम स्पष्ट करके शुरुआत करना सरल होता है।",
+ "किसी जरूरी निर्णय के पहले थोड़ी देर रुककर उसके पक्ष और विपक्ष लिखे जा सकते हैं। निर्णय के संभावित परिणाम समझें लेकिन हर परिणाम अपने नियंत्रण में नहीं है।",
+ "यात्रा के दौरान अचानक योजना बदल जाए तो उपलब्ध रास्ते और सहायता पर विचार करें। दूसरों की परिस्थिति समझने से व्यवहार में सहजता बनी रह सकती है।",
+ "शाम को परिवार के सदस्यों के लिए समय निकालें। दिन भर का तनाव बातचीत पर हावी हो तो अपने मन की बात विनम्रता से सामने रखना अच्छा विकल्प है।",
+ "किसी मित्र से मतभेद हो तो अपनी अपेक्षा स्पष्ट करें और उसके विचार को समझें। हर मतभेद का उसी क्षण समाधान निकालना जरूरी नहीं होता।",
+ "किसी काम का परिणाम मन के अनुरूप न आए तो उससे मिली जानकारी पर विचार करें। अगली बार तैयारी में क्या बदला जा सकता है यह लिख लें।",
+ "रात्रि में दिन का अनुभव लिखते समय एक अच्छा निर्णय और एक सुधार योग्य बात चुनें। अगले दिन के लिए ऐसी छोटी योजना रखें जो वास्तव में पूरी हो सके।"]
+ tail="इस उदाहरण में लक्ष्य केवल अपने प्रयास और व्यवहार को समझना है। स्थिति बदलने पर योजना बदलना भी संभव है। कोई एक अभ्यास सभी लोगों पर समान रूप से लागू नहीं होता। आवश्यकता के अनुसार अपने विश्वस्त व्यक्ति से सलाह लें और अपने लिए उचित सीमाएँ निर्धारित करें। अपने अनुभव पर ध्यान दें और छोटी उपलब्धियों को महत्व दें।"
+ paragraphs=[f'<p>{x} {tail} यह उदाहरण क्रम {i+1} के लिए एक अलग परिस्थिति दिखाता है।</p>' for i,x in enumerate(scenarios)]
+ return '<section class="article-content">'+''.join('<h2>व्यावहारिक विचार '+str(i+1)+'</h2>'+''.join(paragraphs[3*i:3*i+3]) for i in range(3))+'</section>'
 
 def page(slug):return f'<html><head><link rel="canonical" href="{ORIGIN}/articles/{slug}"></head><body>fixture<script src="/js/mobile-nav.js?v=20261021" defer></script><script src="/js/adblock-notice.js" defer></script></body></html>'
 
@@ -98,10 +112,20 @@ class TestFutureGuard(unittest.TestCase):
    for p in [index,listing]:p.write_text('<main class="articles-grid"><a href="/old">Old</a></main>')
    sitemap.write_text('<urlset><url><loc>https://krishnavibez.in/old</loc></url></urlset>');rss.write_text('<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><item><link>https://krishnavibez.in/old</link></item></channel></rss>')
    attrs=dict(REPO_ROOT=str(root),ARTICLES_DIR=str(articles),HOMEPAGE_FILE=str(index),ARTICLES_INDEX_FILE=str(listing),SITEMAP_FILE=str(sitemap),RSS_FILE=str(rss))
-   with patch.multiple(eng,**attrs),patch.object(eng,'call_gemini',side_effect=[json.dumps(topic(),ensure_ascii=False),body()]),patch.object(eng.requests,'post',side_effect=AssertionError('No real request')),patch.object(eng.requests,'get',side_effect=AssertionError('No real request')):
+   with patch.multiple(eng,**attrs),patch.object(eng,'call_gemini',side_effect=[json.dumps(topic(),ensure_ascii=False),body(),json.dumps({'verdict':'pass','checks':sorted(CHECKS),'notes':'Synthetic independent review: distinct examples and no false scriptural or medical claims.'})]),patch.object(eng.requests,'post',side_effect=AssertionError('No real request')),patch.object(eng.requests,'get',side_effect=AssertionError('No real request')):
     self.assertTrue(eng.run_pipeline())
-    self.assertTrue((articles/(topic()['slug']+'.html')).exists());data=json.loads(pending.read_text());self.assertIn('publish_proof',data)
+    self.assertTrue((articles/(topic()['slug']+'.html')).exists());data=json.loads(pending.read_text());self.assertIn('publish_proof',data);self.assertEqual(data['editorial_review']['verdict'],'pass');self.assertTrue(data['hero_img'].startswith(ORIGIN+'/images/articles/'));self.assertIn('article-part-1',(articles/(topic()['slug']+'.html')).read_text())
     with self.assertRaises(RuntimeError):eng.run_pipeline()
+   # New run without a valid independent review or topical hero must not write a candidate.
+   pending.unlink();(articles/(topic()['slug']+'.html')).unlink()
+   for p in [index,listing]:p.write_text('<main class="articles-grid"><a href="/old">Old</a></main>')
+   # Verify notifier below needs the successful output restored from a clean rerun.
+   with patch.multiple(eng,**attrs),patch.object(eng,'call_gemini',side_effect=[json.dumps(topic(),ensure_ascii=False),body(),json.dumps({'verdict':'revise','checks':sorted(CHECKS),'notes':'Synthetic rejection of unsupported factual claim.'})]),self.assertRaises(ValueError):
+    eng.run_pipeline()
+   self.assertFalse(pending.exists());self.assertFalse((articles/(topic()['slug']+'.html')).exists())
+   # Reuse the verified fixture by preparing from exact fresh test feeds.
+   sitemap.write_text('<urlset><url><loc>https://krishnavibez.in/old</loc></url></urlset>');rss.write_text('<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><item><link>https://krishnavibez.in/old</link></item></channel></rss>')
+   with patch.multiple(eng,**attrs),patch.object(eng,'call_gemini',side_effect=[json.dumps(topic(),ensure_ascii=False),body(),json.dumps({'verdict':'pass','checks':sorted(CHECKS),'notes':'Synthetic independent review passes the isolated fixture.'})]): self.assertTrue(eng.run_pipeline())
    # Verify notifier refuses wrong live proof before IndexNow/Facebook.
    bad=types.SimpleNamespace(status_code=200,url=ORIGIN+'/articles/'+topic()['slug'],text=page(topic()['slug']))
    with patch.multiple(eng,**attrs),patch.object(eng.requests,'get',return_value=bad),patch.object(eng.requests,'post',side_effect=AssertionError('No wrong-proof ping')):

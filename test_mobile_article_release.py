@@ -6,6 +6,7 @@ import mobile_article_candidate as c
 import mobile_article_package as package
 import mobile_article_release as release
 import root_hosting_guard as hosting
+from test_article_editorial_quality import fixture_spec
 HERE=Path(__file__).resolve().parent
 class ReleaseTest(unittest.TestCase):
     @classmethod
@@ -16,7 +17,7 @@ class ReleaseTest(unittest.TestCase):
             dst=cls.repo/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/path,dst)
         (cls.repo/"website/public/images/articles").mkdir(parents=True)
         cls.base="a"*40; cls.slug="fixture-safe-release-test"
-        spec={"slug":cls.slug,"title":"जीवन के सरल चिंतन का अभ्यास","meta_description":"नियमित चिंतन के लिए सरल और उपयोगी आध्यात्मिक अभ्यास।","editor_verified_sources":True,"sources":[{"url":"https://heritage.iitk.ac.in/SBG/2.47","checked_date":datetime.now(c.IST).date().isoformat(),"claim":"कर्म पर चिंतन"}],"sections":[{"id":f"part-{i}","heading":f"अभ्यास {i}","html":"<p>ध्यान के समय मन और सांस पर ध्यान देना एक शांत और सरल अभ्यास है। इस अभ्यास को नियमित समय पर करें और आत्मचिंतन के लिए थोड़ा समय रखें।</p>","image_alt":f"अभ्यास {i}"} for i in range(3)]}
+        spec=fixture_spec(cls.slug,"जीवन के सरल चिंतन का अभ्यास","नियमित चिंतन के लिए सरल और उपयोगी आध्यात्मिक अभ्यास।")
         sf=cls.root/"spec.json";sf.write_text(json.dumps(spec,ensure_ascii=False))
         files=[]
         for i in range(4):
