@@ -4,7 +4,7 @@ on:
     - cron: '30 1 * * *'
   workflow_dispatch:
 concurrency:
-  group: daily-trending-article-engine
+  group: kv-root-hosting-release
   cancel-in-progress: false
 jobs:
   publish-article:
