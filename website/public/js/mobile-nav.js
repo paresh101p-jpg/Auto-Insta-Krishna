@@ -459,7 +459,8 @@
   window.__kvThemeStarted = true;
   const key = 'kv-theme-v1';
   const root = document.documentElement;
-  const getTheme = () => { try { return localStorage.getItem(key) === 'light' ? 'light' : 'dark'; } catch (_) { return 'dark'; } };
+  // Preserve an explicitly selected Dark mode; fresh, corrupt, or unavailable storage defaults to Light.
+  const getTheme = () => { try { return localStorage.getItem(key) === 'dark' ? 'dark' : 'light'; } catch (_) { return 'light'; } };
   const apply = (theme, button) => {
     root.dataset.kvTheme = theme;
     if (button) {
@@ -476,8 +477,12 @@
     const navbar = document.querySelector('.navbar .nav-container');
     const article = document.querySelector('.article-wrap, .article-page-wrapper');
     if (!navbar && !article) return;
+    // Select the stored/default mode before requesting the theme layer so it
+    // can paint the correct palette immediately, rather than swapping after load.
+    apply(getTheme());
     const link = document.createElement('link');
     link.rel = 'stylesheet';
+    link.setAttribute('blocking', 'render');
     link.href = '/css/theme.css?v=20270102-1';
     link.id = 'kv-theme-css';
     link.addEventListener('load', function () {
