@@ -5,7 +5,9 @@ sys.dont_write_bytecode = True
 from datetime import datetime, timezone, timedelta
 from difflib import SequenceMatcher
 from html.parser import HTMLParser
-from future_article_guard import verify_banner_contract
+from future_article_guard import verify_banner_contract, DATE
+from article_editorial_quality import (check_content, check_risky_assertions, review_record, visible_sources,
+    same_intent, read_minutes, verify_page_metadata)
 from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
@@ -37,7 +39,11 @@ def duplicate_topic(a,b):
 
 def approved_url(value):
     u = urlparse(value)
-    return u.scheme == "https" and u.hostname in APPROVED_SOURCE_HOSTS and not u.username and not u.password and not u.port
+    try:
+        trusted = u.hostname in APPROVED_SOURCE_HOSTS or (u.hostname == 'www.wisdomlib.org' and u.path.startswith('/hinduism/book/padma-purana-sanskrit/'))
+        return u.scheme == 'https' and trusted and not u.username and not u.password and not u.port
+    except ValueError:
+        return False
 
 class Body(HTMLParser):
     def __init__(self, sources):
@@ -139,6 +145,8 @@ def render(template, spec, date):
     template = re.sub(r'<div class="ezoic-ad-wrap"[^>]*><div id="ezoic-pub-ad-placeholder-\d+"></div></div>', "", template)
     require(not re.search(r'ezoic/sa\.min\.js|ezoicanalytics\.com/analytics\.js|ezstandalone|ezoic-pub-ad-placeholder-', template), "unknown Ezoic integration requires review")
     template = template.replace('src="assets/logo.png"', 'src="/assets/logo.png"')
+    # Remove unrelated legacy template keywords on this future page only.
+    template = re.sub(r'<meta name="keywords"[^>]*>\s*', '', template)
     template = template.replace(ORIGIN + "/articles/" + TEMPLATE, href)
     esc = lambda x: html.escape(x, quote=True)
     template = replace_once(template, r"<title>.*?</title>", lambda _: "<title>"+esc(title)+" | KrishnaVibez</title>", "title", re.S)
@@ -160,12 +168,13 @@ def render(template, spec, date):
                 crumb.update(name=title,item=href)
         return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False,indent=2).replace("<","\\u003c")+'</script>'
     template=replace_once(template,r'<script type="application/ld\+json">(.*?)</script>',schema,"article schema",re.S)
-    template=replace_once(template,r'(<header class="articles-hero">.*?<h1>).*?(</h1>.*?<p>).*?(</p>.*?</header>)',lambda m:m[1]+esc(title)+m[2]+esc(spec.get("hero_subtitle",desc))+m[3],"header",re.S)
+    template=replace_once(template,r'(<header class="articles-hero">\s*)<h1>.*?</h1>(\s*<p>).*?(</p>\s*</header>)',lambda m:m[1]+'<p><strong>'+esc(spec.get('badge','आध्यात्मिक ज्ञान'))+'</strong></p>'+m[2]+esc(spec.get('hero_subtitle',desc))+m[3], 'header',re.S)
     for klass,value in (("article-badge",spec.get("badge","🙏 आध्यात्मिक ज्ञान")),("article-title",title)):
         tag="h1" if klass=="article-title" else "div"
         template=replace_once(template,rf'(<{tag} class="{klass}">).*?(</{tag}>)',lambda m,v=value:m[1]+esc(v)+m[2],klass,re.S)
     template=replace_once(template,r'(<div class="meta-bar">).*?(</div>)',lambda m:m[1]+f'<span>✍️ KrishnaVibez</span><span>📅 {date:%d/%m/%Y}</span><span>⏱️ {esc(spec.get("read_time","6 मिनट पढ़ें"))}</span><span id="kv-views-count-top" class="views-badge">👁️ —</span>'+m[2],"meta",re.S)
-    template=replace_once(template,r'(<div class="hero-img-box">\s*<img\s)[^>]*>',lambda m:m[1]+f'src="{hero}" alt="{esc(title)}" loading="eager" width="1200" height="675" fetchpriority="high">',"hero",re.S)
+    template=replace_once(template,r'(<div class="hero-img-box">\s*<img\s)[^>]*>',lambda m:m[1]+f'src="{hero}" alt="{esc(spec["hero_alt"])}" loading="eager" width="1200" height="675" fetchpriority="high">',"hero",re.S)
+    template=template.replace('<div class="toc-card">', '<p>चित्र: AI-निर्मित भक्तिमय चित्रण</p>\n    <div class="toc-card">', 1)
     sources=set(item["url"] for item in spec.get("sources", []))
     require(all(approved_url(x) for x in sources), "invalid source")
     sections=spec["sections"]
@@ -186,13 +195,17 @@ def render(template, spec, date):
         rendered.append(f'<section class="article-content" id="{ident}"><h2>{esc(heading)}</h2>{clean}<p><img src="/images/articles/{slug}-{i}.jpg" alt="{alt}" style="width: 100%; height: auto; border-radius: 12px; display: block;" width="1200" height="675" loading="lazy"></p></section>')
         toc.append(f'<li><a href="#{ident}">{esc(heading)}</a></li>')
     template=replace_once(template,r'(<div class="toc-card">.*?<ul>).*?(</ul>.*?</div>)',lambda m:m[1]+"".join(toc)+m[2],"TOC",re.S)
-    template=replace_once(template,r'(<article class="article-content">).*?(</article>)',lambda m:m[1]+"\n"+"\n".join(rendered)+"\n"+m[2],"body",re.S)
+    body_html='\n'.join(rendered)
+    check_content(body_html,[sec['html'] for sec in sections])
+    visible_sources(body_html,spec['sources'])
+    template=replace_once(template,r'(<article class="article-content">).*?(</article>)',lambda m:m[1]+"\n"+body_html+"\n"+m[2],"body",re.S)
     for token in ('class="navbar"','class="articles-hero"','class="article-title"','class="meta-bar"','class="hero-img-box"','class="toc-card"','class="share-bar"','id="kv-views-count-top"'):
         require(template.count(token)==1,"layout count: "+token)
     for suf in SUFFIXES:
         require(len(re.findall(r'<img[^>]+src="/images/articles/'+slug+'-'+suf+r'\.jpg"',template))==1, "image count mismatch")
     require(f'/articles/{TEMPLATE}' not in template, "stale article URL remains")
     verify_banner_contract(template)
+    verify_page_metadata(template,title,desc,href,uri,date,[f'/images/articles/{slug}-{s}.jpg' for s in SUFFIXES])
     return template
 
 def prepare(repo, spec, images, out):
@@ -206,7 +219,12 @@ def prepare(repo, spec, images, out):
     require(isinstance(spec["meta_description"],str) and 20<=len(spec["meta_description"])<=280,"invalid meta description")
     # Source verification is human-provided evidence, not a claim this offline gate proves it.
     require(spec.get("editor_verified_sources") is True,"editor source review missing")
-    require(all(item.get("checked_date") and item.get("claim") for item in spec.get("sources",[])),"source evidence incomplete")
+    review_record(spec.get('editorial_review'),{'human','separate_editor_pass'})
+    check_risky_assertions(spec['title']+' '+spec['meta_description'])
+    require(isinstance(spec.get('sections'),list) and len(spec['sections'])==3,'three image-bearing sections required')
+    require(isinstance(spec.get('hero_alt'),str) and spec['hero_alt'].strip(),'descriptive hero image alt required')
+    spec=dict(spec, read_time=f"{read_minutes(' '.join(sec['html'] for sec in spec['sections']))} मिनट पढ़ें")
+    require(all(item.get('checked_date') and item.get('claim') and item.get('reference') for item in spec.get('sources',[])), 'source evidence incomplete')
     articles=pub/"articles"
     require(articles.is_dir() and (articles/(TEMPLATE+".html")).is_file(),"canonical template unavailable")
     require(spec.get("sources"),"at least one reviewed source required")
@@ -214,15 +232,17 @@ def prepare(repo, spec, images, out):
     for item in spec["sources"]:
         when=datetime.fromisoformat(item["checked_date"]).date()
         require(0 <= (datetime.now(IST).date()-when).days <= 30,"source review stale")
-    if spec.get("festival_date"):
-        event=spec["festival_date"]
-        require(event.get("region") and event.get("date") and event.get("source_url") in {x["url"] for x in spec["sources"]},"festival evidence incomplete")
+    explicit_date = DATE.search(' '.join([spec['title'],spec['meta_description']]+[' '.join(check_content(sec['html']).parts) for sec in spec['sections']]))
+    if explicit_date or spec.get('festival_date'):
+        event=spec.get('festival_date',{})
+        require(event.get('region') and event.get('date') and event.get('source_url') in {x['url'] for x in spec['sources']},'specific calendar/date claim requires current region/date and reviewed source')
+        datetime.fromisoformat(event['date'])
     for path in articles.glob("*.html"):
-        require(not duplicate_topic(path.stem,slug),"duplicate/near-duplicate slug")
+        require(not duplicate_topic(path.stem,slug) and not same_intent(path.stem,slug),"duplicate/near-duplicate slug or intent")
         s=path.read_text(encoding="utf-8")
         title=re.search(r'<h1 class="article-title">(.*?)</h1>',s,re.S)
         if title:
-            require(not duplicate_topic(re.sub("<[^>]*>","",title[1]),spec["title"]),"duplicate/near-duplicate title")
+            require(not duplicate_topic(re.sub("<[^>]*>","",title[1]),spec["title"]) and not same_intent(re.sub("<[^>]*>","",title[1]),spec["title"]),"duplicate/near-duplicate title or intent")
     for suf in SUFFIXES:
         require(not (pub/"images"/"articles"/f"{slug}-{suf}.jpg").exists(),"existing image collision")
     url=ORIGIN+"/articles/"+slug
@@ -275,7 +295,7 @@ def prepare(repo, spec, images, out):
             require(new.count(url)==1 and sorted(x for x in new if x!=url)==sorted(old),"feed changed old URLs")
         files={str(x.relative_to(staged)):hashlib.sha256(x.read_bytes()).hexdigest() for x in staged.rglob("*") if x.is_file()}
         require(len(files)==9,"unexpected candidate file count")
-        (staged/"candidate-manifest.json").write_text(json.dumps({"slug":slug,"files":files,"source_review":spec.get("sources",[])},ensure_ascii=False,indent=2),encoding="utf-8")
+        (staged/"candidate-manifest.json").write_text(json.dumps({"slug":slug,"files":files,"source_review":spec.get("sources",[]),"editorial_review":spec["editorial_review"]},ensure_ascii=False,indent=2),encoding="utf-8")
         staged.rename(out)
     return out
 

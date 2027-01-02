@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from PIL import Image
 import mobile_article_candidate as m
+from test_article_editorial_quality import fixture_spec
 
 HERE=Path(__file__).resolve().parent
 
@@ -26,7 +27,7 @@ class CandidateTests(unittest.TestCase):
             im=Image.frombytes("RGB",(1280,720),rng.randbytes(1280*720*3))
             im.save(path,"JPEG",quality=90)
             cls.images.append(path)
-        cls.spec={"slug":"fixture-hindi-dhyan-guide","title":"ध्यान और मन की शांति का अभ्यास","meta_description":"मन की शांति के लिए उपयोगी अभ्यास और चिंतन के सरल उपाय।","editor_verified_sources":True,"sources":[{"url":"https://heritage.iitk.ac.in/SBG/2.47","checked_date":datetime.now(m.IST).date().isoformat(),"claim":"कर्म पर चिंतन"}],"sections":[{"id":f"part-{i}","heading":"अभ्यास और चिंतन "+str(i),"html":"<p>ध्यान के समय मन और सांस पर ध्यान देना एक शांत और सरल अभ्यास है। इस अभ्यास को नियमित समय पर करें और आत्मचिंतन के लिए थोड़ा समय रखें।</p>","image_alt":"ध्यान का उदाहरण "+str(i)} for i in range(3)]}
+        cls.spec=fixture_spec()
     @classmethod
     def tearDownClass(cls): cls.temp.cleanup()
     def test_valid_candidate(self):
@@ -118,6 +119,17 @@ class CandidateTests(unittest.TestCase):
     def test_untrusted_source(self):
         spec=json.loads(json.dumps(self.spec)); spec["sources"][0]["url"]="https://heritage.iitk.ac.in.example.org"
         with self.assertRaises(ValueError): m.prepare(self.repo,spec,self.images,self.root/"untrusted")
+    def test_missing_review_or_citations_and_duplicate_sections(self):
+        for mode in ("review","citation","duplicate","festival"):
+            spec=json.loads(json.dumps(self.spec))
+            if mode=="review": spec.pop("editorial_review")
+            elif mode=="citation": spec["sections"][0]["html"]='<p>सुबह शांत बैठकर अपने अगले काम पर ध्यान देने से व्यवहारिक चिंतन का अवसर मिलता है। अपने जीवन के अनुसार एक छोटा प्रयास चुनें।</p>'
+            elif mode=="duplicate": spec["sections"][2]["html"]=spec["sections"][1]["html"]
+            else: spec["title"]="2027 एकादशी का सही समय और व्रत"
+            with self.subTest(mode=mode),self.assertRaises(ValueError):
+                m.prepare(self.repo,spec,self.images,self.root/("reject-"+mode))
+            self.assertFalse((self.root/("reject-"+mode)).exists())
+
     def test_output_exists(self):
         out=self.root/"reserved"; out.mkdir()
         with self.assertRaises(ValueError): m.prepare(self.repo,self.spec,self.images,out)

@@ -7,6 +7,7 @@ from urllib.parse import urlsplit, parse_qs
 from pathlib import Path
 import hashlib, html, os, re, tempfile, unicodedata, xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone, timedelta
+from article_editorial_quality import check_content, check_risky_assertions, same_intent
 
 ORIGIN='https://krishnavibez.in'
 # Primary reference pages checked by review on 2027-01-02. Link only, no copied
@@ -93,13 +94,14 @@ def validate_topic(topic,existing,calendar=None):
  if topic['category'] not in CATEGORIES | ({'महापर्व विशेषांक'} if evidence else set()) or topic['source_id'] not in REFERENCES and not evidence:raise ValueError('Unverified topic/source/category')
  if not 10<=len(title)<=140 or not 50<=len(topic['meta_desc'])<=200:raise ValueError('Title or summary length')
  fields=' '.join(topic[k] for k in REQUIRED if k!='source_id')
+ check_risky_assertions(fields)
  if unsupported_calendar(fields,evidence) or DATE.search(fields) or REF_CLAIM.search(fields):raise ValueError('Calendar/date or scripture claim requires exact reviewed editorial evidence')
  a=slug_tokens(slug);t=norm(title)
  for old_slug,old_titles in existing:
-  if slug.casefold()==old_slug.casefold() or norm(slug)==norm(old_slug) or near(a,slug_tokens(old_slug)):
+  if slug.casefold()==old_slug.casefold() or norm(slug)==norm(old_slug) or near(a,slug_tokens(old_slug)) or same_intent(slug,old_slug):
    raise ValueError('Existing article slug or near-duplicate topic')
   for ot in old_titles:
-   if t==norm(ot) or near(words(title),words(ot),4):raise ValueError('Existing article title or near-duplicate topic')
+   if t==norm(ot) or near(words(title),words(ot),4) or same_intent(title,ot):raise ValueError('Existing article title or near-duplicate topic')
  return topic
 
 # Strictly model-authored semantic fragment. No model URLs/quotes/source IDs,
@@ -116,7 +118,7 @@ class SafeArticle(HTMLParser):
   if set(a)-permitted:raise ValueError('Forbidden HTML attribute')
   if 'class' in a and (not a['class'] or not set(a['class'].split())<=CLASSES):raise ValueError('Unapproved class')
   if 'id' in a:
-   if a['id'] not in {'intro','context','psychology','practical','sutras','faq','conclusion'} or a['id'] in self.ids:raise ValueError('Unsafe or duplicate ID')
+   if (a['id'] not in {'intro','context','psychology','practical','sutras','faq','conclusion'} and not re.fullmatch(r'article-part-[1-9][0-9]?',a['id'])) or a['id'] in self.ids:raise ValueError('Unsafe or duplicate ID')
    self.ids.add(a['id'])
   if tag=='a':
    u=urlsplit(a.get('href',''));q=parse_qs(u.query)
@@ -148,6 +150,7 @@ def validate_fragment(source,final=False,min_words=650,evidence=None):
  if p.stack:raise ValueError('Unclosed article tags')
  if unsupported_calendar(text,evidence) or DATE.search(text) or '॥' in text or (not final and REF_CLAIM.search(text)):raise ValueError('Unverified calendar or reference claim')
  if p.count['h2']<3 or p.count['p']<8 or len(text.split())<min_words:raise ValueError('Article structure or word count incomplete')
+ check_content(source)
  return source
 
 def calendar_reference(evidence):
@@ -155,7 +158,8 @@ def calendar_reference(evidence):
 
 def reviewed_reference(source_id):
  url,theme=REFERENCES[source_id]
- return f'<p><strong>मूल संदर्भ:</strong> <a href="{html.escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">श्रीमद्भगवद्गीता का मूल श्लोक — IIT Kanpur Heritage</a>। यह लेख व्यावहारिक चिंतन है, शब्दशः अनुवाद नहीं।</p>'
+ reference = source_id.removeprefix("gita-")
+ return f'<p><strong>मूल संदर्भ:</strong> <a href="{html.escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">श्रीमद्भगवद्गीता {reference} — IIT Kanpur Heritage</a>। यह लेख व्यावहारिक चिंतन है, शब्दशः अनुवाद नहीं।</p>'
 
 class Proof(HTMLParser):
  def __init__(self,s):super().__init__();self.canon=[];self.proofs=[];self.links=[];self.feed(s)

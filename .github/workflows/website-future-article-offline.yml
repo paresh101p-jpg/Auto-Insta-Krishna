@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'future_article_guard.py'
+      - 'article_editorial_quality.py'
+      - 'test_article_editorial_quality.py'
       - 'test_future_article_guard.py'
       - 'daily_trending_article_engine.py'
       - 'post_pending_article_fb.py'
@@ -23,5 +25,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - name: Install pinned image decoder for reviewed local assets
+        run: python3 -m pip install --disable-pip-version-check 'Pillow==13.0.0'
       - name: Run isolated fake-model and fake-HTTP safety fixtures
-        run: python3 -m unittest -v test_future_article_guard
+        run: python3 -m unittest -v test_future_article_guard test_article_editorial_quality

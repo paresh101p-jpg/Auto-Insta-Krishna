@@ -17,7 +17,6 @@ import html
 import urllib.parse
 import json
 import time
-import random
 import requests
 from datetime import datetime, timezone, timedelta
 from google import genai
@@ -27,6 +26,8 @@ import tempfile
 from future_article_guard import (REFERENCES, inventory, validate_topic, validate_fragment,
                                   reviewed_reference, stamp_page, verify_page, validate_feeds,
                                   publish_files, eligible_calendar, calendar_reference)
+from article_editorial_quality import (DAILY_HEROES, CHECKS, verified_daily_hero, review_record,
+                                      read_minutes, verify_page_metadata)
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -69,17 +70,7 @@ if not FB_ACCESS_TOKEN:
         except Exception:
             pass
 
-# High-quality, safe, 1200x675+ divine Krishna & sacred aesthetic images pool
-HERO_IMAGES_POOL = [
-    "https://files.catbox.moe/3g5io2.jpg",
-    "https://files.catbox.moe/r6g9mx.png",
-    "https://files.catbox.moe/4f3x7k.jpg",
-    "https://files.catbox.moe/5m9p1q.jpg",
-    "https://files.catbox.moe/8v2b6c.jpg",
-    "https://files.catbox.moe/9k4m2w.jpg",
-    "https://files.catbox.moe/1d7x8z.jpg",
-    "https://files.catbox.moe/2h5n8y.jpg"
-]
+# Daily articles use only reviewed owner-project local illustrations by source ID.
 
 def get_existing_slugs():
     slugs = set()
@@ -121,64 +112,42 @@ def determine_today_topic():
     existing = inventory(ARTICLES_DIR)
     # A reviewed current-region exact-day calendar entry may support timely topics.
     # Otherwise the trusted source registry falls back to evergreen Gita themes.
-    calendar = eligible_calendar()
-    prompt = f"""Choose one fresh Hindi devotional/practical-life topic. Prefer a timely festival only if a verified calendar source ID is available; otherwise choose evergreen Gita reflection. Do not supply any date/tithi/timing itself; exact current-region date evidence is inserted by code. No health guarantee. Do not claim live research or fabricate citations, quotes or numbered verses. Existing article slugs: {json.dumps([x[0] for x in existing], ensure_ascii=False)}. Select only source_id from {json.dumps({**{k:v[1] for k,v in REFERENCES.items()},**{k:v["topic_terms"] for k,v in calendar.items()}},ensure_ascii=False)}. Return only JSON with exact keys slug, title, category, meta_desc, keywords, hook, theme_outline, source_id. Slug lower ASCII words separated by hyphens; no dates or duplicate themes. Category must be one of गीता ज्ञान | जीवन प्रबंधन | कर्म योग | भक्ति एवं ध्यान, or महापर्व विशेषांक only for reviewed calendar source. Title 10-140 chars, description 50-200. Metadata plain text with no tags or ASCII quotes/ampersands/control characters. Explain practical reflections, not exact scripture. If no unique topic, return no result."""
+    calendar = {key:value for key,value in eligible_calendar().items() if key in DAILY_HEROES}
+    prompt = f"""Choose one fresh Hindi devotional/practical-life topic whose precise reader question and practical promise differ from existing titles and slugs. Avoid generic रहस्य, चमत्कारी, गारंटी, अचूक, repeated ritual guides or sensational titles. Write natural conversational Hindi without pretending to be a human expert. Use neutral practical reflection where a wider scripture claim cannot be verified. Prefer a timely festival only if a verified calendar source ID is available; otherwise choose evergreen Gita reflection. Do not supply any date/tithi/timing itself; exact current-region date evidence is inserted by code. No health guarantee. Do not claim live research or fabricate citations, quotes or numbered verses. Existing article slugs: {json.dumps([x[0] for x in existing], ensure_ascii=False)}. Select only source_id from {json.dumps({**{k:v[1] for k,v in REFERENCES.items()},**{k:v["topic_terms"] for k,v in calendar.items()}},ensure_ascii=False)}. Return only JSON with exact keys slug, title, category, meta_desc, keywords, hook, theme_outline, source_id. Slug lower ASCII words separated by hyphens; no dates or duplicate themes. Category must be one of गीता ज्ञान | जीवन प्रबंधन | कर्म योग | भक्ति एवं ध्यान, or महापर्व विशेषांक only for reviewed calendar source. Title 10-140 chars, description 50-200. Metadata plain text with no tags or ASCII quotes/ampersands/control characters. Explain practical reflections, not exact scripture. If no unique topic, return no result."""
     raw = call_gemini(prompt)
     clean = re.sub(r"^```json\s*|\s*```$", "", raw.strip())
     return validate_topic(json.loads(clean), existing, calendar)
 
 
-def generate_full_article_content(topic_meta):
+def generate_full_article_content(topic_meta, hero_record):
     calendar=eligible_calendar()
     evidence=calendar.get(topic_meta["source_id"])
     if topic_meta["source_id"] not in REFERENCES and not evidence: raise ValueError("Calendar evidence expired or unavailable")
     theme=evidence["topic_terms"] if evidence else REFERENCES[topic_meta["source_id"]][1]
-    prompt = f"""Write a useful, original Hindi devotional/practical-life article (at least 650 meaningful words, target 1200-2000 only if warranted) on {topic_meta['title']}. Reference theme: {theme}. A timely festival topic is permitted only for these reviewed theme terms; no date/tithi timing assertions, as exact date and regional source are inserted by code. This is a reflective interpretation, not literal scripture translation or medical advice. Do not quote scripture, invent citations, cite numbered verses, dates, calendars, festivals, timings, or claim cures/guarantees. Source link is added by code; do not add any URLs or links. Output only balanced HTML fragment, one section class=article-content, h2/h3/p/strong/em/ol/ul/li/div/span/br/hr allowed. No scripts, style, event attributes, images, iframe, SVG, blockquote, comments, extra documents, or anchor tags; class only article-content, faq-item, article-callout. At least 3 substantive h2 and 8 paragraphs; avoid repetitive filler. When using section numbering, label it as article sections, not scripture chapters. Include useful examples and practical reflection."""
+    prompt = f"""Write a useful, original Hindi devotional/practical-life article (at least 650 meaningful words, target 1200-2000 only if warranted) on {topic_meta['title']}. Reference theme: {theme}. A timely festival topic is permitted only for these reviewed theme terms; no date/tithi timing assertions, as exact date and regional source are inserted by code. This is a reflective interpretation, not literal scripture translation or medical advice. Do not quote scripture, invent citations, cite numbered verses, dates, calendars, festivals, timings, or claim cures/guarantees. Source link is added by code; do not add any URLs or links. Output only balanced HTML fragment, one section class=article-content, h2/h3/p/strong/em/ol/ul/li/div/span/br/hr allowed. No scripts, style, event attributes, images, iframe, SVG, blockquote, comments, extra documents, or anchor tags; class only article-content, faq-item, article-callout. At least 3 substantive h2 and 8 paragraphs; avoid repetitive filler. When using section numbering, label it as article sections, not scripture chapters. Answer the exact reader question early. Vary the structure and sentence rhythm for this particular topic: a concrete everyday example, a useful practice, thoughtful limitations and only genuinely relevant questions. Avoid repetitive stock phrases, inflated benefits and invented first-person experience. Attribute the reviewed Gita theme as reflection, never a promise of results or medical care."""
     content_html = call_gemini(prompt)
     content_html = re.sub(r"^```html\s*|\s*```$", "", content_html.strip())
     validate_fragment(content_html,evidence=evidence)
+    # Separate editorial pass using the same bounded existing provider (no new paid model).
+    source_url=evidence['source_url'] if evidence else REFERENCES[topic_meta['source_id']][0]
+    critique_prompt = f"""Independently critique this proposed Hindi article against only the supplied reviewed theme and source, not a claim you browsed it. Reader question: {topic_meta['title']}. Reviewed reference: {source_url}; theme: {theme}. Proposed source-matched, already reviewed illustration description: {hero_record['alt']}. Assess relevance to that description only; do not claim to have seen an image. Check source accuracy/limited reflection, natural non-formulaic Hindi, distinct intent, concrete usefulness, no medical or miracle guarantee, relevance to the selected source illustration. If factual/safety/misleading or substantial editorial problems remain, return revise. Do not pretend to be a human reviewer or to have verified external sources. Return only JSON with verdict pass or revise, checks exactly {json.dumps(sorted(CHECKS))}, and concrete notes about this article. ARTICLE: {content_html}"""
+    raw_review=call_gemini(critique_prompt)
+    review=json.loads(re.sub(r"^\x60\x60\x60json\s*|\s*\x60\x60\x60$", "", raw_review.strip()))
+    review['method']='separate_editor_pass'
+    review_record(review,{'separate_editor_pass'})
     content_html = add_toc_anchor_ids(content_html)
     content_html = add_affiliate_links(content_html)
     content_html += calendar_reference(evidence) if evidence else reviewed_reference(topic_meta['source_id'])
-    return validate_fragment(content_html, final=True,evidence=evidence)
-
-TOC_ANCHOR_BY_CHAPTER = {1: "context", 2: "psychology", 3: "practical", 5: "sutras", 6: "faq", 7: "conclusion"}
-
+    return validate_fragment(content_html, final=True,evidence=evidence), review
 
 def add_toc_anchor_ids(content_html: str) -> str:
-    """Give existing section headings stable IDs for the visible quick TOC."""
-    def add_id(tag: str, anchor: str) -> str:
-        if re.search(r'\sid="[^"]*"', tag, re.IGNORECASE):
-            return tag
-        return tag[:-1] + f' id="{anchor}">' if tag.endswith(">") else tag
-
-    def intro_repl(match: re.Match[str]) -> str:
-        return add_id(match.group(0), "intro")
-
-    content_html = re.sub(
-        r'<section\b[^>]*class="article-content"[^>]*>',
-        intro_repl,
-        content_html,
-        count=1,
-        flags=re.IGNORECASE,
-    )
-
-    def h2_repl(match: re.Match[str]) -> str:
-        tag, inner = match.group(1), match.group(2)
-        chapter = re.search(r"अध्याय\s*([1-7])", inner)
-        if not chapter:
-            return match.group(0)
-        anchor = TOC_ANCHOR_BY_CHAPTER.get(int(chapter.group(1)))
-        if not anchor:
-            return match.group(0)
-        return add_id(tag, anchor) + inner + match.group(3)
-
-    return re.sub(
-        r"(<h2\b[^>]*>)(.*?)(</h2>)",
-        h2_repl,
-        content_html,
-        flags=re.IGNORECASE | re.DOTALL,
-    )
+    """Every actual future heading gets one code-generated matching TOC target."""
+    count=0
+    def anchor(m):
+        nonlocal count
+        count+=1
+        return '<h2 id="article-part-'+str(count)+'">'+m[1]+'</h2>'
+    return re.sub(r"<h2>(.*?)</h2>",anchor,content_html,flags=re.S)
 
 
 def make_seo_title(title: str, max_total: int = 62) -> str:
@@ -271,10 +240,10 @@ def add_affiliate_links(content_html: str, max_links: int = 2) -> str:
     return content_html
 
 
-def build_complete_article_page(topic_meta, content_html):
+def build_complete_article_page(topic_meta, content_html, hero_record):
     slug = topic_meta["slug"]
     title = topic_meta["title"]
-    seo_title = make_seo_title(title)
+    seo_title = title + ' — Krishna Vibez'
     safe_title = html.escape(title, quote=True)
     _qt = re.sub(r"[|:।!?]+.*$", "", title).strip()
     _qt = " ".join(_qt.split()[:7])
@@ -287,7 +256,12 @@ def build_complete_article_page(topic_meta, content_html):
     date_iso = now_ist.isoformat()
     display_date = now_ist.strftime("%d-%m-%Y")
 
-    hero_img = random.choice(HERO_IMAGES_POOL)
+    hero_img = hero_record['url']
+    hero_alt = html.escape(hero_record['alt'],quote=True)
+    minutes = read_minutes(content_html)
+    items=re.findall(r'<h2 id="(article-part-[0-9]+)">(.*?)</h2>',content_html,re.S)
+    toc=''.join('<li><a href="#'+ident+'">'+html.escape(re.sub('<[^>]+>','',heading).strip())+'</a></li>' for ident,heading in items)
+    if not toc: raise ValueError('Future article has no actual TOC headings')
 
     # Extract FAQs for FAQPage Schema
     faq_matches = re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", content_html)
@@ -395,7 +369,7 @@ def build_complete_article_page(topic_meta, content_html):
   <meta property="og:site_name" content="Krishna Vibez">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{canonical_url}">
-  <meta property="og:title" content="{seo_title}">
+  <meta property="og:title" content="{safe_title}">
   <meta property="og:description" content="{meta_desc}">
   <meta property="og:image" content="{hero_img}">
   <meta property="og:image:width" content="1200">
@@ -404,7 +378,7 @@ def build_complete_article_page(topic_meta, content_html):
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{seo_title}">
+  <meta name="twitter:title" content="{safe_title}">
   <meta name="twitter:description" content="{meta_desc}">
   <meta name="twitter:image" content="{hero_img}">
 
@@ -654,24 +628,17 @@ def build_complete_article_page(topic_meta, content_html):
     <div class="meta-bar">
       <span>✍️ परेश पडसाला (Krishna Vibez)</span>
       <span>📅 {display_date}</span>
-      <span>⏱️ 8 मिनट पठन</span>
+      <span>⏱️ {minutes} मिनट पठन</span>
     </div>
 
     <div class="hero-img-box">
-      <img src="{hero_img}" alt="{title}" loading="eager" width="1200" height="675">
+      <img src="{hero_img}" alt="{hero_alt}" loading="eager" width="1200" height="675" fetchpriority="high">
     </div>
 
+    <p>चित्र: पूर्व प्रकाशित AI-निर्मित भक्तिमय चित्रण</p>
     <div class="toc-card">
-      <h3>📑 विषय सूची (Quick Overview)</h3>
-      <ul>
-        <li><a href="#intro">1. प्रस्तावना एवं पृष्ठभूमि</a></li>
-        <li><a href="#context">2. आध्यात्मिक एवं शास्त्रोक्त संदर्भ</a></li>
-        <li><a href="#psychology">3. मन और चेतना का गहरा विश्लेषण</a></li>
-        <li><a href="#practical">4. आधुनिक जीवन और करियर में इसका सही प्रयोग</a></li>
-        <li><a href="#sutras">5. 10 दिव्य जीवन सूत्र (Golden Sutras)</a></li>
-        <li><a href="#faq">6. अक्सर पूछे जाने वाले सवाल (FAQs)</a></li>
-        <li><a href="#conclusion">7. उपसंहार एवं दिव्य महामंत्र ध्यान</a></li>
-      </ul>
+      <h3>विषय सूची</h3>
+      <ul>{toc}</ul>
     </div>
 
     <article class="article-content">
@@ -714,9 +681,10 @@ def build_complete_article_page(topic_meta, content_html):
   <script src="//ezoicanalytics.com/analytics.js"></script>'''
     if "EzoicAds" not in page_html:
         page_html = page_html.replace("<head>", "<head>" + ezoic_head, 1)
+    verify_page_metadata(page_html,title,meta_desc,canonical_url,hero_img,now_ist,[hero_img])
     return page_html, hero_img
 
-def update_articles_index(topic_meta, hero_img, listing_pages=None):
+def update_articles_index(topic_meta, hero_img, listing_pages=None, minutes=1):
     slug = topic_meta["slug"]
     title = topic_meta["title"]
     category = topic_meta["category"]
@@ -737,7 +705,7 @@ def update_articles_index(topic_meta, hero_img, listing_pages=None):
         <p class="article-excerpt">{meta_desc[:145]}...</p>
       </div>
       <div class="article-bottom">
-        <span class="article-readtime">⏱️ 8 मिनट पठन</span>
+        <span class="article-readtime">⏱️ {minutes} मिनट पठन</span>
         <a href="/articles/{slug}" class="article-read-btn">पूरा पढ़ें →</a>
       </div>
     </div>
@@ -782,7 +750,7 @@ def update_sitemap(slug, sitemap_file=None):
             f.write(xml)
         print("✅ Updated articles-sitemap.xml.")
 
-def update_rss(topic_meta, hero_img, rss_file=None):
+def update_rss(topic_meta, hero_img, rss_file=None, image_bytes=0):
     rss_file = RSS_FILE if rss_file is None else rss_file
     if not os.path.exists(rss_file):
         return
@@ -801,7 +769,7 @@ def update_rss(topic_meta, hero_img, rss_file=None):
       <dc:creator>परेश पडसाला (Krishna Vibez)</dc:creator>
       <category>{category}</category>
       <description><![CDATA[{meta_desc}]]></description>
-      <enclosure url="{hero_img}" type="image/jpeg" length="153600" />
+      <enclosure url="{hero_img}" type="image/jpeg" length="{image_bytes}" />
       <media:content url="{hero_img}" medium="image" width="1200" height="675" />
     </item>
 """
@@ -912,22 +880,23 @@ def run_pipeline():
     slug=topic_meta["slug"]
     target=Path(ARTICLES_DIR)/f"{slug}.html"
     if target.exists():raise RuntimeError("Refusing to overwrite any existing article")
-    content_html=generate_full_article_content(topic_meta)
-    page,hero=build_complete_article_page(topic_meta,content_html)
+    hero_record=verified_daily_hero(topic_meta['source_id'],PUBLIC_DIR)
+    content_html,review=generate_full_article_content(topic_meta,hero_record)
+    page,hero=build_complete_article_page(topic_meta,content_html,hero_record)
     page,proof=stamp_page(page,slug)
     sources={"index.html":Path(HOMEPAGE_FILE),"articles.html":Path(ARTICLES_INDEX_FILE),"articles-sitemap.xml":Path(SITEMAP_FILE),"rss.xml":Path(RSS_FILE)}
     originals={name:p.read_bytes() for name,p in sources.items()}
     with tempfile.TemporaryDirectory(prefix="kv-article-review-") as temp:
         temp=Path(temp)
         for name,b in originals.items():(temp/name).write_bytes(b)
-        update_articles_index(topic_meta,hero,[str(temp/"index.html"),str(temp/"articles.html")])
+        update_articles_index(topic_meta,hero,[str(temp/"index.html"),str(temp/"articles.html")],read_minutes(content_html))
         update_sitemap(slug,str(temp/"articles-sitemap.xml"))
-        update_rss(topic_meta,hero,str(temp/"rss.xml"))
+        update_rss(topic_meta,hero,str(temp/"rss.xml"),hero_record['bytes'])
         staged={name:(temp/name).read_bytes() for name in sources}
         validate_feeds(slug,{k:v.decode('utf-8') for k,v in originals.items()},{k:v.decode('utf-8') for k,v in staged.items()})
         # Validate against the actual latest article inventory again before writes.
         validate_topic(topic_meta,inventory(ARTICLES_DIR))
-        payload=json.dumps({"topic_meta":topic_meta,"hero_img":hero,"publish_proof":proof},ensure_ascii=False,indent=2).encode()
+        payload=json.dumps({"topic_meta":topic_meta,"hero_img":hero,"publish_proof":proof,"editorial_review":review,"hero_alt":hero_record["alt"]},ensure_ascii=False,indent=2).encode()
         publish_files({target:page.encode('utf-8'),pending_path:payload},{p:(originals[name],staged[name]) for name,p in sources.items()})
     print(f"Prepared validated article {slug}; commit/deploy/index occur only in checked workflow.")
     return True

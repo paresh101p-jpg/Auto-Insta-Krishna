@@ -5,6 +5,7 @@ from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
 from PIL import Image
 from future_article_guard import verify_banner_contract
+from article_editorial_quality import verify_page_metadata, review_record, visible_sources, check_content
 
 ORIGIN="https://krishnavibez.in"
 SLUG=re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -46,6 +47,7 @@ def approve_artifact(archive, package, repo, base, out):
         manifest=json.loads(z.read("candidate-manifest.json"))
         require(manifest.get("slug")==slug and manifest.get("base_sha")==base and manifest.get("input_manifest_sha256")==digest(raw),"artifact not tied to exact input")
         require(set(manifest.get("files",{}))==paths,"artifact manifest paths mismatch")
+        require(manifest.get("source_review")==spec.get("sources") and manifest.get("editorial_review")==spec.get("editorial_review"),"artifact editorial evidence mismatch")
         data={name:z.read(name) for name in paths}
         require(all(digest(data[p])==manifest["files"][p] for p in paths),"artifact checksum mismatch")
     for path in paths:
@@ -66,6 +68,13 @@ def approve_artifact(archive, package, repo, base, out):
     require(all(f'src="/images/articles/{slug}-{s}.jpg"' in page for s in SUFFIXES),"image reference missing")
     require("ezstandalone" not in page,"unapproved Ezoic activation")
     verify_banner_contract(page)
+    review_record(spec.get("editorial_review"),{"human","separate_editor_pass"})
+    verify_page_metadata(page,spec["title"],spec["meta_description"],ORIGIN+"/articles/"+slug,
+                         ORIGIN+"/images/articles/"+slug+"-hero.jpg",image_paths=[f"/images/articles/{slug}-{s}.jpg" for s in SUFFIXES])
+    body=re.search(r'<article class="article-content">(.*?)</article>',page,re.S)
+    require(body is not None,"missing candidate article body")
+    check_content(body[1])
+    visible_sources(body[1],spec["sources"])
     for name,tag in (("articles-sitemap.xml","loc"),("rss.xml","link")):
         key="website/public/"+name
         get=lambda root:[e.text for e in root.iter() if e.tag.rsplit("}",1)[-1]==tag and e.text is not None]
