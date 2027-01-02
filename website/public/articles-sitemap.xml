@@ -1068,4 +1068,16 @@
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://krishnavibez.in/articles/ekadashi-vrat-me-bhulkar-bhi-na-kare-7-galtiyan</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://krishnavibez.in/articles/man-bar-bar-bhatke-to-gita-ka-ek-shlok</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
 </urlset>
