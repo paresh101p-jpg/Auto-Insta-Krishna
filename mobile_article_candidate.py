@@ -295,7 +295,7 @@ def prepare(repo, spec, images, out):
             require(new.count(url)==1 and sorted(x for x in new if x!=url)==sorted(old),"feed changed old URLs")
         files={str(x.relative_to(staged)):hashlib.sha256(x.read_bytes()).hexdigest() for x in staged.rglob("*") if x.is_file()}
         require(len(files)==9,"unexpected candidate file count")
-        (staged/"candidate-manifest.json").write_text(json.dumps({"slug":slug,"files":files,"source_review":spec.get("sources",[])},ensure_ascii=False,indent=2),encoding="utf-8")
+        (staged/"candidate-manifest.json").write_text(json.dumps({"slug":slug,"files":files,"source_review":spec.get("sources",[]),"editorial_review":spec["editorial_review"]},ensure_ascii=False,indent=2),encoding="utf-8")
         staged.rename(out)
     return out
 

@@ -47,6 +47,7 @@ def approve_artifact(archive, package, repo, base, out):
         manifest=json.loads(z.read("candidate-manifest.json"))
         require(manifest.get("slug")==slug and manifest.get("base_sha")==base and manifest.get("input_manifest_sha256")==digest(raw),"artifact not tied to exact input")
         require(set(manifest.get("files",{}))==paths,"artifact manifest paths mismatch")
+        require(manifest.get("source_review")==spec.get("sources") and manifest.get("editorial_review")==spec.get("editorial_review"),"artifact editorial evidence mismatch")
         data={name:z.read(name) for name in paths}
         require(all(digest(data[p])==manifest["files"][p] for p in paths),"artifact checksum mismatch")
     for path in paths:

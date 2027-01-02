@@ -158,7 +158,8 @@ def calendar_reference(evidence):
 
 def reviewed_reference(source_id):
  url,theme=REFERENCES[source_id]
- return f'<p><strong>मूल संदर्भ:</strong> <a href="{html.escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">श्रीमद्भगवद्गीता का मूल श्लोक — IIT Kanpur Heritage</a>। यह लेख व्यावहारिक चिंतन है, शब्दशः अनुवाद नहीं।</p>'
+ reference = source_id.removeprefix("gita-")
+ return f'<p><strong>मूल संदर्भ:</strong> <a href="{html.escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">श्रीमद्भगवद्गीता {reference} — IIT Kanpur Heritage</a>। यह लेख व्यावहारिक चिंतन है, शब्दशः अनुवाद नहीं।</p>'
 
 class Proof(HTMLParser):
  def __init__(self,s):super().__init__();self.canon=[];self.proofs=[];self.links=[];self.feed(s)

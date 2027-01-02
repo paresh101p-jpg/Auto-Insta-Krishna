@@ -119,7 +119,7 @@ def determine_today_topic():
     return validate_topic(json.loads(clean), existing, calendar)
 
 
-def generate_full_article_content(topic_meta):
+def generate_full_article_content(topic_meta, hero_record):
     calendar=eligible_calendar()
     evidence=calendar.get(topic_meta["source_id"])
     if topic_meta["source_id"] not in REFERENCES and not evidence: raise ValueError("Calendar evidence expired or unavailable")
@@ -130,7 +130,7 @@ def generate_full_article_content(topic_meta):
     validate_fragment(content_html,evidence=evidence)
     # Separate editorial pass using the same bounded existing provider (no new paid model).
     source_url=evidence['source_url'] if evidence else REFERENCES[topic_meta['source_id']][0]
-    critique_prompt = f"""Independently critique this proposed Hindi article against only the supplied reviewed theme and source, not a claim you browsed it. Reader question: {topic_meta['title']}. Reviewed reference: {source_url}; theme: {theme}. Check source accuracy/limited reflection, natural non-formulaic Hindi, distinct intent, concrete usefulness, no medical or miracle guarantee, relevance to the selected source illustration. If factual/safety/misleading or substantial editorial problems remain, return revise. Do not pretend to be a human reviewer or to have verified external sources. Return only JSON with verdict pass or revise, checks exactly {json.dumps(sorted(CHECKS))}, and concrete notes about this article. ARTICLE: {content_html}"""
+    critique_prompt = f"""Independently critique this proposed Hindi article against only the supplied reviewed theme and source, not a claim you browsed it. Reader question: {topic_meta['title']}. Reviewed reference: {source_url}; theme: {theme}. Proposed source-matched, already reviewed illustration description: {hero_record['alt']}. Assess relevance to that description only; do not claim to have seen an image. Check source accuracy/limited reflection, natural non-formulaic Hindi, distinct intent, concrete usefulness, no medical or miracle guarantee, relevance to the selected source illustration. If factual/safety/misleading or substantial editorial problems remain, return revise. Do not pretend to be a human reviewer or to have verified external sources. Return only JSON with verdict pass or revise, checks exactly {json.dumps(sorted(CHECKS))}, and concrete notes about this article. ARTICLE: {content_html}"""
     raw_review=call_gemini(critique_prompt)
     review=json.loads(re.sub(r"^\x60\x60\x60json\s*|\s*\x60\x60\x60$", "", raw_review.strip()))
     review['method']='separate_editor_pass'
@@ -881,7 +881,7 @@ def run_pipeline():
     target=Path(ARTICLES_DIR)/f"{slug}.html"
     if target.exists():raise RuntimeError("Refusing to overwrite any existing article")
     hero_record=verified_daily_hero(topic_meta['source_id'],PUBLIC_DIR)
-    content_html,review=generate_full_article_content(topic_meta)
+    content_html,review=generate_full_article_content(topic_meta,hero_record)
     page,hero=build_complete_article_page(topic_meta,content_html,hero_record)
     page,proof=stamp_page(page,slug)
     sources={"index.html":Path(HOMEPAGE_FILE),"articles.html":Path(ARTICLES_INDEX_FILE),"articles-sitemap.xml":Path(SITEMAP_FILE),"rss.xml":Path(RSS_FILE)}
