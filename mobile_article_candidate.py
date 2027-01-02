@@ -5,6 +5,7 @@ sys.dont_write_bytecode = True
 from datetime import datetime, timezone, timedelta
 from difflib import SequenceMatcher
 from html.parser import HTMLParser
+from future_article_guard import verify_banner_contract
 from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
@@ -191,6 +192,7 @@ def render(template, spec, date):
     for suf in SUFFIXES:
         require(len(re.findall(r'<img[^>]+src="/images/articles/'+slug+'-'+suf+r'\.jpg"',template))==1, "image count mismatch")
     require(f'/articles/{TEMPLATE}' not in template, "stale article URL remains")
+    verify_banner_contract(template)
     return template
 
 def prepare(repo, spec, images, out):
@@ -236,7 +238,7 @@ def prepare(repo, spec, images, out):
         (dst/"images"/"articles").mkdir(parents=True)
         local_images(images,dst/"images"/"articles",slug)
         template=(articles/(TEMPLATE+".html")).read_bytes()
-        require(hashlib.sha256(template).hexdigest()=="7c868782006b53fe831df519c73425fba1d11059742ba11ba04cdc6b65fb9d37","canonical template changed; review required")
+        require(hashlib.sha256(template).hexdigest()=="8eab59dd4e92c8af62b427c29d682c03fa87960c2c3dd3949aecaea3443d332a","canonical template changed; review required")
         text=render(template.decode("utf-8"),spec,date)
         (dst/"articles"/(slug+".html")).write_text(text,encoding="utf-8")
         for name in LISTS:

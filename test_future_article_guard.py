@@ -12,7 +12,7 @@ def body():
  p='<p>'+('धैर्य और शांत चिंतन जीवन में व्यवहारिक अभ्यास के लिए उपयोगी है। '*85).strip()+'</p>'
  return '<section class="article-content">'+''.join('<h2>भाग '+str(i)+'</h2>'+p*3 for i in range(3))+'</section>'
 
-def page(slug):return f'<html><head><link rel="canonical" href="{ORIGIN}/articles/{slug}"></head><body>fixture</body></html>'
+def page(slug):return f'<html><head><link rel="canonical" href="{ORIGIN}/articles/{slug}"></head><body>fixture<script src="/js/mobile-nav.js?v=20261021" defer></script><script src="/js/adblock-notice.js" defer></script></body></html>'
 
 class TestFutureGuard(unittest.TestCase):
  def test_slug_title_duplicates(self):
@@ -56,6 +56,11 @@ class TestFutureGuard(unittest.TestCase):
   self.assertEqual(validate_fragment(g+reviewed_reference('gita-2.48'),final=True),g+reviewed_reference('gita-2.48'))
   with self.assertRaises(ValueError):validate_fragment(g+'<a href="https://fake.example">fake</a>',final=True)
   with self.assertRaises(ValueError):validate_fragment('<p>Too short</p>')
+ def test_banner_contract(self):
+  good=page(topic()['slug'])+'<iframe data-kv-ad-src="/ads/ad-728x90.html"></iframe>'
+  verify_banner_contract(good)
+  for bad in [good.replace('/js/mobile-nav.js','/other/mobile-nav.js'),good.replace('data-kv-ad-src','src'),good+'<iframe data-kv-ad-src="/ads/ad-728x90.html"></iframe>',good+'<script src="/js/mobile-nav.js"></script>',good.replace('/js/adblock-notice.js','/js/unknown.js')]:
+   with self.assertRaises(ValueError):verify_banner_contract(bad)
  def test_exact_live_proof_and_feeds(self):
   slug=topic()['slug'];s,proof=stamp_page(page(slug),slug);verify_page(s,slug,proof)
   for wrong in [s.replace(proof,'a'*64),s.replace('/articles/'+slug,'/wrong')]:

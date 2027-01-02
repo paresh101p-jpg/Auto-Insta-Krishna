@@ -158,43 +158,88 @@
         else article.appendChild(nativeWrap);
       }
 
-      var endAd = document.getElementById('kv-article-bottom-ad');
-      if (!endAd && article.parentNode) {
-        endAd = makeBannerBox('kv-article-bottom-ad');
-        article.parentNode.insertBefore(endAd, article.nextSibling);
-      }
-      if (endAd) window.kvMountExistingBanner(endAd, true);
+      // A second horizontal placement would reuse the same banner code.
+      // Existing static medium rectangles and native article placements remain unchanged.
     }
 
-    // 3. Left & Right Sticky 160x600 Skyscraper Ads on wide desktop screens (>= 1540px, zero overlap)
-    var minW = document.querySelector('.article-wrap') ? 1220 : 1520;
-    if (window.innerWidth >= minW && !document.getElementById('kv-sticky-ad-left')) {
-      ['left', 'right'].forEach(function (side) {
-        var box = document.createElement('div');
-        box.id = 'kv-sticky-ad-' + side;
-        box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Advertisement');
-        box.style.cssText = 'position:fixed;' + side + ':10px;top:50%;transform:translateY(-50%);z-index:40;width:160px;display:flex;flex-direction:column;align-items:center;';
-        box.innerHTML =
-          '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;">Ad</span>' +
-          '<iframe src="/ads/ad-160x600.html" width="160" height="600" loading="lazy" title="Adsterra skyscraper ' + side + '" scrolling="no" style="border:0;width:160px;height:600px;display:block;overflow:hidden;border-radius:8px;"></iframe>';
-        document.body.appendChild(box);
+    ensureSingleSideBanner();
+  }
+
+  let sideAd = null, sideDismissed = false;
+  function ensureSingleSideBanner() {
+    const pc = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    const article = document.querySelector('.article-wrap');
+    const minimumWidth = article ? 1220 : 1520;
+    const main = Array.from(document.querySelectorAll('main, .main-container, .article-wrap, .articles-grid, .editorial-mission-section, .featured-articles-banner-wrap'))
+      .filter(el => el.getClientRects().length && el.getBoundingClientRect().width > 0);
+    const gutter = main.length ? Math.min(...main.map(el => document.documentElement.clientWidth - el.getBoundingClientRect().right)) : 0;
+    const nav = document.querySelector('nav.navbar');
+    const sticky = document.querySelector('.kv-desktop-banner-sticky:not([data-kv-banner-collapsed])');
+    const headerHeight = Math.ceil((nav ? nav.getBoundingClientRect().height : 0) +
+      (sticky ? sticky.getBoundingClientRect().height : 0));
+    const top = headerHeight + 12;
+    const available = innerHeight - top - 12;
+    const fit = !sideDismissed && pc.matches && innerWidth >= minimumWidth && gutter >= 180 && available >= 638;
+    if (!fit) {
+      if (sideAd) sideAd.hidden = true;
+      return;
+    }
+    if (!sideAd) {
+      // Never request the same skyscraper unit twice, even if a legacy static frame exists.
+      const existing = Array.from(document.querySelectorAll('iframe[src],iframe[data-kv-ad-src]')).find(frame => {
+        try {
+          const u = new URL(frame.getAttribute('data-kv-ad-src') || frame.getAttribute('src'), location.origin);
+          return u.origin === location.origin && u.pathname === '/ads/ad-160x600.html';
+        } catch (_) { return false; }
       });
+      if (existing) return;
+      sideAd = document.createElement('aside');
+      sideAd.id = 'kv-sticky-ad-right';
+      sideAd.className = 'kv-single-skyscraper';
+      sideAd.setAttribute('role', 'region');
+      sideAd.setAttribute('aria-label', 'Advertisement');
+      const controls = document.createElement('div');
+      controls.className = 'kv-side-ad-controls';
+      const label = document.createElement('span');
+      label.textContent = 'Advertisement';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Close advertisement');
+      close.textContent = '×';
+      close.addEventListener('click', () => { sideDismissed = true; sideAd.hidden = true; });
+      controls.append(label, close);
+      const frame = document.createElement('iframe');
+      frame.width = 160;
+      frame.height = 600;
+      frame.loading = 'lazy';
+      frame.title = 'Adsterra skyscraper';
+      frame.setAttribute('scrolling', 'no');
+      sideAd.append(controls, frame);
+      document.body.appendChild(sideAd);
+      frame.src = '/ads/ad-160x600.html';
     }
-
+    sideAd.hidden = false;
+    sideAd.style.top = Math.floor(top + (available - 638) / 2) + 'px';
   }
 
   function bootKvExtras() {
     ensureSiteHeaderAndNav();
-    var adsDone = false;
+    var adsDone = false, requested = false;
     function runAds() {
+      requested = true;
       if (adsDone || typeof window.kvMountExistingBanner !== 'function') return;
       adsDone = true;
       mountArticleAndHeaderAds();
     }
+    window.addEventListener('kv:banner-ready', function () { if (requested) runAds(); });
+    window.addEventListener('kv:banner-layout', function () { if (adsDone) ensureSingleSideBanner(); });
+    window.addEventListener('resize', function () { if (adsDone) ensureSingleSideBanner(); }, {passive:true});
     ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, runAds, { once: true, passive: true });
     });
-    window.addEventListener('load', function () { setTimeout(runAds, document.querySelector('.article-wrap') ? 400 : 3500); });
+    function scheduleAds() { setTimeout(runAds, document.querySelector('.article-wrap') ? 400 : 3500); }
+    if (document.readyState === 'complete') scheduleAds();
+    else window.addEventListener('load', scheduleAds, {once:true});
     setTimeout(runCheck, 2500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootKvExtras);

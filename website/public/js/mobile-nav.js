@@ -6,45 +6,163 @@
 (function () {
   'use strict';
 
-  // One shared mount authority for existing header/end banner placements.  
-  // Measure the actual container, not just the viewport, before requesting the
-  // vendor's existing fixed creative. Never crop or stretch a 320/728 banner.
-  window.kvMountExistingBanner = function (wrap, lazy = false) {
-    if (!wrap || !['kv-top-header-ad', 'kv-article-bottom-ad'].includes(wrap.id)) return false;
-    if (wrap.dataset.kvBannerMounted || wrap.querySelector('iframe')) return true;
+  // One authority for fixed-size existing Adsterra banners. Exactly one horizontal creative
+  // is requested per document; on a resize hide it rather than shrink or request it again.
+  const BANNERS = {
+    desktop: {width: 728, height: 90, file: 'ad-728x90.html'},
+    mobile: {width: 320, height: 50, file: 'ad-320x50.html'}
+  };
+  const isArticleDetail = () => /^\/articles\/[^/]+(?:\/)?$/i.test(location.pathname) &&
+    !/^\/articles\/(?:index|about|contact|privacy-policy|terms|disclaimer)(?:\.html)?\/?$/i.test(location.pathname);
+  const pc = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  let horizontal = null, dismissed = false, requested = false;
+  function bannerPath(frame) {
+    const value = frame.getAttribute('data-kv-ad-src') || frame.getAttribute('src');
+    try {
+      const u = new URL(value, location.origin);
+      return u.origin === location.origin ? u.pathname : '';
+    } catch (_) { return ''; }
+  }
+  function exactFrames(file) {
+    return Array.from(document.querySelectorAll('iframe[src], iframe[data-kv-ad-src]'))
+      .filter(f => bannerPath(f) === '/ads/' + file);
+  }
+  function slot(frame) {
+    return frame.closest('.ad-slot, #kv-top-header-ad, #kv-article-bottom-ad') || frame.parentElement;
+  }
+  function collapse(el, value) {
+    if (el) el.toggleAttribute('data-kv-banner-collapsed', !!value);
+  }
+  function scrollOffset(navHeight, bannerHeight) {
+    document.documentElement.style.setProperty('--kv-nav-height', navHeight + 'px');
+    document.documentElement.style.setProperty('--kv-banner-offset', navHeight + bannerHeight + 12 + 'px');
+  }
+  function updateBannerGeometry() {
+    const nav = document.querySelector('nav.navbar');
+    const navHeight = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+    if (!horizontal || dismissed) {
+      scrollOffset(navHeight, 0);
+      document.documentElement.classList.remove('kv-desktop-banner-active');
+      return;
+    }
+    const {wrap, creative} = horizontal;
+    // A sticky desktop creative must fit at its actual size; no scaling.
+    // Use the slot's parent to make it possible to restore a collapsed slot.
+    const parentWidth = Math.floor(wrap.parentElement?.clientWidth || document.documentElement.clientWidth);
+    const fitsFormat = creative.width === 728 ? innerWidth >= 768 : innerWidth < 768;
+    const fits = fitsFormat && parentWidth >= creative.width;
+    collapse(wrap, !fits);
+    const sticky = fits && creative.width === 728 && isArticleDetail() && pc.matches &&
+      innerHeight >= Math.max(560, navHeight + 120 + 220);
+    wrap.classList.toggle('kv-desktop-banner-sticky', sticky);
+    document.documentElement.classList.toggle('kv-desktop-banner-active', sticky);
+    scrollOffset(navHeight, sticky ? Math.ceil(wrap.getBoundingClientRect().height) : 0);
+    window.dispatchEvent(new Event('kv:banner-layout'));
+  }
+  function activateHorizontal(wrap, creative) {
+    if (dismissed || !creative || requested) return false;
+    requested = true;
+    const existing = exactFrames(creative.file);
+    const existingFrame = existing[0];
+    let frame = existingFrame;
+    if (frame) {
+      const originalWrap = slot(frame);
+      if (originalWrap && originalWrap !== wrap) collapse(wrap, true);
+      wrap = originalWrap || wrap;
+    } else {
+      frame = document.createElement('iframe');
+      frame.width = creative.width;
+      frame.height = creative.height;
+      frame.title = 'Adsterra banner ' + creative.width + 'x' + creative.height;
+      frame.setAttribute('scrolling', 'no');
+      frame.setAttribute('data-kv-ad-src', '/ads/' + creative.file);
+      wrap.appendChild(frame);
+    }
+    wrap.classList.add('kv-owned-horizontal-banner');
     wrap.style.boxSizing = 'border-box';
     wrap.style.width = '100%';
-    wrap.style.maxWidth = '100%';
+    wrap.style.paddingInline = '0';
     wrap.style.minWidth = '0';
-    // A 320px phone cannot accommodate 320px + 16px of padding.
-    wrap.style.paddingLeft = '0';
-    wrap.style.paddingRight = '0';
-    const width = Math.floor(wrap.clientWidth);
-    const desktop = window.innerWidth >= 768 && width >= 728;
-    const creative = desktop ? {width: 728, height: 90, file: 'ad-728x90.html'} :
-      (width >= 320 ? {width: 320, height: 50, file: 'ad-320x50.html'} : null);
-    // Hidden/narrow/zero-width containers get no request, not a clipped ad.
-    if (!creative || wrap.getClientRects().length === 0) return false;
+    wrap.style.maxWidth = '100%';
     wrap.setAttribute('role', 'region');
     wrap.setAttribute('aria-label', 'Advertisement');
-    const label = document.createElement('span');
-    label.textContent = 'Advertisement';
-    label.style.cssText = 'font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;';
-    const iframe = document.createElement('iframe');
-    iframe.width = creative.width;
-    iframe.height = creative.height;
-    iframe.title = 'Adsterra banner ' + creative.width + 'x' + creative.height;
-    iframe.setAttribute('scrolling', 'no');
-    if (lazy) iframe.loading = 'lazy';
-    iframe.style.cssText = 'border:0;display:block;max-width:100%;overflow:hidden;';
-    iframe.style.width = creative.width + 'px';
-    iframe.style.height = creative.height + 'px';
-    // Mark first to prevent competing bootstraps requesting another iframe.
-    wrap.dataset.kvBannerMounted = creative.width + 'x' + creative.height;
-    iframe.src = '/ads/' + creative.file;
-    wrap.append(label, iframe);
+    frame.style.cssText += ';border:0;display:block;width:' + creative.width + 'px;height:' + creative.height + 'px;max-width:none;flex-shrink:0';
+    if (!wrap.querySelector('.kv-banner-label')) {
+      const label = document.createElement('span');
+      label.className = 'kv-banner-label';
+      label.textContent = 'Advertisement';
+      wrap.prepend(label);
+    }
+    if (creative.width === 728 && isArticleDetail() && !wrap.querySelector('.kv-banner-close')) {
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'kv-banner-close';
+      close.setAttribute('aria-label', 'Close advertisement');
+      close.textContent = '×';
+      close.addEventListener('click', function () {
+        dismissed = true;
+        collapse(wrap, true);
+        updateBannerGeometry();
+        window.dispatchEvent(new Event('kv:banner-layout'));
+        const next = document.querySelector('nav.navbar a');
+        if (next) next.focus({preventScroll: true});
+      });
+      wrap.appendChild(close);
+    }
+    // Only selected creative is activated. Known static alternatives stay inert.
+    for (const candidate of [...exactFrames(BANNERS.desktop.file), ...exactFrames(BANNERS.mobile.file)]) {
+      if (candidate !== frame) {
+        // Known alternate wrappers have inert data-src in corrected source.
+        collapse(slot(candidate), true);
+      }
+    }
+    if (frame.hasAttribute('data-kv-ad-src') && !frame.getAttribute('src')) {
+      frame.src = frame.getAttribute('data-kv-ad-src');
+    }
+    horizontal = {wrap, creative};
+    updateBannerGeometry();
     return true;
+  }
+  window.kvMountExistingBanner = function (wrap) {
+    if (!wrap || dismissed) return false;
+    if (wrap.id === 'kv-article-bottom-ad') {
+      collapse(wrap, true);
+      return false; // the top placement already owns this code
+    }
+    if (wrap.id !== 'kv-top-header-ad') return false;
+    if (horizontal) {
+      if (wrap !== horizontal.wrap) collapse(wrap, true);
+      updateBannerGeometry();
+      return true;
+    }
+    wrap.style.paddingInline = '0';
+    const available = Math.floor(wrap.clientWidth || wrap.parentElement?.clientWidth || 0);
+    const creative = innerWidth >= 768 && available >= 728 ? BANNERS.desktop :
+      (innerWidth < 768 && available >= 320 ? BANNERS.mobile : null);
+    if (!creative) {
+      collapse(wrap, true);
+      for (const candidate of [...exactFrames(BANNERS.desktop.file), ...exactFrames(BANNERS.mobile.file)]) collapse(slot(candidate), true);
+      return false;
+    }
+    collapse(wrap, false);
+    return activateHorizontal(wrap, creative);
   };
+  window.kvRefreshBannerLayout = updateBannerGeometry;
+  window.addEventListener('resize', function () {
+    const wrap = document.getElementById('kv-top-header-ad');
+    if (!horizontal && !dismissed && wrap) window.kvMountExistingBanner(wrap);
+    else updateBannerGeometry();
+  }, {passive: true});
+  if (pc.addEventListener) pc.addEventListener('change', updateBannerGeometry);
+  if (typeof ResizeObserver === 'function') {
+    const watchNav = () => {
+      const nav = document.querySelector('nav.navbar');
+      if (nav) new ResizeObserver(updateBannerGeometry).observe(nav);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchNav, {once:true});
+    else watchNav();
+  }
+  window.dispatchEvent(new Event('kv:banner-ready'));
 
   let restoreDrawerFocus = null;
   function updateDrawerControls(open) {
@@ -113,6 +231,8 @@
 
   // Build and inject HTML components if missing
   function initMobileNav() {
+    if (window.__kvMobileNavInitialized) return;
+    window.__kvMobileNavInitialized = true;
     const currentPath = window.location.pathname.toLowerCase();
     const currentHash = window.location.hash.toLowerCase();
 
@@ -289,7 +409,8 @@
     ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, mountTopAdLazy, { once: true, passive: true });
     });
-    window.addEventListener('load', function () { setTimeout(mountTopAdLazy, 3500); });
+    if (document.readyState === 'complete') setTimeout(mountTopAdLazy, 3500);
+    else window.addEventListener('load', function () { setTimeout(mountTopAdLazy, 3500); }, {once: true});
 
 
     // Close on Escape key
