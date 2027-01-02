@@ -1,0 +1,53 @@
+name: KrishnaVibez dual theme (offline browser)
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'website/public/js/mobile-nav.js'
+      - 'website/public/css/theme.css'
+      - 'test_kv_theme.cjs'
+      - '.github/workflows/website-theme-offline.yml'
+permissions:
+  contents: read
+concurrency:
+  group: kv-theme-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Chromium and Hindi preview font
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kv-theme-browser" --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/kv-theme-browser/node_modules/.bin/playwright" install chromium
+          if ! fc-list :lang=hi family | grep -qi 'Noto Sans Devanagari'; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-core; fi
+          fc-list :lang=hi family
+      - name: Verify both preferences and real layouts with all ads and third parties mocked
+        env:
+          KV_PREVIEW_DIR: ${{ runner.temp }}/kv-theme-preview
+        run: NODE_PATH="$RUNNER_TEMP/kv-theme-browser/node_modules" node test_kv_theme.cjs
+      - name: Preserve offline preview images
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: krishnavibez-dual-theme-offline-preview
+          path: ${{ runner.temp }}/kv-theme-preview
+          retention-days: 3
+          if-no-files-found: warn
+  generator-safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check 'Pillow==13.0.0'
+      - name: Verify all future and mobile insertion/release guards
+        env:
+          KV_FIXTURE_ROOT: ${{ github.workspace }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest -v test_future_article_guard test_mobile_article_candidate test_mobile_article_package test_mobile_article_release

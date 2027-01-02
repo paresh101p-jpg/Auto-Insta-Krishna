@@ -32,7 +32,7 @@ const mockPhoto='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="67
        if(realImages&&fs.existsSync(f))return route.fulfill({status:200,contentType:mediaTypes[path.extname(f)],body:fs.readFileSync(f)});
        return route.fulfill({status:200,contentType:'image/svg+xml',body:mockPhoto});
      }
-     const allowed=['/js/mobile-nav.js','/js/adblock-notice.js','/js/listing-ui.js','/css/style.css','/css/listing-ui.css'];
+     const allowed=['/js/mobile-nav.js','/js/adblock-notice.js','/js/listing-ui.js','/css/style.css','/css/listing-ui.css','/css/theme.css'];
      if(allowed.includes(p)||p.endsWith('.html')){
        if(fs.existsSync(f)){
          let body=fs.readFileSync(f);

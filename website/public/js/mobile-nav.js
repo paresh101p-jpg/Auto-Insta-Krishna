@@ -450,3 +450,80 @@
     initMobileNav();
   }
 })();
+
+
+/* Theme enhancement is independent of navigation and the banner engine above. */
+(function () {
+  'use strict';
+  if (window.top !== window.self || window.__kvThemeStarted) return;
+  window.__kvThemeStarted = true;
+  const key = 'kv-theme-v1';
+  const root = document.documentElement;
+  const getTheme = () => { try { return localStorage.getItem(key) === 'light' ? 'light' : 'dark'; } catch (_) { return 'dark'; } };
+  const apply = (theme, button) => {
+    root.dataset.kvTheme = theme;
+    if (button) {
+      const light = theme === 'light';
+      button.setAttribute('aria-pressed', String(light));
+      const next = light ? 'Dark mode / डार्क थीम' : 'Light mode / लाइट थीम';
+      button.setAttribute('aria-label', next);
+      button.title = next;
+      button.querySelector('.kv-theme-icon').textContent = light ? '☾' : '☀';
+      button.querySelector('.kv-theme-label').textContent = light ? 'Dark' : 'Light';
+    }
+  };
+  function start() {
+    const navbar = document.querySelector('.navbar .nav-container');
+    const article = document.querySelector('.article-wrap, .article-page-wrapper');
+    if (!navbar && !article) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/css/theme.css?v=20270102-1';
+    link.id = 'kv-theme-css';
+    link.addEventListener('load', function () {
+      if (document.getElementById('kv-theme-toggle')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'kv-theme-toggle';
+      button.className = 'kv-theme-toggle';
+      button.innerHTML = '<span aria-hidden="true" class="kv-theme-icon"></span><span aria-hidden="true" class="kv-theme-label"></span>';
+      if (navbar) {
+        const parent = navbar.querySelector('.nav-actions') || navbar;
+        const menu = parent.querySelector('.mobile-menu-btn');
+        parent.insertBefore(button, menu || null);
+      } else {
+        // A number of older article pages have no top navigation. Give the
+        // preference its own in-flow row inside the content, never an ad overlay.
+        const row = document.createElement('div');
+        row.className = 'kv-theme-legacy-row';
+        row.appendChild(button);
+        article.prepend(row);
+      }
+      apply(getTheme(), button);
+      button.addEventListener('click', function () {
+        const mode = root.dataset.kvTheme === 'light' ? 'dark' : 'light';
+        apply(mode, button);
+        try { localStorage.setItem(key, mode); } catch (_) {}
+      });
+      window.addEventListener('storage', function (e) {
+        if (e.key === key || e.key === null) apply(getTheme(), button);
+      });
+      // Only decoration animates once on actual visibility. Content is never
+      // hidden. No continuous animation loop or scrolling listener.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) entry.target.classList.add('kv-wave-seen');
+            observer.unobserve(entry.target);
+          }
+        }, {threshold: 0.18});
+        for (const card of document.querySelectorAll('.article-card, .home-article-card, .post-card')) observer.observe(card);
+      }
+      root.classList.add('kv-theme-ready');
+    }, {once:true});
+    document.head.appendChild(link);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
