@@ -1,0 +1,153 @@
+/* KrishnaVibez, a calm devotional light theme and lightweight accent wave.
+   Shared by legacy templates via mobile-nav.js; no content or ad styling. */
+html[data-kv-theme="dark"] { color-scheme:dark; --kv-accent:#f5c542; --kv-wave:#ffe8a4; --kv-rim:#b88b35; --kv-toggle-bg:#182132; --kv-toggle-text:#ffe6a5; }
+html[data-kv-theme="light"] {
+ color-scheme:light;
+ --bg-dark:#fff8ec!important; --bg-card:#fffdf7!important; --bg-card-hover:#fff5df!important;
+ --bg-glass:#fbefda!important; --bg-surface:#fffaf0!important; --bg-elevated:#f4e7cf!important;
+ --gold-primary:#805010!important; --gold-light:#5d3909!important; --gold-dark:#98621b!important;
+ --gold-gradient:linear-gradient(135deg,#ffde8e,#eab64b)!important;
+ --gold-glow:rgba(157,103,22,.16)!important; --border-gold:#b98c42!important;
+ --text-main:#302415!important; --text-muted:#655641!important; --text-dim:#6f5f48!important;
+ --text-silver:#49382a!important; --text-light:#3d2d1e!important; --text-pure:#302415!important;
+ --border-subtle:#ddc9a6!important; --peacock-cyan:#006b5c!important;
+ --peacock-blue:#175ba7!important; --border-cyan:#9abdb4!important;
+ --whatsapp-green:#176538!important; --shadow-card:0 8px 24px rgba(108,75,28,.10)!important;
+ --shadow-gold:0 5px 18px rgba(154,104,28,.14)!important;
+ --kv-accent:#805010; --kv-wave:#d89b31; --kv-rim:#d2ae69;
+ --kv-toggle-bg:#fff3dc; --kv-toggle-text:#694007;
+}
+html[data-kv-theme="light"] body {
+ background-color:var(--bg-dark)!important; color:var(--text-main)!important;
+ background-image:radial-gradient(ellipse at 18% 4%,rgba(206,150,56,.12),transparent 48%),radial-gradient(ellipse at 97% 70%,rgba(39,126,107,.04),transparent 44%)!important;
+ background-attachment:scroll!important;
+}
+/* Buttons are consistently in-flow, separated from ad slots. */
+.kv-theme-toggle {
+ box-sizing:border-box; display:inline-flex!important; align-items:center; justify-content:center; gap:6px;
+ flex:0 0 auto; min-width:44px; min-height:44px; padding:4px 9px;
+ border:1px solid var(--kv-rim,#b88b35); border-radius:11px;
+ background:var(--kv-toggle-bg,#182132); color:var(--kv-toggle-text,#ffe6a5);
+ cursor:pointer; font:700 .78rem/1.05 system-ui,sans-serif; white-space:nowrap;
+ -webkit-tap-highlight-color:transparent;
+}
+.kv-theme-icon { font-size:1.2rem; line-height:1; }
+.kv-theme-label { line-height:1; }
+.kv-theme-toggle:focus-visible { outline:3px solid var(--kv-accent,#f5c542); outline-offset:2px; }
+.kv-theme-legacy-row { display:flex; justify-content:flex-end; margin:0 0 10px; }
+@media(max-width:1100px) { .kv-theme-toggle { width:44px;padding:0; } .kv-theme-label { display:none; } }
+@media(max-width:767px) {
+ .kv-listing-view.kv-compact-nav-ready .navbar .nav-actions { gap:4px!important; }
+ .kv-listing-view.kv-compact-nav-ready .navbar .brand-text-wrap { min-width:0; }
+ .kv-listing-view.kv-compact-nav-ready .navbar .brand-name { font-size:clamp(.89rem,3.9vw,1.1rem)!important; letter-spacing:.01em!important; }
+ .kv-listing-view.kv-compact-nav-ready .navbar .brand-link { gap:7px!important; }
+ .kv-listing-view.kv-compact-nav-ready .navbar .brand-logo-img { width:36px!important;height:36px!important; }
+}
+/* Explicit overrides for older templates that embed their dark palette literally. */
+html[data-kv-theme="light"] :is(.navbar,.mobile-bottom-nav,.mobile-drawer,.drawer-header,.footer,.legal-card,.contact-info-card,.form-control,.comment-input,.comments-container,.comment-item,.search-input,.category-filter-section,.cat-modal,.cat-modal-header,.cat-modal-search-box,.cat-modal-card,.cat-pill,.cat-nav-btn,.sort-btn,.post-card,.article-card,.home-article-card,.toc-card,.faq-item,.share-bar,.author-bio-card,.mission-card,.editorial-mission-card,.mission-pillar-item,.detail-metric-box,.post-detail-card,.post-content-body,.editorial-signoff-strip) {
+ background:var(--bg-card)!important; color:var(--text-main)!important; border-color:var(--border-subtle)!important;
+ box-shadow:var(--shadow-card)!important;
+}
+html[data-kv-theme="light"] .kv-listing-view.kv-compact-nav-ready .navbar { background:rgba(255,253,247,.98)!important; border-bottom-color:var(--border-subtle)!important; }
+html[data-kv-theme="light"] :is(.ambient-glow-1,.ambient-glow-2) { display:none!important; }
+html[data-kv-theme="light"] :is(.brand-name,.drawer-brand-name,.hero-title span.gold,.article-main-title,h1.article-title,.section-title span.gold) {
+ background:none!important; color:#694007!important; -webkit-text-fill-color:currentColor!important;
+}
+html[data-kv-theme="light"] :is(.brand-tagline,.drawer-brand-sub,.hero-pill) { color:#006655!important; }
+html[data-kv-theme="light"] :is(.nav-link,.drawer-nav-link,.d-soc-btn,.b-nav-item,.drawer-close-btn,.drawer-group-title,.cat-pill,.sort-btn,.article-author,.article-read-time,.home-article-time,.home-article-author,.section-subtitle,.hero-subtitle,.meta-bar,.breadcrumbs,.post-meta-row,.card-date-row,.footer-links li a,.footer-bottom,.info-val,.comment-date,.article-author-bar) { color:var(--text-muted)!important; }
+html[data-kv-theme="light"] :is(.nav-link:hover,.nav-link.active,.drawer-nav-link:hover,.drawer-nav-link.active,.b-nav-item:hover,.b-nav-item.active,.mobile-menu-btn,.hero-pill,.cat-all-btn,.article-tag,.article-badge,.home-article-tag,.article-read-badge,.editorial-badge,.quick-tag-pill,.cat-modal-card.active) {
+ color:#704607!important; background:#f7e8c9!important; border-color:#c8a367!important;
+}
+html[data-kv-theme="light"] :is(.b-nav-item.b-nav-wa,.d-soc-btn.whatsapp) { color:#176538!important; }
+html[data-kv-theme="light"] :is(.drawer-close-btn,.cat-modal-close,.cat-nav-btn,.mobile-menu-btn) { background:#fff1d6!important; border-color:#d3b57b!important; }
+html[data-kv-theme="light"] :is(.articles-hero,.hero-section) { color:var(--text-main)!important; background:radial-gradient(ellipse at 50% 0%,rgba(216,155,49,.16),transparent 78%)!important; }
+html[data-kv-theme="light"] :is(.articles-hero h1,.kv-listing-view .articles-hero h1,.article-card .article-title,.kv-listing-view #articlesGrid .article-title,.home-article-title,.section-title,.banner-title) { color:#593508!important; -webkit-text-fill-color:currentColor!important; }
+html[data-kv-theme="light"] :is(.articles-hero p,.kv-listing-view .articles-hero p,.article-summary,.kv-listing-view #articlesGrid .article-summary,.home-article-excerpt,.card-desc,.article-content p,.article-content ol,.article-content ul,.article-body-content p,.article-body-content li,.legal-content p,.legal-content li,.author-bio-text,.affiliate-disclosure,.faq-answer,.comment-text,.card-quote-content,.banner-desc,.editorial-mission-body) { color:#49382a!important; }
+html[data-kv-theme="light"] :is(.article-content blockquote,.article-body-content blockquote,.shlok-box,.padachheda-box,.practical-box,.card-quote-box,.featured-articles-banner,.whatsapp-join-card,.post-social-box,.card-metrics-strip,.detail-metrics-strip) {
+ color:#49382a!important; background:#faf0d9!important; border-color:#d6b982!important; box-shadow:none!important;
+}
+html[data-kv-theme="light"] :is(.article-content a,.article-body-content a,.toc-card a,.legal-content a,.info-val a) { color:#195b8a!important; text-decoration-color:#195b8a; }
+html[data-kv-theme="light"] :is(.article-content h2,.article-content h3,.article-body-content h2,.article-body-content h3,.shlok-sanskrit,.shlok-ref,.faq-question,.faq-item h3,.editorial-mission-title,.footer-col h3) { color:#694007!important; }
+html[data-kv-theme="light"] :is(.hero-refresh-btn,.read-more-btn,.home-article-read-btn,.btn-read-full,.banner-btn,.btn-load-more,.cat-pill.active,.cat-nav-btn:hover,.back-home a) {
+ color:#694007!important; background:#ffe1a0!important; border-color:#b98c42!important; box-shadow:0 3px 9px rgba(123,79,15,.12)!important;
+}
+html[data-kv-theme="light"] :is(.read-more-btn:hover,.home-article-read-btn:hover,.btn-read-full:hover,.back-home a:hover) { background:#edbf60!important;color:#452803!important; }
+html[data-kv-theme="light"] :is(.share-wa,.whatsapp-btn,.btn-whatsapp-share) { color:#073a1a!important; }
+html[data-kv-theme="light"] :is(.share-fb,.share-tg) { color:#fff!important; background:#175a94!important; }
+html[data-kv-theme="light"] :is(.kv-listing-view .kv-pagination,.kv-listing-view .kv-page-status) { color:var(--text-main)!important; }
+html[data-kv-theme="light"] .kv-listing-view .kv-page-control { color:#694007!important; background:#fff8ea!important; border-color:#b98c42!important; }
+html[data-kv-theme="light"] .kv-listing-view .kv-page-control[aria-current="page"] { background:#edbf60!important; color:#452803!important; }
+html[data-kv-theme="light"] :is(.kv-listing-view .kv-page-control,.kv-listing-view #articlesGrid .read-more-btn):focus-visible { outline-color:#805010!important; }
+html[data-kv-theme="light"] :is(.article-card,.home-article-card,.post-card,.hero-img-box) { box-shadow:0 6px 20px rgba(117,81,25,.12)!important; }
+html[data-kv-theme="light"] :is(.article-tag,.home-article-tag,.article-tag *) { color:#694007!important; }
+/* A thin, in-bounds accent, not a content overlay. Cards stay visible even
+   without JS, motion support or observer. No ad wrapper is a selector here. */
+html.kv-theme-ready :is(.article-card,.home-article-card,.post-card) { position:relative; border-color:var(--kv-rim,#b88b35); }
+html.kv-theme-ready :is(.article-card,.home-article-card,.post-card)::after,
+html.kv-theme-ready .navbar::after {
+ content:""; position:absolute; pointer-events:none; inset:auto 0 0; height:2px;
+ background:linear-gradient(90deg,transparent,var(--kv-wave,#ffe8a4) 42%,var(--kv-accent,#f5c542) 64%,transparent);
+ opacity:.65; transform-origin:left; border-radius:2px;
+}
+html.kv-theme-ready :is(.article-card,.home-article-card,.post-card)::after { inset:0 0 auto; opacity:.7; }
+@media(hover:hover) {
+ html.kv-theme-ready :is(.article-card,.home-article-card,.post-card):hover { border-color:var(--kv-accent,#f5c542)!important; }
+ html.kv-theme-ready .kv-theme-toggle:hover { box-shadow:0 0 0 2px var(--kv-rim,#b88b35); }
+}
+@media(prefers-reduced-motion:no-preference) {
+ html.kv-theme-ready .navbar::after { animation:kv-accent-wave 1.1s ease-out 1 both; }
+ html.kv-theme-ready .kv-wave-seen::after { animation:kv-accent-wave 800ms ease-out 1 both; }
+}
+@keyframes kv-accent-wave {
+ from { transform:scaleX(.1); opacity:.2; }
+ 65% { transform:scaleX(1); opacity:1; }
+ to { transform:scaleX(1); opacity:.65; }
+}
+@media(prefers-reduced-motion:reduce) {
+ html.kv-theme-ready :is(.navbar,.article-card,.home-article-card,.post-card)::after { animation:none!important; transform:none!important; }
+ html[data-kv-theme] { scroll-behavior:auto!important; }
+}
+
+/* Devotional article entry: a warm, diffused golden halo on the existing hero.
+   Never dim, cover or move the image or reading text; no repeated animation. */
+html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) :is(.article-header,.hero-img-box) {
+ border-color:var(--kv-rim,#b88b35)!important;
+}
+html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .article-header {
+ background-image:radial-gradient(ellipse at 50% 0%,rgba(213,164,69,.11),transparent 70%);
+}
+html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box {
+ box-shadow:0 0 0 1px var(--kv-rim,#b88b35),0 7px 27px rgba(218,163,62,.20)!important;
+}
+html[data-kv-theme="light"].kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box {
+ box-shadow:0 0 0 1px #d2ae69,0 7px 26px rgba(165,116,31,.18)!important;
+}
+html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box { position:relative; }
+html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box::after {
+ content:""; position:absolute; pointer-events:none; inset:0; border:1px solid var(--kv-wave,#ffe8a4);
+ border-radius:inherit; box-shadow:inset 0 0 9px rgba(218,163,62,.14); opacity:.6;
+}
+@media(prefers-reduced-motion:no-preference) {
+ html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box::after { animation:kv-divine-aura 1.25s ease-out 1 both; }
+}
+@keyframes kv-divine-aura { from {opacity:.05;} 55% {opacity:.85;} to {opacity:.6;} }
+@media(prefers-reduced-motion:reduce) {
+ html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box::after { animation:none!important; }
+}
+
+/* Desktop header fit: social link names remain in the accessibility tree.
+   Narrow laptops use a deliberate, compact second row, never clipping a link. */
+@media(min-width:768px) {
+ html.kv-theme-ready .navbar .nav-container { flex-wrap:wrap!important; gap:8px!important; }
+ html.kv-theme-ready .navbar .nav-actions { gap:6px!important; min-width:0; max-width:100%; flex:0 1 auto; flex-wrap:wrap!important; justify-content:flex-end; }
+ html.kv-theme-ready .navbar .nav-center { min-width:0; gap:6px!important; flex-wrap:wrap!important; }
+ html.kv-theme-ready .navbar .nav-social-btn { box-sizing:border-box; display:inline-flex!important; justify-content:center; flex:0 0 auto; width:44px; height:44px; min-width:44px; min-height:44px; padding:0!important; position:relative; }
+ html.kv-theme-ready .navbar .nav-social-btn span { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap; padding:0!important; margin:0!important; }
+ html.kv-theme-ready .navbar .nav-social-btn svg { width:17px; height:17px; }
+}
+@media(min-width:768px) and (max-width:1199px) {
+ html.kv-theme-ready .navbar .nav-container { display:grid!important; grid-template-columns:minmax(0,1fr) auto; }
+ html.kv-theme-ready .navbar .brand-link { grid-column:1; grid-row:1; min-width:0; }
+ html.kv-theme-ready .navbar .nav-actions { grid-column:2; grid-row:1; }
+ html.kv-theme-ready .navbar .nav-center { grid-column:1/-1; grid-row:2; justify-content:center; }
+}
