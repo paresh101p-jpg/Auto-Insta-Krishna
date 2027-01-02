@@ -1,0 +1,53 @@
+name: KrishnaVibez mobile listing UI (offline preview)
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'website/public/index.html'
+      - 'website/public/articles.html'
+      - 'website/public/js/listing-ui.js'
+      - 'website/public/css/listing-ui.css'
+      - 'test_kv_listing_ui.cjs'
+      - '.github/workflows/website-listing-ui-offline.yml'
+permissions:
+  contents: read
+concurrency:
+  group: kv-listing-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned browser test harness
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kv-listing-browser" --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/kv-listing-browser/node_modules/.bin/playwright" install chromium
+      - name: Verify real mobile/listing layouts, pagination and history with all vendor traffic mocked
+        env:
+          KV_PREVIEW_DIR: ${{ runner.temp }}/kv-listing-preview
+        run: NODE_PATH="$RUNNER_TEMP/kv-listing-browser/node_modules" node test_kv_listing_ui.cjs
+      - name: Preserve explicitly synthetic-ad preview screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: krishnavibez-mobile-listing-mocked-preview
+          path: ${{ runner.temp }}/kv-listing-preview
+          retention-days: 3
+          if-no-files-found: error
+  generator-safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned image decoder
+        run: python3 -m pip install --disable-pip-version-check 'Pillow==13.0.0'
+      - name: Verify future and mobile article insertions preserve all listing bytes and URLs
+        env:
+          KV_FIXTURE_ROOT: ${{ github.workspace }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest -v test_future_article_guard test_mobile_article_candidate test_mobile_article_package test_mobile_article_release
