@@ -56,14 +56,9 @@
 
 
   function makeBannerBox(id) {
-    var isDesktop = window.innerWidth >= 768;
     var wrap = document.createElement('div');
     wrap.id = id;
-    wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Advertisement');
-    wrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px;margin:14px auto;overflow:hidden;clear:both;';
-    wrap.innerHTML = isDesktop
-      ? '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-728x90.html" width="728" height="90" loading="lazy" title="Adsterra banner 728x90" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>'
-      : '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:4px;">Advertisement</span><iframe src="/ads/ad-320x50.html" width="320" height="50" loading="lazy" title="Adsterra banner 320x50" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>';
+    wrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;margin:14px auto;overflow:hidden;clear:both;';
     return wrap;
   }
 
@@ -127,12 +122,15 @@
     if (!document.body) return;
     ensureSiteHeaderAndNav();
     // 1. Top Header Banner on any page (if not already mounted by mobile-nav.js)
-    if (!document.getElementById('kv-top-header-ad')) {
+    var topAd = document.getElementById('kv-top-header-ad');
+    if (!topAd) {
       var nav = document.querySelector('nav.navbar') || document.querySelector('header');
-      var topAd = makeBannerBox('kv-top-header-ad');
+      topAd = makeBannerBox('kv-top-header-ad');
       if (nav && nav.parentNode) nav.parentNode.insertBefore(topAd, nav.nextSibling);
       else document.body.prepend(topAd);
     }
+    // The existing mobile-nav engine also invokes this one idempotent mount.
+    window.kvMountExistingBanner(topAd);
 
     // 2. High-earning In-Article Placements on /articles/* pages
     var article = document.querySelector('article');
@@ -160,10 +158,12 @@
         else article.appendChild(nativeWrap);
       }
 
-      if (!document.getElementById('kv-article-bottom-ad')) {
-        var endAd = makeBannerBox('kv-article-bottom-ad');
-        if (article.parentNode) article.parentNode.insertBefore(endAd, article.nextSibling);
+      var endAd = document.getElementById('kv-article-bottom-ad');
+      if (!endAd && article.parentNode) {
+        endAd = makeBannerBox('kv-article-bottom-ad');
+        article.parentNode.insertBefore(endAd, article.nextSibling);
       }
+      if (endAd) window.kvMountExistingBanner(endAd, true);
     }
 
     // 3. Left & Right Sticky 160x600 Skyscraper Ads on wide desktop screens (>= 1540px, zero overlap)
@@ -187,7 +187,7 @@
     ensureSiteHeaderAndNav();
     var adsDone = false;
     function runAds() {
-      if (adsDone) return;
+      if (adsDone || typeof window.kvMountExistingBanner !== 'function') return;
       adsDone = true;
       mountArticleAndHeaderAds();
     }

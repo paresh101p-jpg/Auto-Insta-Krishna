@@ -6,6 +6,57 @@
 (function () {
   'use strict';
 
+  // One shared mount authority for existing header/end banner placements.  
+  // Measure the actual container, not just the viewport, before requesting the
+  // vendor's existing fixed creative. Never crop or stretch a 320/728 banner.
+  window.kvMountExistingBanner = function (wrap, lazy = false) {
+    if (!wrap || !['kv-top-header-ad', 'kv-article-bottom-ad'].includes(wrap.id)) return false;
+    if (wrap.dataset.kvBannerMounted || wrap.querySelector('iframe')) return true;
+    wrap.style.boxSizing = 'border-box';
+    wrap.style.width = '100%';
+    wrap.style.maxWidth = '100%';
+    wrap.style.minWidth = '0';
+    // A 320px phone cannot accommodate 320px + 16px of padding.
+    wrap.style.paddingLeft = '0';
+    wrap.style.paddingRight = '0';
+    const width = Math.floor(wrap.clientWidth);
+    const desktop = window.innerWidth >= 768 && width >= 728;
+    const creative = desktop ? {width: 728, height: 90, file: 'ad-728x90.html'} :
+      (width >= 320 ? {width: 320, height: 50, file: 'ad-320x50.html'} : null);
+    // Hidden/narrow/zero-width containers get no request, not a clipped ad.
+    if (!creative || wrap.getClientRects().length === 0) return false;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', 'Advertisement');
+    const label = document.createElement('span');
+    label.textContent = 'Advertisement';
+    label.style.cssText = 'font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;';
+    const iframe = document.createElement('iframe');
+    iframe.width = creative.width;
+    iframe.height = creative.height;
+    iframe.title = 'Adsterra banner ' + creative.width + 'x' + creative.height;
+    iframe.setAttribute('scrolling', 'no');
+    if (lazy) iframe.loading = 'lazy';
+    iframe.style.cssText = 'border:0;display:block;max-width:100%;overflow:hidden;';
+    iframe.style.width = creative.width + 'px';
+    iframe.style.height = creative.height + 'px';
+    // Mark first to prevent competing bootstraps requesting another iframe.
+    wrap.dataset.kvBannerMounted = creative.width + 'x' + creative.height;
+    iframe.src = '/ads/' + creative.file;
+    wrap.append(label, iframe);
+    return true;
+  };
+
+  let restoreDrawerFocus = null;
+  function updateDrawerControls(open) {
+    for (const id of ['mobileMenuBtn', 'bNavMenu']) {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.setAttribute('aria-controls', 'mobileDrawer');
+        btn.setAttribute('aria-expanded', String(open));
+      }
+    }
+  }
+
   // Toggle drawer state
   window.toggleMobileNav = function (e) {
     if (e) {
@@ -29,7 +80,14 @@
     const overlay = document.getElementById('mobileDrawerOverlay');
     const hamburger = document.getElementById('mobileMenuBtn');
 
-    if (drawer) drawer.classList.add('open');
+    if (!drawer) return;
+    restoreDrawerFocus = document.activeElement;
+    drawer.inert = false;
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('open');
+    updateDrawerControls(true);
+    const close = drawer.querySelector('.drawer-close-btn');
+    if (close) close.focus();
     if (overlay) overlay.classList.add('open');
     if (hamburger) hamburger.classList.add('active');
     document.body.classList.add('mobile-nav-lock');
@@ -41,7 +99,13 @@
     const overlay = document.getElementById('mobileDrawerOverlay');
     const hamburger = document.getElementById('mobileMenuBtn');
 
-    if (drawer) drawer.classList.remove('open');
+    if (!drawer || !drawer.classList.contains('open')) return;
+    if (restoreDrawerFocus && restoreDrawerFocus.isConnected && restoreDrawerFocus.focus) restoreDrawerFocus.focus();
+    restoreDrawerFocus = null;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.inert = true;
+    updateDrawerControls(false);
     if (overlay) overlay.classList.remove('open');
     if (hamburger) hamburger.classList.remove('active');
     document.body.classList.remove('mobile-nav-lock');
@@ -84,6 +148,11 @@
       const drawer = document.createElement('div');
       drawer.id = 'mobileDrawer';
       drawer.className = 'mobile-drawer';
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-modal', 'true');
+      drawer.setAttribute('aria-label', 'मुख्य मेनू');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
       drawer.innerHTML = `
         <div class="drawer-header">
           <a href="/" class="drawer-brand" onclick="closeMobileNav()">
@@ -108,7 +177,7 @@
               <span class="nav-txt">विशेष आध्यात्मिक लेख</span>
               <span class="nav-badge">नया</span>
             </a>
-            <a href="/#feed" class="drawer-nav-link" onclick="closeMobileNav()">
+            <a href="/feed" class="drawer-nav-link" onclick="closeMobileNav()">
               <span class="nav-ico">🪷</span>
               <span class="nav-txt">दैनिक दिव्य दर्शन</span>
             </a>
@@ -187,7 +256,7 @@
           <span class="b-nav-icon">📖</span>
           <span class="b-nav-label">ज्ञान लेख</span>
         </a>
-        <a href="/#feed" class="b-nav-item ${window.location.hash.includes('feed') ? 'active' : ''}" id="bNavFeed">
+        <a href="/feed" class="b-nav-item ${currentPath === '/feed' || currentPath === '/feed.html' ? 'active' : ''}" id="bNavFeed">
           <span class="b-nav-icon">🪷</span>
           <span class="b-nav-label">दर्शन</span>
         </a>
@@ -203,25 +272,19 @@
 
       document.body.appendChild(bottomNav);
     }
+    updateDrawerControls(false);
     // 4. Top Header Responsive Adsterra Banner (deferred until first interaction or 3.5s for 95+ PageSpeed)
     function mountTopAdLazy() {
-      if (window.__kvTopAdMounted) return;
-      window.__kvTopAdMounted = true;
       const navbar = document.querySelector('nav.navbar');
-      const isDesktop = window.innerWidth >= 768;
       let adWrap = document.getElementById('kv-top-header-ad');
       if (!adWrap) {
         adWrap = document.createElement('div');
         adWrap.id = 'kv-top-header-ad';
-        adWrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 4px;margin:0 auto;overflow:hidden;position:relative;z-index:5;';
+        adWrap.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0 4px;margin:0 auto;overflow:hidden;position:relative;z-index:5;';
         if (navbar && navbar.parentNode) navbar.parentNode.insertBefore(adWrap, navbar.nextSibling);
         else if (document.body) document.body.prepend(adWrap);
       }
-      adWrap.setAttribute('role', 'region');
-      adWrap.setAttribute('aria-label', 'Advertisement');
-      adWrap.innerHTML = isDesktop
-        ? '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;">Advertisement</span><iframe src="/ads/ad-728x90.html" width="728" height="90" title="Adsterra banner 728x90" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>'
-        : '<span style="font-size:10px;letter-spacing:0.6px;text-transform:uppercase;color:#cbd5e1;margin-bottom:3px;">Advertisement</span><iframe src="/ads/ad-320x50.html" width="320" height="50" title="Adsterra banner 320x50" scrolling="no" style="border:0;max-width:100%;display:block;overflow:hidden;"></iframe>';
+      window.kvMountExistingBanner(adWrap);
     }
     ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, mountTopAdLazy, { once: true, passive: true });
@@ -231,8 +294,16 @@
 
     // Close on Escape key
     document.addEventListener('keydown', function (e) {
+      const drawer = document.getElementById('mobileDrawer');
+      if (!drawer || !drawer.classList.contains('open')) return;
       if (e.key === 'Escape') {
         closeMobileNav();
+      } else if (e.key === 'Tab') {
+        const controls = Array.from(drawer.querySelectorAll('a[href], button:not([disabled])'));
+        if (!controls.length) return;
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
   }
