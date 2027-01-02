@@ -67,17 +67,19 @@
 
   .kv-listing-view .articles-hero {
     box-sizing:border-box; width:100%; max-width:100%!important; margin:0 auto 8px!important;
-    padding:20px 16px 18px!important;
+    padding:16px 12px 14px!important;
     background:radial-gradient(ellipse at 50% 0%,rgba(245,197,66,.12),transparent 72%)!important;
     border-bottom:1px solid rgba(245,197,66,.10);
   }
   .kv-listing-view .articles-hero h1 {
-    margin:0 0 9px!important; font-size:clamp(1.35rem,5.5vw,1.72rem)!important;
-    color:#ffdc77!important; line-height:1.42!important; overflow-wrap:anywhere;
+    margin:0 0 8px!important; font-size:clamp(1.2rem,5.2vw,1.6rem)!important;
+    font-family:var(--font-hindi,'Noto Sans Devanagari',system-ui,sans-serif)!important;
+    color:#ffdc77!important; line-height:1.36!important; overflow-wrap:anywhere;
   }
   .kv-listing-view .articles-hero p {
-    margin:0 auto!important; max-width:38rem!important; font-size:.94rem!important;
-    line-height:1.68!important; color:#dbe1ec!important; overflow-wrap:anywhere;
+    margin:0 auto!important; max-width:38rem!important; font-size:.9rem!important;
+    font-family:var(--font-hindi,'Noto Sans Devanagari',system-ui,sans-serif)!important;
+    line-height:1.55!important; color:#dbe1ec!important; overflow-wrap:anywhere;
   }
 
   .kv-listing-view #articlesGrid {

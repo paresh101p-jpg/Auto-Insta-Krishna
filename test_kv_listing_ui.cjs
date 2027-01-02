@@ -56,6 +56,7 @@ const mockPhoto='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="67
      navHeight:n.getBoundingClientRect().height,
      navCenter:getComputedStyle(document.querySelector('.nav-center')).display,
      heroTopPadding:getComputedStyle(h).paddingTop,heroHeight:h.getBoundingClientRect().height,
+     heroTextHeight:h.querySelector('h1').getBoundingClientRect().height+h.querySelector('p').getBoundingClientRect().height,
      menuWidth:m.getBoundingClientRect().width,menuHeight:m.getBoundingClientRect().height,
      firstCardWidth:c.getBoundingClientRect().width,columns:getComputedStyle(document.getElementById('articlesGrid')).gridTemplateColumns,
      scrollWidth:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,
@@ -65,7 +66,8 @@ const mockPhoto='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="67
    assert.ok(g.navHeight<=76,'header not compact');
    assert.equal(g.navCenter,'none','duplicate header links still visible');
    assert.ok(parseFloat(g.heroTopPadding)<=24,'large mobile hero whitespace remains');
-   assert.ok(g.heroHeight<215,'hero too tall');
+   assert.ok(g.heroHeight-g.heroTextHeight<=46,'excess whitespace beyond full title and paragraph copy');
+   assert.ok(g.heroHeight<280,'hero layout unexpectedly expanded');
    assert.ok(g.menuWidth>=44&&g.menuHeight>=44,'menu hit target');
    assert.ok(g.firstCardWidth>width-45&&g.firstCardWidth<=width,'card not one readable column');
    assert.equal(g.columns.trim().split(/\s+/).length,1,'listing not one column');
