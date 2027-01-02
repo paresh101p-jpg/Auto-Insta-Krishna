@@ -14,15 +14,15 @@ PENDING_FILE = os.path.join(REPO_ROOT, "pending_fb_post.json")
 
 # Import the posting helper from the main engine
 sys.path.insert(0, REPO_ROOT)
-from daily_trending_article_engine import post_to_facebook
+from daily_trending_article_engine import post_to_facebook, verify_pending_live
 
 def main():
     if not os.path.exists(PENDING_FILE):
         print("No pending_fb_post.json found. Nothing to post.")
         return 0
 
-    with open(PENDING_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    data, _ = verify_pending_live()
+    # Never post an unverified, stale or redirected canonical page.
 
     topic_meta = data["topic_meta"]
     hero_img = data["hero_img"]
