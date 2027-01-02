@@ -55,7 +55,12 @@ def verify_and_build(package, repo, sha, output):
     candidate.require(set(m)=={"schema","base_sha","files"} and m["schema"]==1 and re.fullmatch(r"[0-9a-f]{40}",sha) and m["base_sha"]==sha,"stale or invalid package base")
     candidate.require(m["files"]=={name:digest(package/name) for name in NAMES},"package checksum mismatch")
     spec=json.loads((package/"spec.json").read_text(encoding="utf-8"))
-    return candidate.prepare(repo,spec,[package/x for x in NAMES[1:]],output)
+    result=candidate.prepare(repo,spec,[package/x for x in NAMES[1:]],output)
+    proof=result/"candidate-manifest.json"
+    manifest=json.loads(proof.read_text(encoding="utf-8"))
+    manifest.update(base_sha=sha,input_manifest_sha256=hashlib.sha256(mf.read_bytes()).hexdigest())
+    proof.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+    return result
 
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest="command",required=True)
