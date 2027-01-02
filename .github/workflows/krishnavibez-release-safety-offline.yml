@@ -32,3 +32,11 @@ jobs:
           KV_FIXTURE_ROOT: ${{ github.workspace }}
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m unittest -v test_future_article_guard test_mobile_article_candidate test_mobile_article_package test_mobile_article_release
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify exact official Firebase CLI on the runner without credentials
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/kv-firebase-cli" --no-save --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
+          test "$("$RUNNER_TEMP/kv-firebase-cli/node_modules/.bin/firebase" --version)" = 16.0.1
