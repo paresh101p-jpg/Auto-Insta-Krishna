@@ -134,3 +134,20 @@ html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box::afte
 @media(prefers-reduced-motion:reduce) {
  html.kv-theme-ready :is(.article-page-wrapper,.article-wrap) .hero-img-box::after { animation:none!important; }
 }
+
+/* Desktop header fit: social link names remain in the accessibility tree.
+   Narrow laptops use a deliberate, compact second row, never clipping a link. */
+@media(min-width:768px) {
+ html.kv-theme-ready .navbar .nav-container { flex-wrap:wrap!important; gap:8px!important; }
+ html.kv-theme-ready .navbar .nav-actions { gap:6px!important; min-width:0; max-width:100%; flex:0 1 auto; flex-wrap:wrap!important; justify-content:flex-end; }
+ html.kv-theme-ready .navbar .nav-center { min-width:0; gap:6px!important; flex-wrap:wrap!important; }
+ html.kv-theme-ready .navbar .nav-social-btn { box-sizing:border-box; display:inline-flex!important; justify-content:center; flex:0 0 auto; width:44px; height:44px; min-width:44px; min-height:44px; padding:0!important; position:relative; }
+ html.kv-theme-ready .navbar .nav-social-btn span { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap; padding:0!important; margin:0!important; }
+ html.kv-theme-ready .navbar .nav-social-btn svg { width:17px; height:17px; }
+}
+@media(min-width:768px) and (max-width:1199px) {
+ html.kv-theme-ready .navbar .nav-container { display:grid!important; grid-template-columns:minmax(0,1fr) auto; }
+ html.kv-theme-ready .navbar .brand-link { grid-column:1; grid-row:1; min-width:0; }
+ html.kv-theme-ready .navbar .nav-actions { grid-column:2; grid-row:1; }
+ html.kv-theme-ready .navbar .nav-center { grid-column:1/-1; grid-row:2; justify-content:center; }
+}

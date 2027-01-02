@@ -105,6 +105,7 @@ async function main(){
  for(const w of [1024,1366]){
   const {ctx}=await context(w,900,{mobile:false,motion:'no-preference',realImages:true});const page=await ctx.newPage();
   await goto(page,'/');await state(page,'dark');
+  const links=await page.locator('.navbar .nav-social-btn').evaluateAll(nodes=>nodes.map(n=>({text:n.textContent.trim(),r:n.getBoundingClientRect().toJSON()})));assert.equal(links.length,5);assert.ok(links.every(x=>x.text&&x.r.width>=44&&x.r.right<=w+1),'desktop social link lost/clipped');
   const wave=await page.locator('.navbar').evaluate(n=>({animation:getComputedStyle(n,'::after').animationName,iterations:getComputedStyle(n,'::after').animationIterationCount}));assert.equal(wave.animation,'kv-accent-wave');assert.equal(wave.iterations,'1');
   if(out&&w===1366)await page.screenshot({path:path.join(out,'home-1366-dark.png'),animations:'disabled'});
   await page.locator('#kv-theme-toggle').click();await state(page,'light');
