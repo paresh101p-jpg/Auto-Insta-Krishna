@@ -33,7 +33,7 @@ for (const file of fs.readdirSync(path.join(root,'articles')).filter(n=>n.endsWi
      if(/^\/articles\/[^/.]+$/.test(p))p+='.html';
      if(p==='/'||p==='/index.html')p='/index.html';
      if(p==='/js/mobile-nav.js'&&delayNav)await pause(700);
-     if(p==='/js/mobile-nav.js'||p==='/js/adblock-notice.js'||p==='/css/style.css'||p.endsWith('.html')){
+     if(p==='/js/mobile-nav.js'||p==='/js/adblock-notice.js'||p==='/css/style.css'||p==='/js/listing-ui.js'||p==='/css/listing-ui.css'||p.endsWith('.html')){
        const f=path.join(root,p);
        if(fs.existsSync(f)){
          let body=fs.readFileSync(f);
