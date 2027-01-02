@@ -45,18 +45,29 @@
       document.documentElement.classList.remove('kv-desktop-banner-active');
       return;
     }
-    const {wrap, creative} = horizontal;
-    // A sticky desktop creative must fit at its actual size; no scaling.
-    // Use the slot's parent to make it possible to restore a collapsed slot.
-    const parentWidth = Math.floor(wrap.parentElement?.clientWidth || document.documentElement.clientWidth);
+    const {wrap, creative, frame} = horizontal;
+    // Measure the selected slot itself, not merely its parent or the viewport.
+    // This also allows a previously collapsed slot to recover without a new request.
     const fitsFormat = creative.width === 728 ? innerWidth >= 768 : innerWidth < 768;
-    const fits = fitsFormat && parentWidth >= creative.width;
+    collapse(wrap, !fitsFormat);
+    const actualWidth = Math.floor(wrap.getBoundingClientRect().width);
+    const fits = fitsFormat && actualWidth >= creative.width;
     collapse(wrap, !fits);
-    const sticky = fits && creative.width === 728 && isArticleDetail() && pc.matches &&
-      innerHeight >= Math.max(560, navHeight + 120 + 220);
+    let sticky = fits && creative.width === 728 && isArticleDetail() && pc.matches && innerHeight >= 560;
     wrap.classList.toggle('kv-desktop-banner-sticky', sticky);
+    // The separate close-control row is included in the measured banner height.
+    const bannerHeight = sticky ? Math.ceil(wrap.getBoundingClientRect().height) : 0;
+    if (sticky && innerHeight - navHeight - bannerHeight < 220) {
+      sticky = false;
+      wrap.classList.remove('kv-desktop-banner-sticky');
+    }
     document.documentElement.classList.toggle('kv-desktop-banner-active', sticky);
-    scrollOffset(navHeight, sticky ? Math.ceil(wrap.getBoundingClientRect().height) : 0);
+    scrollOffset(navHeight, sticky ? bannerHeight : 0);
+    // Do not even request a selected static creative until its slot actually fits.
+    // A resize restores the existing iframe; it never assigns a second src.
+    if (fits && frame.hasAttribute('data-kv-ad-src') && !frame.getAttribute('src')) {
+      frame.src = frame.getAttribute('data-kv-ad-src');
+    }
     window.dispatchEvent(new Event('kv:banner-layout'));
   }
   function activateHorizontal(wrap, creative) {
@@ -87,13 +98,19 @@
     wrap.setAttribute('role', 'region');
     wrap.setAttribute('aria-label', 'Advertisement');
     frame.style.cssText += ';border:0;display:block;width:' + creative.width + 'px;height:' + creative.height + 'px;max-width:none;flex-shrink:0';
-    if (!wrap.querySelector('.kv-banner-label')) {
+    // Keep dismiss controls in their own in-flow header above the creative; never
+    // place a clickable overlay on top of any part of the paid ad iframe.
+    let controls = wrap.querySelector('.kv-banner-controls');
+    if (!controls) {
+      controls = document.createElement('div');
+      controls.className = 'kv-banner-controls';
       const label = document.createElement('span');
       label.className = 'kv-banner-label';
       label.textContent = 'Advertisement';
-      wrap.prepend(label);
+      controls.appendChild(label);
+      wrap.prepend(controls);
     }
-    if (creative.width === 728 && isArticleDetail() && !wrap.querySelector('.kv-banner-close')) {
+    if (creative.width === 728 && isArticleDetail() && !controls.querySelector('.kv-banner-close')) {
       const close = document.createElement('button');
       close.type = 'button';
       close.className = 'kv-banner-close';
@@ -107,7 +124,7 @@
         const next = document.querySelector('nav.navbar a');
         if (next) next.focus({preventScroll: true});
       });
-      wrap.appendChild(close);
+      controls.appendChild(close);
     }
     // Only selected creative is activated. Known static alternatives stay inert.
     for (const candidate of [...exactFrames(BANNERS.desktop.file), ...exactFrames(BANNERS.mobile.file)]) {
@@ -116,10 +133,7 @@
         collapse(slot(candidate), true);
       }
     }
-    if (frame.hasAttribute('data-kv-ad-src') && !frame.getAttribute('src')) {
-      frame.src = frame.getAttribute('data-kv-ad-src');
-    }
-    horizontal = {wrap, creative};
+    horizontal = {wrap, creative, frame};
     updateBannerGeometry();
     return true;
   }

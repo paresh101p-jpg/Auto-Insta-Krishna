@@ -179,7 +179,7 @@
       (sticky ? sticky.getBoundingClientRect().height : 0));
     const top = headerHeight + 12;
     const available = innerHeight - top - 12;
-    const fit = !sideDismissed && pc.matches && innerWidth >= minimumWidth && gutter >= 180 && available >= 638;
+    const fit = !sideDismissed && pc.matches && innerWidth >= minimumWidth && gutter >= 180 && available >= 644;
     if (!fit) {
       if (sideAd) sideAd.hidden = true;
       return;
@@ -216,10 +216,13 @@
       frame.setAttribute('scrolling', 'no');
       sideAd.append(controls, frame);
       document.body.appendChild(sideAd);
-      frame.src = '/ads/ad-160x600.html';
     }
     sideAd.hidden = false;
-    sideAd.style.top = Math.floor(top + (available - 638) / 2) + 'px';
+    const sideHeight = Math.ceil(sideAd.getBoundingClientRect().height);
+    if (sideHeight > available) { sideAd.hidden = true; return; }
+    sideAd.style.top = Math.floor(top + (available - sideHeight) / 2) + 'px';
+    const frame = sideAd.querySelector('iframe');
+    if (!frame.getAttribute('src')) frame.src = '/ads/ad-160x600.html';
   }
 
   function bootKvExtras() {
