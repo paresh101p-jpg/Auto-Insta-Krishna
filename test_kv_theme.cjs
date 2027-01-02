@@ -43,6 +43,9 @@ async function main(){
  async function state(page,theme){
   assert.equal(await page.locator('html').getAttribute('data-kv-theme'),theme);
   const t=page.locator('#kv-theme-toggle');
+  // CSS custom properties settle on the next rendering frame; require the exact
+  // final palette promptly, not the transient old computed style after a click.
+  await page.waitForFunction(mode=>{const actual=getComputedStyle(document.body).backgroundColor;return mode==='light'?actual==='rgb(255, 248, 236)':actual!=='rgb(255, 248, 236)';},theme,{timeout:1500});
   assert.equal(await t.getAttribute('aria-pressed'),String(theme==='light'));
   assert.ok((await t.getAttribute('aria-label')).includes(theme==='light'?'Dark mode':'Light mode'));
   const g=await page.evaluate(()=>{
