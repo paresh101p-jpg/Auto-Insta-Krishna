@@ -74,6 +74,7 @@ class ReleaseTest(unittest.TestCase):
             self.assertNotIn("pull_request:",s)
             if name!="publish_custom_article":
                 self.assertEqual(s.count(" deploy --project krishna-vibez --only hosting "),1)
+                self.assertIn('firebase" --version)" = 16.0.1',s)
                 self.assertRegex(s,r"git (?:-C trusted )?ls-remote origin")
             else:
                 self.assertNotIn("firebase deploy",s)
