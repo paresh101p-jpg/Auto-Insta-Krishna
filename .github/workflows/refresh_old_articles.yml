@@ -70,6 +70,7 @@ jobs:
           set -euo pipefail
           python3 root_hosting_guard.py
           npm install --prefix "$RUNNER_TEMP/kv-firebase-cli" --no-save --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
+          test "$("$RUNNER_TEMP/kv-firebase-cli/node_modules/.bin/firebase" --version)" = 16.0.1
       - name: Deploy verified refresh once
         if: steps.refreshed.outputs.changed == 'yes'
         env:
