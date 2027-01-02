@@ -59,3 +59,10 @@ grep -c 'mobile-nav.js' नया-आर्टिकल-स्लग.html   # �
 ---
 
 **याद रखें**: टेम्पलेट में कोई भी तत्व दो बार न जोड़ें। यदि कोई तत्व गलती से दो बार आ जाए, तो ऊपर दिए गए चेकलिस्ट से उसे हटा दें।
+
+## Future automatic articles: verified-first, fail closed
+
+- New daily articles only, never overwrite or bulk rewrite existing URLs or titles. Use `future_article_guard.py`: complete existing slug/title inventory, normalized duplicate check, strict semantic HTML, verified reference source IDs, no model-generated citations/URLs/scripts, no fabricated quotations or unverified dates. Current source pack contains verified Gita links; timely festival topics remain eligible when an exact authoritative URL and reviewed local-region/same-day record are added to `VERIFIED_CALENDAR` / `APPROVED_CALENDAR_URLS`. Date/source note is inserted from that record by code, not Gemini. If absent/stale/foreign region, use evergreen reflections. Never guess dates or disable festival coverage permanently.
+- Stage all four listing/feeds and new article together; validate canonical proof, XML and preservation of old links before files are applied. Reject pending unresolved previous post or concurrent file/repository change instead of overwriting. If any validation fails, leave the old live website untouched.
+- Daily GitHub runner commits only the exact validated files, verifies master SHA, deploys only the confirmed `krishna-vibez` root site from that commit. No force push, hidden command errors, unrelated site deployment or direct phone deploy. IndexNow/WebSub and Facebook only after exact canonical 200 and proof. Regular article URLs use sitemap/Search Console; do not use Google's Indexing API for ordinary articles.
+- Offline preflight: `python -m unittest -v test_future_article_guard`. Test fixtures contain no real AI, network, social, indexing or deployment calls. Never change ad tags/seller files as part of a routine article run.
