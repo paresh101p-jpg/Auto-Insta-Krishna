@@ -1,0 +1,39 @@
+name: KrishnaVibez UI candidate (offline mocked ads)
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: krishnavibez-ui-candidate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  mocked-browser:
+    if: github.head_ref == 'dot/krishnavibez-adsterra-mobile-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scope guard (no content, SEO, ad code or production config changed)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --name-only "$BASE_SHA...$HEAD_SHA" | sort > /tmp/changed.txt
+          printf '%s\n' .github/workflows/krishnavibez-ui-candidate.yml tests/krishnavibez-browser-ci.cjs tests/krishnavibez-mock.cjs website/public/css/style.css website/public/js/adblock-notice.js website/public/js/mobile-nav.js | sort > /tmp/allowed.txt
+          diff -u /tmp/allowed.txt /tmp/changed.txt
+          node --check website/public/js/mobile-nav.js
+          node --check website/public/js/adblock-notice.js
+          node tests/krishnavibez-mock.cjs .
+      - name: Install pinned Playwright into isolated runner temp directory
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kv-ci" --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/kv-ci/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser geometry and behavior (all external and ad traffic mocked)
+        env:
+          NODE_PATH: ${{ runner.temp }}/kv-ci/node_modules
+        run: node tests/krishnavibez-browser-ci.cjs .
