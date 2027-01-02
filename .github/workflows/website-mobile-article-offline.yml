@@ -54,23 +54,7 @@ jobs:
           test "$(git -C trusted-base rev-parse HEAD)" = "$BASE_SHA"
           test "$(git -C incoming rev-parse HEAD)" = "$HEAD_SHA"
           test "$(git ls-remote https://github.com/paresh101p-jpg/Auto-Insta-Krishna.git refs/heads/master | cut -f1)" = "$BASE_SHA"
-          python3 - <<'PY'
-          import subprocess
-          def tree(repo):
-              rows=subprocess.check_output(['git','-C',repo,'ls-tree','-rz','HEAD']).split(b'\0')
-              result={}
-              for row in rows:
-                  if row:
-                      metadata,path=row.split(b'\t',1); result[path.decode('utf-8')]=metadata
-              return result
-          base,head=tree('trusted-base'),tree('incoming')
-          expected={'.kv-mobile-input/'+n for n in ('spec.json','hero.jpg','1.jpg','2.jpg','3.jpg','manifest.json')}
-          changed={p for p in base.keys()|head.keys() if base.get(p)!=head.get(p)}
-          if changed!=expected or any(x in base for x in expected):
-              raise SystemExit('Package PR must contain exactly six new sealed input files')
-          if any(not head[x].startswith(b'100644 blob ') for x in expected):
-              raise SystemExit('Package must contain plain files')
-          PY
+          python3 trusted-base/mobile_article_package.py check-scope --base trusted-base --incoming incoming
           test -f trusted-base/mobile_article_package.py
           (cd trusted-base && KV_FIXTURE_ROOT="$PWD" python3 -m unittest -v test_mobile_article_candidate.py test_mobile_article_package.py)
           python3 trusted-base/mobile_article_package.py build --package incoming/.kv-mobile-input --repo trusted-base --base-sha "$BASE_SHA" --output "$RUNNER_TEMP/kv-mobile-candidate"
