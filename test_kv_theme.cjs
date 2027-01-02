@@ -15,11 +15,15 @@ async function main(){
  if(out)fs.mkdirSync(out,{recursive:true});
  async function context(width,height,{mobile=true,motion='reduce',blockedStorage=false,realImages=false}={}){
   const ctx=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:motion,serviceWorkers:'block'});
-  const requests=[],external=[];
+  const requests=[],external=[],themeRequests=[];
   if(blockedStorage)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('disabled')}});});
   await ctx.route('**/*',async route=>{
    const u=new URL(route.request().url());if(u.origin!==origin){external.push(u.hostname);return route.abort();}
    let p=u.pathname;
+   if(p==='/css/theme.css'){
+    const before=await route.request().frame().page().evaluate(()=>({mode:document.documentElement.dataset.kvTheme,blocking:document.getElementById('kv-theme-css')?.getAttribute('blocking')}));
+    themeRequests.push(before);
+   }
    if(/^\/ads\//.test(p)){requests.push(p);return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><body style="margin:0;color:#fff;background:#344056;font:12px system-ui;display:grid;place-items:center;height:100%">SYNTHETIC AD SLOT — NO NETWORK</body>'});}
    if(p==='/')p='/index.html';
    if(!path.extname(p)&&!p.endsWith('/'))p+='.html';
@@ -33,7 +37,7 @@ async function main(){
     return route.fulfill({status:200,contentType:p.endsWith('.css')?'text/css':p.endsWith('.js')?'application/javascript':'text/html',body:fs.readFileSync(f)});
    return route.fulfill({status:404,body:'offline'});
   });
-  return {ctx,requests,external};
+  return {ctx,requests,external,themeRequests};
  }
  async function goto(page,p){
   const r=await page.goto(origin+p,{waitUntil:'domcontentloaded'});
@@ -78,11 +82,19 @@ async function main(){
   console.log('light contrast',values);for(const v of values)assert.ok(!v.missing&&v.ratio>=4.5,v.s+' contrast '+v.ratio);
  }
  for(const w of [320,390,430]){
-  const {ctx,requests}=await context(w,844,{realImages:true});const page=await ctx.newPage();
-  await goto(page,'/');assert.ok((await state(page,'dark')).navH<=76,'compact header expanded');
+  const {ctx,requests,themeRequests}=await context(w,844,{realImages:true});const page=await ctx.newPage();
+  await goto(page,'/');assert.ok((await state(page,'light')).navH<=76,'light default header expanded');
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null,'default should not overwrite user preference');
+  assert.deepEqual(themeRequests.at(-1),{mode:'light',blocking:'render'});
   assert.equal(await page.locator('#kv-theme-css').count(),1);
+  await page.locator('#kv-theme-toggle').focus();await page.keyboard.press('Enter');assert.ok((await state(page,'dark')).navH<=76,'dark header expanded');
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),'dark');
   if(out&&w===390)await page.screenshot({path:path.join(out,'home-390-dark.png'),animations:'disabled'});
-  await page.locator('#kv-theme-toggle').focus();await page.keyboard.press('Enter');assert.ok((await state(page,'light')).navH<=76,'light header expanded');
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#kv-theme-toggle').waitFor({state:'visible'});await state(page,'dark');
+  assert.deepEqual(themeRequests.at(-1),{mode:'dark',blocking:'render'});
+  await goto(page,'/articles');await state(page,'dark');
+  await goto(page,'/');await state(page,'dark');
+  await page.locator('#kv-theme-toggle').click();assert.ok((await state(page,'light')).navH<=76,'light header expanded');
   await contrast(page,['.articles-hero h1','.articles-hero p','#articlesGrid .article-title','#articlesGrid .article-summary','.kv-page-status','#kv-theme-toggle']);
   const animation=await page.locator('#articlesGrid .article-card').first().evaluate(n=>({name:getComputedStyle(n,'::after').animationName,opacity:getComputedStyle(n).opacity}));assert.equal(animation.name,'none');assert.equal(animation.opacity,'1');
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),'light');
@@ -104,7 +116,8 @@ async function main(){
  }
  for(const w of [1024,1366]){
   const {ctx}=await context(w,900,{mobile:false,motion:'no-preference',realImages:true});const page=await ctx.newPage();
-  await goto(page,'/');await state(page,'dark');
+  await goto(page,'/');await state(page,'light');
+  await page.locator('#kv-theme-toggle').click();await state(page,'dark');
   const links=await page.locator('.navbar .nav-social-btn').evaluateAll(nodes=>nodes.map(n=>({text:n.textContent.trim(),r:n.getBoundingClientRect().toJSON()})));assert.equal(links.length,5);assert.ok(links.every(x=>x.text&&x.r.width>=44&&x.r.right<=w+1),'desktop social link lost/clipped');
   const wave=await page.locator('.navbar').evaluate(n=>({animation:getComputedStyle(n,'::after').animationName,iterations:getComputedStyle(n,'::after').animationIterationCount}));assert.equal(wave.animation,'kv-accent-wave');assert.equal(wave.iterations,'1');
   if(out&&w===1366)await page.screenshot({path:path.join(out,'home-1366-dark.png'),animations:'disabled'});
@@ -123,7 +136,8 @@ async function main(){
   if(w===1366)for(const p of sharedPages.slice(2)){await goto(page,p);await state(page,'light');}
   await ctx.close();
  }
- const {ctx}=await context(390,844,{blockedStorage:true});const page=await ctx.newPage();await goto(page,'/');await state(page,'dark');await page.locator('#kv-theme-toggle').click();await state(page,'light');await page.reload({waitUntil:'domcontentloaded'});await page.locator('#kv-theme-toggle').waitFor({state:'visible'});await state(page,'dark');await ctx.close();
+ const {ctx}=await context(390,844,{blockedStorage:true});const page=await ctx.newPage();await goto(page,'/');await state(page,'light');await page.locator('#kv-theme-toggle').click();await state(page,'dark');await page.reload({waitUntil:'domcontentloaded'});await page.locator('#kv-theme-toggle').waitFor({state:'visible'});await state(page,'light');await ctx.close();
+ const invalid=await context(390,844);const invalidPage=await invalid.ctx.newPage();await goto(invalidPage,'/');await invalidPage.evaluate(k=>localStorage.setItem(k,'invalid-mode'),key);await invalidPage.reload({waitUntil:'domcontentloaded'});await invalidPage.locator('#kv-theme-toggle').waitFor({state:'visible'});await state(invalidPage,'light');await invalid.ctx.close();
  await browser.close();console.log('PASS: real browser themes, contrast, local persistence/disabled storage, 320/390/430, 1024/1366, all key routes, reduced motion, and mocked banner regression');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;process.exit(1);});
